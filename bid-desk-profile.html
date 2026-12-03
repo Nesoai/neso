@@ -4,7 +4,12 @@
 <title>NESO Bid Desk — Your search profile</title>
 <meta name="description" content="Tell NESO what to look for, and your weekly Bid Desk list is built from it.">
 <!--
-  NESO BID DESK — member search profile v1.0 · 2026-08-11-0230Z
+  NESO BID DESK — member search profile v1.1 · 2026-12-03
+  v1.1 (a principal, 3 Dec 2026): PROFILE FIRST. Anyone can fill this in before paying.
+  At the end they choose: save it and start the membership (Gumroad checkout), or save it
+  and ask NESO a question first. The queue item carries bd_next ("buy" / "question" /
+  "member") and bd_question. ?paid=1 (the Gumroad receipt link) keeps the old one-button
+  form for people who already paid. The thank-you shows the profile back to them.
   ============================================================
   WHAT THIS IS. The two-minute profile a Bid Desk member fills in after
   subscribing. It is the ONLY input to the weekly match, which is why the
@@ -15,6 +20,7 @@
   form) and stores the submission as q:<id> with status "new", so a profile
   raises a queue item a principal must answer within a business day. NO KEY
   LIVES IN THIS FILE, because this file is public.
+  (v1.1 note: the paragraphs below are the v1.0 design notes, kept for history.)
 
   WHY NOT POST TO neso-members. Because neso-members does not exist yet. When
   it does, change QUEUE below to its /profile endpoint and keep the same field
@@ -77,6 +83,19 @@ border-radius:0 12px 12px 0;padding:16px 18px;margin:22px 0 6px}
 .done h3{font-family:Georgia,serif;font-size:21px;color:var(--green);margin-bottom:7px}
 .done p{font-size:14.5px;color:var(--dim)}
 .done ol{text-align:left;max-width:54ch;margin:12px auto 0;padding-left:20px;font-size:14.5px;color:var(--dim);line-height:1.7}
+.btn.gold{background:var(--gold)}
+.btn.ghost{background:#fff;color:var(--plum);border:1.5px solid var(--plum)}
+.next{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:560px){.next{grid-template-columns:1fr}}
+.next .btn{width:100%;padding:14px 18px}
+.next small{display:block;font-weight:400;font-size:12px;opacity:.85;margin-top:2px}
+#qBox{display:none;margin-top:14px}
+.prof{text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:16px auto 0;max-width:560px}
+.prof h4{font-family:Georgia,serif;font-size:17px;color:var(--ink);margin-bottom:8px}
+.prof dl{display:grid;grid-template-columns:130px 1fr;gap:5px 12px;font-size:13.5px}
+.prof dt{color:var(--faint);font-weight:700;font-size:12px}
+.prof dd{color:var(--ink)}
+.done .btn{display:inline-block;text-decoration:none;margin-top:16px}
 footer{border-top:1px solid var(--line);margin-top:34px;padding:18px 0 0;font-size:12.5px;color:var(--faint);line-height:1.7}
 footer a{color:inherit}
 /* 24 Nov 2026: the text-message consent box, as on Funding Watch */
@@ -100,9 +119,12 @@ footer a{color:inherit}
 
 <div id="formIntro">
 <h2>Tell us what to look for</h2>
-<p class="lede">This is the whole input to your weekly list, so it is worth two careful minutes. A principal reads it,
-builds your dashboard, and your first list follows within a business day. You can change any of it later &mdash;
-the next list follows the change.</p>
+<p class="lede" id="ledeFree">Build your profile first &mdash; it's free and takes about two minutes. At the end you'll see it
+back, then choose: start your membership ($20 a month, cancel any month), or send us a question first. Once you're a
+member, a principal reads it, builds your dashboard, and your first list follows within a business day.</p>
+<p class="lede" id="ledePaid" hidden>Thank you for joining. This is the whole input to your weekly list, so it is worth
+two careful minutes. A principal reads it, builds your dashboard, and your first list follows within a business day.
+You can change any of it later &mdash; the next list follows the change.</p>
 </div>
 
 <div id="formCard">
@@ -118,7 +140,7 @@ the next list follows the change.</p>
     <div class="two">
       <div class="f"><label>Email <span class="req">*</span></label>
         <input id="email" type="email" autocomplete="email" inputmode="email" placeholder="you@company.com">
-        <div class="hint">Use the same address as your Gumroad receipt if you can &mdash; it is how we match you to your membership.</div></div>
+        <div class="hint">Use the same address at checkout &mdash; it is how we match your profile to your membership.</div></div>
       <div class="f"><label>Mobile</label>
         <input id="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(901) 555-0100">
         <div class="hint">Optional. Only used if something about your profile needs a quick answer.</div></div>
@@ -142,8 +164,9 @@ the next list follows the change.</p>
     <div class="sec">Where you work</div>
     <div class="f"><label>States we cover today <span class="req">*</span></label>
       <div class="checks" id="stateBox"></div>
-      <div class="hint">Tick every state you would actually travel to and bid in. Ticking all seven when you only work one
-        does not get you more work &mdash; it gets you a longer list you stop reading.</div></div>
+      <div class="hint">Tick every state you would actually travel to and bid in. Ticking every state when you only work one
+        does not get you more work &mdash; it gets you a longer list you stop reading.</div>
+      <div class="hint">States with a public board we read, on 3 December 2026. Some are quiet on a given day.</div></div>
     <div class="f"><label>Somewhere we do not cover yet?</label>
       <input id="statesOther" placeholder="e.g. North Carolina, Virginia">
       <div class="hint">Tell us anyway. We will say plainly whether it is covered rather than sending you a list from
@@ -191,14 +214,23 @@ the next list follows the change.</p>
     </div>
   </div>
 
-  <button class="btn" id="send">Build my Bid Desk</button>
+  <div class="card" id="nextCard">
+    <div class="sec">What next</div>
+    <div class="next">
+      <button class="btn gold" id="sendBuy">Save my profile and start my membership<small>$20 a month on Gumroad &middot; cancel any month</small></button>
+      <button class="btn ghost" id="sendAsk">Save my profile and ask a question first<small>A principal answers within a business day</small></button>
+    </div>
+    <div class="f" id="qBox"><label>Your question</label>
+      <textarea id="question" placeholder="Ask anything &mdash; coverage in your county, how the list looks, billing. We reply by email."></textarea></div>
+  </div>
+  <button class="btn" id="send" hidden>Build my Bid Desk</button>
   <div class="msg" id="msg"></div>
 
   <div class="limits">
     <b>What this list is, and is not</b>
     <ul>
-      <li>Coverage today is 35 verified-public bid boards across twelve states. It grows before it is advertised, and every
-        list names the states it covered that week.</li>
+      <li>On 3 December 2026 the board carried current bids from AL, CA, CO, CT, FL, GA, IN, LA, MA, MO, NC, NJ, NY, OH,
+        SC, TN, TX and VA. It grows before it is advertised, and every list names the states it covered that week.</li>
       <li>The shortlist is a filter, not a bid/no-bid judgement. Whether you should chase one is your call &mdash; or
         Procurement &amp; Bid Sourcing, which is a different service.</li>
       <li>It does not write the bid. That is Bid Proposal, from 1 credit ($50).</li>
@@ -207,6 +239,28 @@ the next list follows the change.</p>
     </ul>
   </div>
 
+</div>
+
+<div class="done" id="doneBuy" style="display:none">
+  <h3>Your profile is saved</h3>
+  <p><b>One step left: start your membership.</b> Use the same email at checkout so we can match it to your profile.</p>
+  <a class="btn gold" id="buyLink" href="https://nesohq.gumroad.com/l/rbflbir?source=profile" target="_blank" rel="noopener">Start the Bid Desk, $20 a month &rarr;</a>
+  <ol>
+    <li>Checkout on Gumroad takes a minute. Cancel any month from your Gumroad account.</li>
+    <li>A principal builds your dashboard from this profile &mdash; same or next business day after checkout.</li>
+    <li>Your private link arrives by email from hello@nesohq.com, and your first list follows within a business day.</li>
+  </ol>
+  <div class="prof" data-prof></div>
+  <p style="margin-top:14px">Want to change something? Reply to the email we send, or text (901) 295-0322.</p>
+</div>
+
+<div class="done" id="doneAsk" style="display:none">
+  <h3>Your profile and question are saved</h3>
+  <p><b>A principal answers within a business day</b>, by email from hello@nesohq.com. Nothing is charged.</p>
+  <div class="prof" data-prof></div>
+  <p style="margin-top:14px">Ready before we reply? You can start any time &mdash; your profile is already here.</p>
+  <a class="btn gold" href="https://nesohq.gumroad.com/l/rbflbir?source=profile" target="_blank" rel="noopener">Start the Bid Desk, $20 a month &rarr;</a>
+  <p style="margin-top:14px"><a href="https://nesohq.com/#/opportunities" style="color:var(--plum);font-weight:700">Browse the free board meanwhile &rarr;</a></p>
 </div>
 
 <div class="done" id="doneMsg">
@@ -236,18 +290,16 @@ the next list follows the change.</p>
    exists, point this at its /profile endpoint and keep every bd_* key. */
 var QUEUE = "https://neso-queue.nesoai-us.workers.dev/submit";
 
-/* The twelve states with boards NESO reads, from neso-primes /primes (sourceStates) on
-   2026-11-20: TN 12 sources, MS 4, KY 4, GA 2, NY 2, MA 2, NJ 2, LA 2, SC 2, AL 1, CT 1,
-   AR 1 (35 in all). This list is a COPY of a fact another system owns, so it will drift:
-   when a state is added to neso-primes, add it here in the same sitting. The counts are
-   deliberately shown: a member ticking AR should know it is one source today. */
+/* States with at least one public board neso-primes reads, from /health on 2026-12-03.
+   A COPY of a fact neso-primes owns: when a state is added there, add it here. No counts
+   (a principal, 21 Nov: quote the covered list with its date, never a count). MS, KY and AR
+   had boards but no current bids that morning, so they say "quiet today". */
 var STATES = [
-  ["TN","Tennessee","12 sources"],  ["MS","Mississippi","4 sources"],
-  ["KY","Kentucky","4 sources"],    ["GA","Georgia","2 sources"],
-  ["LA","Louisiana","2 sources"],   ["MA","Massachusetts","2 sources"],
-  ["NJ","New Jersey","2 sources"],  ["NY","New York","2 sources"],
-  ["SC","South Carolina","2 sources"], ["AL","Alabama","1 source"],
-  ["CT","Connecticut","1 source"],  ["AR","Arkansas","1 source"]
+  ["AL","Alabama"], ["AR","Arkansas","Quiet today"], ["CA","California"], ["CO","Colorado"],
+  ["CT","Connecticut"], ["FL","Florida"], ["GA","Georgia"], ["IN","Indiana"],
+  ["KY","Kentucky","Quiet today"], ["LA","Louisiana"], ["MA","Massachusetts"], ["MS","Mississippi","Quiet today"],
+  ["MO","Missouri"], ["NJ","New Jersey"], ["NY","New York"], ["NC","North Carolina"],
+  ["OH","Ohio"], ["SC","South Carolina"], ["TN","Tennessee"], ["TX","Texas"], ["VA","Virginia"]
 ];
 var BUYERS = [
   ["state","State agencies"], ["county","Counties"], ["city","Cities and towns"],
@@ -287,7 +339,32 @@ function picked(name){
     .filter(function(b){ return b.checked; }).map(function(b){ return b.value; });
 }
 
-$("send").addEventListener("click", async function(){
+var PAID = new URLSearchParams(location.search).get("paid") === "1";
+if (PAID){ $("ledeFree").hidden = true; $("ledePaid").hidden = false; $("nextCard").style.display = "none"; $("send").hidden = false; }
+var NEXT = "member";
+$("sendBuy").addEventListener("click", function(){ NEXT = "buy"; submitProfile(); });
+$("sendAsk").addEventListener("click", function(){
+  if (!$("question").value.trim()){
+    $("qBox").style.display = "block"; $("question").focus();
+    $("msg").className = "msg"; $("msg").textContent = "Type your question, then press the same button again.";
+    return;
+  }
+  NEXT = "question"; submitProfile();
+});
+$("send").addEventListener("click", function(){ NEXT = "member"; submitProfile(); });
+
+function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+function showProfile(f){
+  var rows = [["Business", f.bd_business], ["Trades and keywords", f.bd_trades], ["Leave out", f.bd_exclude],
+    ["States", [f.bd_states, f.bd_states_wanted].filter(Boolean).join("; ")], ["Counties or area", f.bd_areas],
+    ["Works for", f.bd_buyers], ["Job size", [f.bd_floor && ("from $" + Number(f.bd_floor).toLocaleString()), f.bd_ceiling && ("up to $" + Number(f.bd_ceiling).toLocaleString())].filter(Boolean).join(", ")],
+    ["Certifications", f.bd_certs], ["Bonding", f.bd_bonding], ["Delivery", f.bd_delivery], ["Email", f.bd_email]];
+  var html = "<h4>Your Bid Desk profile</h4><dl>" + rows.filter(function(r){ return r[1]; })
+    .map(function(r){ return "<dt>" + r[0] + "</dt><dd>" + esc(r[1]) + "</dd>"; }).join("") + "</dl>";
+  document.querySelectorAll("[data-prof]").forEach(function(el){ el.innerHTML = html; });
+}
+
+async function submitProfile(){
   var miss = [];
   if (!$("name").value.trim()) miss.push("your name");
   if (!$("biz").value.trim()) miss.push("your business name");
@@ -303,7 +380,7 @@ $("send").addEventListener("click", async function(){
     $("msg").textContent = "Still needed: " + miss.join(", ") + ".";
     return;
   }
-  $("send").disabled = true;
+  $("send").disabled = true; $("sendBuy").disabled = true; $("sendAsk").disabled = true;
   $("msg").className = "msg";
   $("msg").textContent = "Sending…";
 
@@ -327,7 +404,9 @@ $("send").addEventListener("click", async function(){
     bd_consent:     "yes",
     bd_sms_consent: document.getElementById("sms_consent").checked ? "yes" : "no",
     sms_consent:    document.getElementById("sms_consent").checked ? "yes" : "no",
-    bd_source:      (new URLSearchParams(location.search).get("source") || "receipt").slice(0, 40)
+    bd_source:      (new URLSearchParams(location.search).get("source") || (PAID ? "receipt" : "direct")).slice(0, 40),
+    bd_next:        NEXT,
+    bd_question:    NEXT === "question" ? $("question").value.trim() : ""
   };
 
   try{
@@ -340,16 +419,17 @@ $("send").addEventListener("click", async function(){
     if (j && j.ok){
       $("formCard").style.display = "none";
       $("formIntro").style.display = "none";
-      $("doneMsg").style.display = "block";
+      showProfile(fields);
+      $(NEXT === "buy" ? "doneBuy" : NEXT === "question" ? "doneAsk" : "doneMsg").style.display = "block";
       window.scrollTo({ top: 0, behavior: "smooth" });
     } else {
       throw new Error((j && j.error) || "rejected");
     }
   } catch(e){
-    $("send").disabled = false;
+    $("send").disabled = false; $("sendBuy").disabled = false; $("sendAsk").disabled = false;
     $("msg").className = "msg err";
     $("msg").textContent = "That did not send (" + e.message + "). Try again, or text (901) 295-0322 and we will take it that way.";
   }
-});
+}
 </script>
 </body></html>
