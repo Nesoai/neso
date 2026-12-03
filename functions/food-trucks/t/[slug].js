@@ -17,7 +17,7 @@ export async function onRequestGet({ params }) {
   const img = i => API + "/img/" + t.id + "/" + i;
   const ld = { "@context": "https://schema.org", "@type": "FoodEstablishment", name: t.name, url, servesCuisine: t.cuisines,
     address: { "@type": "PostalAddress", addressLocality: t.city, addressRegion: t.state, postalCode: t.zip || undefined, addressCountry: "US" },
-    telephone: t.phone || undefined, image: t.photos ? Array.from({ length: t.photos }, (_, i) => img(i)) : undefined, description: t.blurb || undefined,
+    telephone: t.phone || undefined, image: t.photos ? Array.from({ length: t.photos }, (_, i) => img(i)) : undefined, description: t.blurb || t.sells || undefined,
     sameAs: [t.instagram, t.facebook, t.website].filter(Boolean),
     openingHoursSpecification: t.schedule.filter(s => !s.off).map(s => ({ "@type": "OpeningHoursSpecification", dayOfWeek: DAYS[s.day], opens: s.open, closes: s.close })),
     hasMenu: t.menu.length ? { "@type": "Menu", hasMenuSection: { "@type": "MenuSection", name: "Menu", hasMenuItem: t.menu.map(m => ({ "@type": "MenuItem", name: m.name, description: m.desc || undefined })) } } : undefined };
@@ -62,6 +62,7 @@ ${t.blurb ? `<p style="font-size:18px;max-width:680px">${esc(t.blurb)}</p>` : ""
 <div class="btns">${t.phone ? `<a class="btn fire" href="${telOf(t.phone)}">Call ${esc(t.phone)}</a>` : ""}${t.order ? `<a class="btn ghost" href="${esc(t.order)}" rel="noopener nofollow">Order online</a>` : ""}${t.email ? `<a class="btn ghost" href="mailto:${esc(t.email)}">Email${t.catering ? " about catering" : ""}</a>` : ""}</div>
 ${photos}
 <section><h2 class="disp">Where we'll be</h2><div class="week">${week}</div></section>
+${t.sells || t.why || t.keep ? `<section><h2 class="disp">Our story</h2><div style="max-width:680px;font-size:17px">${t.sells ? `<p><b>What we sell.</b> ${esc(t.sells)}</p>` : ""}${t.why ? `<p><b>Why we sell it.</b> ${esc(t.why)}</p>` : ""}${t.keep ? `<p><b>What keeps us serving.</b> ${esc(t.keep)}</p>` : ""}</div></section>` : ""}
 ${menu || t.special ? `<section><h2 class="disp">Menu</h2>${t.special ? `<div class="special"><b>This week's special:</b> ${esc(t.special)}</div>` : ""}<div class="menu">${menu}</div></section>` : ""}
 ${links ? `<p>${links}</p>` : ""}
 <div class="own">Own this truck? Change your stops, hours and menu with the private link you saved when you listed it. Lost it? Write to <a href="mailto:hello@nesohq.com">hello@nesohq.com</a>. Want your own website too? <a href="https://nesohq.com/food-trucks/example.html">See the example truck site</a>.</div>
