@@ -84,14 +84,16 @@
 <main class="wrap">
   <h1 class="disp" id="title">List your truck free, in two minutes.</h1>
   <p class="lead" id="lead">Tell us your truck's name, your town and where people already find you online. NESO fills in your food, stops, hours and menu from that page and emails you the listing to check before it goes live. Free, no account, no password.</p>
-  <div class="steps" id="steps"><div><b>1 · You</b>Name, town, your food in your words, and one link. About two minutes.</div><div><b>2 · NESO</b>We draft your listing from your Instagram, Facebook or website.</div><div><b>3 · You check it</b>We email it to you first. Nothing goes live until it's right.</div></div>
+  <div class="steps" id="steps"><div><b>1 · You</b>Name, town, your kind of food and one link. About two minutes.</div><div><b>2 · NESO</b>We draft your listing from your Instagram, Facebook or website.</div><div><b>3 · You check it</b>We email it to you first. Nothing goes live until it's right.</div></div>
   <div id="out"></div>
   <form id="f" novalidate>
     <fieldset><legend>Your truck</legend>
       <label for="name">Truck or cart name</label><input type="text" id="name" maxlength="80" required autocomplete="organization">
       <div class="three"><div><label for="city">Home town</label><input type="text" id="city" maxlength="60" required autocomplete="address-level2"></div><div><label for="state">State <span class="hint">(two letters)</span></label><input type="text" id="state" maxlength="2" required autocomplete="address-level1"></div><div><label for="zip">ZIP <span class="hint">(optional)</span></label><input type="text" id="zip" maxlength="5" inputmode="numeric" autocomplete="postal-code"></div></div>
       <label>What you serve <span class="hint">(pick up to three)</span></label><div class="cus" id="cus"></div>
-      <label for="sells">What you sell <span class="hint">(your food, in your words)</span></label><textarea id="sells" maxlength="500" required placeholder="Smoked brisket, pulled pork and ribs, with mac and cheese and slaw on the side."></textarea>
+      <label for="sells">What you sell <span class="hint">(optional; a short overview in your words, not your whole menu)</span></label><textarea id="sells" maxlength="500" placeholder="Smoked meats and Southern sides: brisket, pulled pork, ribs, mac and cheese."></textarea>
+      <label>Your prices <span class="hint">(optional; the average price of one item)</span></label><div class="cus" id="prices">
+        <label><input type="radio" name="price" value="$"> $ <span class="hint">$1 to $10</span></label><label><input type="radio" name="price" value="$$"> $$ <span class="hint">$11 to $20</span></label><label><input type="radio" name="price" value="$$$"> $$$ <span class="hint">$21 to $30</span></label><label><input type="radio" name="price" value="$$$$"> $$$$ <span class="hint">over $30</span></label></div>
       <label for="why">Why you sell it <span class="hint">(optional, shown on your listing)</span></label><textarea id="why" maxlength="500" placeholder="It's my grandfather's recipe, and nobody in town was making it."></textarea>
       <label for="keep">What keeps you serving people <span class="hint">(optional, shown on your listing)</span></label><textarea id="keep" maxlength="500" placeholder="The regulars who come back every Friday, and seeing someone try it for the first time."></textarea>
       <label for="link">Where people see your food and stops <span class="hint">(your Instagram, Facebook page or website)</span></label><input type="text" id="link" maxlength="300" placeholder="instagram.com/yourtruck or @yourtruck" required>
@@ -129,10 +131,9 @@
     try { pic = await shrink(f); var im = document.createElement("img"); im.alt = ""; im.src = "data:image/jpeg;base64," + pic; $("pic").appendChild(im); } catch (e) { say(e.message, "bad"); } };
   function say(t, kind) { $("out").innerHTML = ""; var d = document.createElement("div"); d.className = "msg " + kind; d.textContent = t; $("out").appendChild(d); d.scrollIntoView({ behavior: "smooth", block: "center" }); }
   $("f").onsubmit = async function (e) { e.preventDefault();
-    var b = { name: $("name").value, cuisines: Array.from(document.querySelectorAll("#cus input:checked")).map(function (x) { return x.value; }), sells: $("sells").value, why: $("why").value, keep: $("keep").value, city: $("city").value, state: $("state").value.toUpperCase(), zip: $("zip").value, link: $("link").value.trim(), email: $("email").value, phone: $("phone").value,
+    var b = { name: $("name").value, cuisines: Array.from(document.querySelectorAll("#cus input:checked")).map(function (x) { return x.value; }), sells: $("sells").value, price: (document.querySelector("input[name=price]:checked") || {}).value || "", why: $("why").value, keep: $("keep").value, city: $("city").value, state: $("state").value.toUpperCase(), zip: $("zip").value, link: $("link").value.trim(), email: $("email").value, phone: $("phone").value,
       catering: $("catering").checked, website2: $("website2").value, agree: $("agree").checked, images: pic ? [{ b64: pic }] : [] };
     if (!b.cuisines.length) return say("Pick at least one kind of food.", "bad");
-    if (b.sells.trim().length < 3) return say("Tell people what you sell.", "bad");
     if (!b.agree) return say("Please tick the box to agree to the listing terms.", "bad");
     $("send").disabled = true; $("send").textContent = "Sending…";
     try { var r = await fetch(FT.API + "/quick", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(b) }); var j = await r.json();

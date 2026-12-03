@@ -17,7 +17,7 @@ export async function onRequestGet({ params }) {
   const img = i => API + "/img/" + t.id + "/" + i;
   const ld = { "@context": "https://schema.org", "@type": "FoodEstablishment", name: t.name, url, servesCuisine: t.cuisines,
     address: { "@type": "PostalAddress", addressLocality: t.city, addressRegion: t.state, postalCode: t.zip || undefined, addressCountry: "US" },
-    telephone: t.phone || undefined, image: t.photos ? Array.from({ length: t.photos }, (_, i) => img(i)) : undefined, description: t.blurb || t.sells || undefined,
+    telephone: t.phone || undefined, priceRange: t.price || undefined, image: t.photos ? Array.from({ length: t.photos }, (_, i) => img(i)) : undefined, description: t.blurb || t.sells || undefined,
     sameAs: [t.instagram, t.facebook, t.website].filter(Boolean),
     openingHoursSpecification: t.schedule.filter(s => !s.off).map(s => ({ "@type": "OpeningHoursSpecification", dayOfWeek: DAYS[s.day], opens: s.open, closes: s.close })),
     hasMenu: t.menu.length ? { "@type": "Menu", hasMenuSection: { "@type": "MenuSection", name: "Menu", hasMenuItem: t.menu.map(m => ({ "@type": "MenuItem", name: m.name, description: m.desc || undefined })) } } : undefined };
@@ -56,7 +56,7 @@ footer{padding:22px 0;color:#6e6878;font-size:13.5px}footer a{color:var(--neso)}
 </style></head><body>
 <header class="top"><div class="wrap"><a class="brand disp" href="https://nesohq.com/food-trucks.html">Food <span>Trucks</span></a><a class="b" href="https://nesohq.com/food-trucks.html">All trucks</a></div></header>
 <main class="wrap">
-<h1 class="disp">${esc(t.name)}</h1><p class="cu">${esc(t.cuisines.join(" · "))} · ${esc(t.city)}, ${esc(t.state)}${t.catering ? " · catering and events" : ""}</p>
+<h1 class="disp">${esc(t.name)}</h1><p class="cu">${esc(t.cuisines.join(" · "))}${t.price ? " · " + esc(t.price) : ""} · ${esc(t.city)}, ${esc(t.state)}${t.catering ? " · catering and events" : ""}</p>
 <span class="status"><i class="dot" id="dot"></i><span id="st">See this week's stops below</span></span>
 ${t.blurb ? `<p style="font-size:18px;max-width:680px">${esc(t.blurb)}</p>` : ""}
 <div class="btns">${t.phone ? `<a class="btn fire" href="${telOf(t.phone)}">Call ${esc(t.phone)}</a>` : ""}${t.order ? `<a class="btn ghost" href="${esc(t.order)}" rel="noopener nofollow">Order online</a>` : ""}${t.email ? `<a class="btn ghost" href="mailto:${esc(t.email)}">Email${t.catering ? " about catering" : ""}</a>` : ""}</div>

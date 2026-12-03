@@ -100,8 +100,9 @@ footer{background:var(--bg-2);border-top:1px solid var(--line);padding:34px 0;fo
 <section id="start"><div class="wrap" style="max-width:720px">
   <h2>Start Funding Watch</h2>
   <p>First 50 organisations at this price, and your rate is held for as long as you stay. Tell us enough to build your
-  profile and a principal sets it up &mdash; usually the same business day. <b>Nothing is charged until we
-  confirm we can cover your jurisdictions.</b></p>
+  profile, see it back, then start right away or ask us a question first. A principal sets it up &mdash; usually the
+  same business day. <b>If we can't cover your area properly, we tell you within a business day and refund you in
+  full.</b></p>
 
   <form id="f" autocomplete="on" style="margin-top:22px">
     <div class="row">
@@ -117,16 +118,21 @@ footer{background:var(--bg-2);border-top:1px solid var(--line);padding:34px 0;fo
       <label for="geography">Where you work</label><div class="hint">County and state, or a list of them</div><input id="geography" name="geography" type="text" required>
       <label for="programmes">What you would apply for</label><div class="hint">Housing, water, broadband, workforce, brownfields — whatever is realistic for you</div><textarea id="programmes" name="programmes" required></textarea>
       <label for="notes">Anything else we should know</label><div class="hint">Optional.</div><textarea id="notes" name="notes"></textarea>
-    <button id="b" type="submit">Start Funding Watch &mdash; $20 a month</button>
+    <label for="question">A question for us first?</label><div class="hint">Optional. Fill it in and press "ask a question first".</div><textarea id="question" name="question"></textarea>
+    <button id="b" type="submit" data-next="buy">Save my profile and start Funding Watch &mdash; $20 a month</button>
+    <button id="b2" type="submit" data-next="question" style="margin-top:10px;background:#fff;color:var(--plum);border:2px solid var(--plum)">Save my profile and ask a question first</button>
     <div class="msg" id="m"></div>
     <p class="note" style="margin-top:12px">Cancel any month. No setup fee. Nothing renews for a year without
     asking you first.</p>
   </form>
 
   <div class="done" id="done">
-    <h3>Got it &mdash; thank you.</h3>
-    <p>A principal will confirm we can cover your jurisdictions, then send the payment link and your first
-    weekly note. If we cannot cover you properly, we will say so and you will not be charged.</p>
+    <h3 id="dh">Your profile is saved.</h3>
+    <p id="dbuy"><b>One step left: start your membership.</b> Use the same email at checkout so we can match it to your
+    profile. A principal confirms coverage within a business day; if we can't cover your area properly, we refund you in full.</p>
+    <p id="dbtn"><a href="https://nesohq.gumroad.com/l/frdyh?source=profile" target="_blank" rel="noopener" style="display:inline-block;background:var(--plum);color:#fff;font-weight:700;padding:12px 22px;border-radius:999px;text-decoration:none">Start Funding Watch, $20 a month &rarr;</a></p>
+    <p id="dask" style="display:none"><b>Your question is with us.</b> A principal answers within a business day. Nothing is charged. When you're ready, start from the button below.</p>
+    <div id="dprof" style="margin:12px 0;padding:12px 14px;background:#fff;border:1px solid #CFE2D7;border-radius:12px;font-size:14.5px"></div>
     <p class="note" style="margin-top:8px">Anything to add: <a href="mailto:hello@nesohq.com">hello@nesohq.com</a> or text
     <a href="sms:+19012950322">(901) 295-0322</a>.</p>
   </div>
@@ -141,8 +147,12 @@ footer{background:var(--bg-2);border-top:1px solid var(--line);padding:34px 0;fo
 <script>
 var QUEUE="https://neso-queue.nesoai-us.workers.dev/submit", SERVICE="Funding Watch";
 var f=document.getElementById('f'), m=document.getElementById('m'), b=document.getElementById('b');
+/* 3 Dec 2026 (a principal): profile first, then start or ask, as on the Bid Desk. */
+var NEXT="buy";
 f.addEventListener('submit', function(e){
   e.preventDefault();
+  NEXT=(e.submitter&&e.submitter.getAttribute('data-next'))||'buy';
+  if(NEXT==='question'&&!document.getElementById('question').value.trim()){ m.className='msg err'; m.textContent='Type your question above, then press the same button again.'; document.getElementById('question').focus(); return; }
   var d={}; new FormData(f).forEach(function(v,k){ d[k]=v; });
   d.form="order"; d.report=SERVICE; d.status_hint="membership start requested";
   d.source=location.hostname+location.pathname;
@@ -152,14 +162,19 @@ f.addEventListener('submit', function(e){
     "PROFILE\n"+Object.keys(d).filter(function(k){
       return ["form","report","status_hint","source","submitted_at","message","name","company","email","phone","sms_consent"].indexOf(k)<0;
     }).map(function(k){ return k+": "+d[k]; }).join("\n")+"\n\n"+
-    "NEXT: confirm coverage, then send the payment link. Do not charge before coverage is confirmed.";
-  b.disabled=true; m.className='msg'; m.textContent='Sending\u2026';
+    (NEXT==="question" ? "CHOSE: ask a question first. Answer it; the checkout link is on their screen.\nQUESTION: "+(d.question||"")
+      : "CHOSE: start now (sent to Gumroad checkout). Confirm coverage within a business day; if we can't cover them, refund in full.");
+  d.next=NEXT;
+  b.disabled=true; document.getElementById('b2').disabled=true; m.className='msg'; m.textContent='Sending\u2026';
   fetch(QUEUE,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})
     .then(function(r){ if(!r.ok) throw new Error(r.status);
       f.style.display='none'; document.getElementById('done').style.display='block';
+      var esc=function(t){ return String(t).replace(/[&<>"]/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); };
+      document.getElementById('dprof').innerHTML='<b>Your '+SERVICE+' profile</b><br>'+Object.keys(d).filter(function(k){ return ["form","report","status_hint","source","submitted_at","message","sms_consent","next","question"].indexOf(k)<0&&d[k]; }).map(function(k){ return '<span style="color:#6e6878">'+esc(k.replace(/_/g,' '))+':</span> '+esc(d[k]); }).join('<br>');
+      if(NEXT==='question'){ document.getElementById('dh').textContent='Your profile and question are saved.'; document.getElementById('dbuy').style.display='none'; document.getElementById('dask').style.display='block'; }
       document.getElementById('done').scrollIntoView({behavior:'smooth'}); })
     .catch(function(){
-      b.disabled=false; m.className='msg err';
+      b.disabled=false; document.getElementById('b2').disabled=false; m.className='msg err';
       m.innerHTML='That did not send. Please <a href="mailto:hello@nesohq.com?subject='+
         encodeURIComponent(SERVICE+" \u2014 start request")+'&body='+encodeURIComponent(d.message)+
         '">email it to hello@nesohq.com</a> or text (901) 295-0322.';

@@ -101,7 +101,9 @@
       <label for="name">Truck or cart name</label><input type="text" id="name" maxlength="80" required>
       <label>What you serve <span class="hint">(pick up to three)</span></label><div class="cus" id="cus"></div>
       <label for="blurb">A line about your food <span class="hint">(up to 400 characters)</span></label><textarea id="blurb" maxlength="400" placeholder="Brisket smoked 14 hours over oak, and the sides to go with it."></textarea>
-      <label for="sells">What you sell <span class="hint">(your food, in your words)</span></label><textarea id="sells" maxlength="500" required placeholder="Smoked brisket, pulled pork and ribs, with mac and cheese and slaw on the side."></textarea>
+      <label for="sells">What you sell <span class="hint">(optional; a short overview in your words, not your whole menu)</span></label><textarea id="sells" maxlength="500" placeholder="Smoked meats and Southern sides: brisket, pulled pork, ribs, mac and cheese."></textarea>
+      <label>Your prices <span class="hint">(optional; the average price of one item)</span></label><div class="cus" id="prices">
+        <label><input type="radio" name="price" value="$"> $ <span class="hint">$1 to $10</span></label><label><input type="radio" name="price" value="$$"> $$ <span class="hint">$11 to $20</span></label><label><input type="radio" name="price" value="$$$"> $$$ <span class="hint">$21 to $30</span></label><label><input type="radio" name="price" value="$$$$"> $$$$ <span class="hint">over $30</span></label></div>
       <label for="why">Why you sell it <span class="hint">(optional, shown on your listing)</span></label><textarea id="why" maxlength="500" placeholder="It's my grandfather's recipe, and nobody in town was making it."></textarea>
       <label for="keep">What keeps you serving people <span class="hint">(optional, shown on your listing)</span></label><textarea id="keep" maxlength="500" placeholder="The regulars who come back every Friday, and seeing someone try it for the first time."></textarea>
 
@@ -167,7 +169,7 @@
   $("files").onchange = async function () { for (var f of Array.from($("files").files)) { if (keep + pics.length >= 4) break; try { pics.push(await shrink(f)); } catch (e) {} } $("files").value = ""; paint(); };
   function say(t, kind) { $("out").innerHTML = ""; var d = document.createElement("div"); d.className = "msg " + kind; d.textContent = t; $("out").appendChild(d); d.scrollIntoView({ behavior: "smooth", block: "center" }); }
   function body() {
-    var b = { name: $("name").value, cuisines: Array.from(document.querySelectorAll("#cus input:checked")).map(function (x) { return x.value; }), blurb: $("blurb").value, sells: $("sells").value, why: $("why").value, keep: $("keep").value, city: $("city").value, state: $("state").value.toUpperCase(), zip: $("zip").value,
+    var b = { name: $("name").value, cuisines: Array.from(document.querySelectorAll("#cus input:checked")).map(function (x) { return x.value; }), blurb: $("blurb").value, sells: $("sells").value, price: (document.querySelector("input[name=price]:checked") || {}).value || "", why: $("why").value, keep: $("keep").value, city: $("city").value, state: $("state").value.toUpperCase(), zip: $("zip").value,
       catering: $("catering").checked, special: $("special").value, phone: $("phone").value, email: $("email").value, showEmail: $("showEmail").checked, instagram: $("instagram").value, facebook: $("facebook").value, website: $("website").value, order: $("order").value,
       website2: $("website2").value, agree: $("agree").checked, images: pics.map(function (p) { return { b64: p }; }), keep: keep,
       menu: Array.from(document.querySelectorAll(".menu-row")).map(function (r) { return { name: r.querySelector(".n").value, price: r.querySelector(".p").value, desc: r.querySelector(".d").value }; }).filter(function (m) { return m.name.trim(); }),
@@ -193,6 +195,7 @@
     fetch(FT.API + "/own?id=" + encodeURIComponent(EID) + "&key=" + encodeURIComponent(EKEY || "")).then(function (r) { return r.json(); }).then(function (j) {
       if (!j.truck) { say("This edit link isn't right. Use the private link you saved when you listed your truck, or write to hello@nesohq.com.", "bad"); $("f").style.display = "none"; return; }
       var t = j.truck; imgKey = j.imgKey || ""; ["name", "blurb", "sells", "why", "keep", "city", "state", "zip", "special", "phone", "email", "instagram", "facebook", "website", "order"].forEach(function (k) { $(k).value = t[k] || ""; });
+      document.querySelectorAll("input[name=price]").forEach(function (x) { x.checked = x.value === (t.price || ""); });
       $("catering").checked = !!t.catering; $("showEmail").checked = !!t.showEmail; $("agree").checked = true;
       document.querySelectorAll("#cus input").forEach(function (x) { x.checked = (t.cuisines || []).indexOf(x.value) >= 0; });
       $("menu").innerHTML = ""; (t.menu || []).forEach(addItem); if (!(t.menu || []).length) addItem();
