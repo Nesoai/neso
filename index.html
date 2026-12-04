@@ -1568,10 +1568,11 @@ function viewAbout(){
         <p>17+ years in land use and development capital. Reads and approves every real-estate and Bird&rsquo;s Eye deliverable. <a class="tm-a" href="https://nesohq.gumroad.com/l/gugtzc?source=hub-about" target="_blank" rel="noopener">Ask our MPA &rarr;</a></p></div></div>
     </div>
     <div class="tm-web">
-      <div class="tm-wh"><div class="k" style="color:var(--gold)">Our team</div><p>Five departments, connected to each other, working day and night.</p></div>
+      <div class="tm-wh"><div class="k" style="color:var(--gold)">Our team</div><p>Six departments, connected to each other, working day and night.</p></div>
       ${(()=>{
         const D=[['search','Research',['Public bids','Grants','Private leads','County coverage','Eligibility checks']],
-                 ['map','Maps &amp; data',['Parcel data','Site selection','GIS layers']],
+                 ['map','Maps &amp; data',['Parcel data','Site selection']],
+                 ['chart','NESO Now',['Live channel','State numbers','Podcast','Shorts']],
                  ['clipboard','Client care',['Intake','Scheduling','Quotes','Follow-ups','Partners']],
                  ['doc','Publishing',['The Brief','Morning briefing','Website checks']],
                  ['gauge','Operations',['Orders','Accounts','Reporting','Planning']]];
@@ -1587,7 +1588,7 @@ function viewAbout(){
                `<text x="${(sx+(left?-10:right?10:0)).toFixed(1)}" y="${(sy+(left||right?5:(Math.sin(b)<0?-12:22))).toFixed(1)}" text-anchor="${left?'end':right?'start':'middle'}" class="w-st">${t}</text>`;});
           g+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="46" class="w-node"/><g transform="translate(${(x-12).toFixed(1)},${(y-21).toFixed(1)})" class="w-ic">${svg(d[0]).replace('<svg','<svg width="24" height="24"')}</g><text x="${x.toFixed(1)}" y="${(y+18).toFixed(1)}" text-anchor="middle" class="w-nt">${d[1]}</text>`;});
         g+=`<circle cx="${cx}" cy="${cy}" r="62" class="w-hub"/><text x="${cx}" y="${cy+9}" text-anchor="middle" class="w-ht">NESO</text>`;
-        return `<svg class="tm-svg" viewBox="0 30 1000 700" role="img" aria-label="NESO's team: NESO at the center, connected to Research, Maps and data, Client care, Publishing and Operations">${g}</svg>
+        return `<svg class="tm-svg" viewBox="0 30 1000 700" role="img" aria-label="NESO's team: NESO at the center, connected to Research, Maps and data, NESO Now, Client care, Publishing and Operations">${g}</svg>
           <div class="tm-list">${D.map(d=>`<div class="tm-li"><span class="tm-di">${svg(d[0])}</span><div><b>${d[1]}</b><p>${d[2].join(' &middot; ')}</p></div></div>`).join('')}</div>`;
       })()}
     </div>
