@@ -131,8 +131,8 @@ header{position:sticky;top:0;z-index:50;background:rgba(22,15,30,.82);backdrop-f
 .mi .mic svg{width:18px;height:18px}
 .mi .mt{font-size:13.5px;font-weight:600;color:var(--ink);line-height:1.15}
 .mi .mp{font-size:11px;color:var(--faint);font-family:var(--mono)}
-.megafoot{border-top:1px solid var(--line);padding:14px 0;display:flex;gap:18px;font-size:13px;color:var(--muted)}
-.megafoot a{cursor:pointer}.megafoot a:hover{color:var(--plum)}
+.megafoot{border-top:1px solid var(--line);padding:14px 0;display:flex;flex-wrap:wrap;gap:10px 18px;font-size:13px;color:var(--muted)}
+.megafoot a{cursor:pointer;white-space:nowrap}.megafoot a:hover{color:var(--plum)}
 .scrim{position:fixed;inset:66px 0 0;background:rgba(0,0,0,.4);z-index:48;display:none}
 .scrim.show{display:block}
 /* home */
@@ -575,7 +575,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 16px;margin-top:10px}
 <li><a href="https://siteshaper.nesohq.com/">SiteShaper</a> — lot in, scheme book out: site plan with setbacks and schematic floor plates with real proportions. Design, Site Intelligence and the Layout Editor all come with the Tools Pro pass.</li>
 </ul>
 
-<h2>Bird's Eye — written research on a named parcel</h2>
+<h2>Bird's Eye — written research on a parcel</h2>
 <p>Cited PDFs produced from primary sources — zoning codes, GIS layers, overlays, public records — and reviewed by a principal before release. The clock starts at scope confirmation, never at checkout. Ordered at <a href="https://birdseye.nesohq.com/">birdseye.nesohq.com</a>.</p>
 <ul>
 <li>Zoning &amp; Entitlement Readiness — quoted to its scope, two business days.</li>
@@ -1291,7 +1291,7 @@ function viewTools(){
     <div class="oppwide" data-cat="re" style="margin-top:14px">
       <div class="ow-ic">${svg('clipboard')}</div>
       <div><h4>Need it researched instead of calculated?</h4>
-      <p>Bird&rsquo;s Eye is NESO&rsquo;s location-intelligence practice &mdash; written research on a named parcel, released by a principal, flat price and a stated turnaround. Not a tool, and not priced like one.</p></div>
+      <p>Bird&rsquo;s Eye is NESO&rsquo;s location-intelligence practice &mdash; written research on a parcel, released by a principal, flat price and a stated turnaround. Not a tool, and not priced like one.</p></div>
       <button onclick="go('/birdseye')">About Bird&rsquo;s Eye &rarr;</button>
     </div>
     </div></div>`;
@@ -1450,7 +1450,7 @@ function viewAbout(){
   /* About, rebuilt 4 Dec 2026 (a principal: "outdated … clear, authentic and visually appealing").
      Facts restate the principals' own bios on hello.html and builders.html. No operating state is named. */
   const people=[
-    {img:'/img/mallory-picture.jpg',name:'Mallory Bailey, MBA',role:'Owner &amp; Manager',sub:'Business, planning and the tools',
+    {img:'/img/mallory-picture.jpg',name:'Mallory Bailey, MBA',role:'',sub:'Business, planning and the tools',
      bio:'Mallory has worked in real-estate development since 2005, alongside contractors, engineers and architects. She was a Director of Planning from 2018 to 2025, a project manager on more than 1.5 million square feet of historic redevelopment in Memphis (LEED Platinum), a general contractor and a real-estate agent. She runs NESO and built the software it runs on, including all eight free tools.',
      does:['Grant and funding strategy','Business plans and financial models','Market research','Websites, brand and data'],
      creds:['MBA','Procore Certified','SWPPP','HUD Section 3','LEED Green Associate']},
@@ -1462,7 +1462,7 @@ function viewAbout(){
   ];
   const makes=[
     ['browser','Eight free tools','Pro formas, capital stacks, business models, market studies, grants and site plans. Free in your browser, no account.',"go('/tools')"],
-    ['map','Bird&rsquo;s Eye','Cited research on a named parcel: zoning, feasibility, location data and power, reviewed before release.',"go('/birdseye')"],
+    ['map','Bird&rsquo;s Eye','Cited research on a parcel: zoning, feasibility, location data and power, reviewed before release.',"go('/birdseye')"],
     ['clipboard','Services','Grant writing, plans, market research and proposals, quoted in writing before any work starts.',"go('/services')"],
     ['pin','Delta Circle','A membership for main-street businesses: bids, funding leads, a website and a monthly meeting.',"go('/deltacircle')"],
     ['chart','NESO Now','A live channel reading grants, public bids and the official numbers behind small business.',"location.href='https://now.nesohq.com/?source=hub-about'"],
@@ -1559,9 +1559,9 @@ function viewAbout(){
   </div>
 
   <h2>Who you work with</h2>
-  <p class="ab-sub">Two principals own the work, and we bring in vetted specialists when a project needs more. You always know who is responsible.</p>
+  <p class="ab-sub">Two principals do the work, and we bring in specialists when a project needs more. You always know who is responsible.</p>
   <div class="ab-people">${people.map(p=>`<article class="ab-card">
-      <div class="ab-phead">${p.img?`<img src="${p.img}" alt="${p.name.replace(/,.*/,'')}" loading="lazy">`:`<span class="ab-av">${svg(p.icon)}</span>`}<div><h3>${p.name}</h3><div class="r">${p.role}</div><div class="s">${p.sub}</div></div></div>
+      <div class="ab-phead">${p.img?`<img src="${p.img}" alt="${p.name.replace(/,.*/,'')}" loading="lazy">`:`<span class="ab-av">${svg(p.icon)}</span>`}<div><h3>${p.name}</h3>${p.role?`<div class="r">${p.role}</div>`:''}<div class="s">${p.sub}</div></div></div>
       <p>${p.bio}</p>
       <div class="ab-lbl">Works on</div><div class="ab-chips">${p.does.map(x=>`<span class="ab-chip">${x}</span>`).join('')}</div>
       <div class="ab-lbl">Credentials and record</div><div class="ab-chips">${p.creds.map(x=>`<span class="ab-chip g">${x}</span>`).join('')}</div>
