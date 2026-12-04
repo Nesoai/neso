@@ -545,7 +545,6 @@ footer{border-top:1px solid var(--line);padding:20px 0 16px;margin-top:10px}
   <button class="nlink hidemob" id="nav-products" onclick="go('/products')">Products</button>
   <button class="nlink hidemob" id="nav-birdseye" onclick="go('/birdseye')">Bird&rsquo;s Eye</button>
   <button class="nlink hidemob" id="nav-deltacircle" onclick="go('/deltacircle')">Delta Circle</button>
-  <button class="nlink hidemob" id="nav-pricing" onclick="go('/pricing')">Pricing</button>
   <button class="nlink hidemob" id="nav-about" onclick="go('/about')">About</button>
   <button class="nlink hidemob" id="nav-live" onclick="go('/live')"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#c4302b;margin-right:6px;vertical-align:1px"></span>Live</button>
   <button class="iconbtn menu-ic" id="navMenu" onclick="toggleMega()" aria-label="Menu" aria-expanded="false" title="Menu"><svg class="i" viewBox="0 0 24 24"><path d="M4 7 H20"/><path d="M4 12 H20"/><path d="M4 17 H20"/></svg></button> <button class="theme-tg" id="themeTg" onclick="toggleTheme()" aria-label="Switch between light and dark mode" title="Switch light / dark mode"><span id="themeIco"></span></button>
@@ -827,7 +826,7 @@ function route(keepScroll){
   $('app').innerHTML=html;
   if(p.length===0 || (p[0]!=='services'&&p[0]!=='service'&&p[0]!=='tools'&&p[0]!=='pricing'&&p[0]!=='about'&&p[0]!=='how'&&p[0]!=='opportunities'&&p[0]!=='faq'&&p[0]!=='legal')){  }
   if(!keepScroll) window.scrollTo(0,0);
-  ['home','services','tools','products','sites','birdseye','deltacircle','pricing','about'].forEach(n=>{const e=$('nav-'+n); if(e) e.classList.toggle('on', (p[0]||'home')===n);});
+  ['home','services','tools','products','sites','birdseye','deltacircle','about'].forEach(n=>{const e=$('nav-'+n); if(e) e.classList.toggle('on', (p[0]||'home')===n || (n==='services' && (p[0]==='pricing'||p[0]==='service')));});   // Pricing (credits) sits under Services (a principal, 4 Dec)
   /* NESO Live, Nuggie & Wormy and the state numbers each have one page of their own and appear on no other tab
      (a principal, 4 Dec 2026): #/live, #/nuggie, #/numbers. */
   [['watch-live','live'],['nuggie-and-wormy','nuggie'],['state-numbers','numbers']].forEach(([id,r])=>{const e=$(id); if(e) e.hidden=(p[0]!==r);});
@@ -1205,7 +1204,7 @@ function viewServices(g,query){
   const tabs=[['all','All'],['biz','Business & Growth'],['re','Real Estate & Land']];
   return `<div class="wrap view">
     <div class="vhead"><div class="k">Services</div><h1>What do you need?</h1>
-      <p>Pick a service to see what's included, turnaround, and pricing. Everything is priced in dollars — <b style="color:var(--gold-d)">1 credit = $50</b>.</p></div>
+      <p>Pick a service to see what's included, turnaround, and pricing. Everything is priced in dollars — <b style="color:var(--gold-d)">1 credit = $50</b>. <a onclick="go('/pricing')" style="cursor:pointer;color:var(--gold-d);font-weight:600">How credits and pricing work &rarr;</a></p></div>
     <div class="tabs">${tabs.map(t=>`<button class="tab ${g===t[0]?'on':''}" onclick="go('/services?g=${t[0]}')">${t[1]}</button>`).join('')}</div>
     <div class="sfilter"><input type="text" placeholder="Search services…" value="${(query||'').replace(/"/g,'&quot;')}" oninput="go('/services?g=${g}&q='+encodeURIComponent(this.value))"></div>
     ${body}</div>`;
@@ -2231,7 +2230,7 @@ function megaHTML(){
     <div class="megacol ${gr.k}"><h4>${gr.label}</h4><div class="megaitems">${SERVICES.filter(s=>s.grp===gr.k).map(s=>`
       <div class="mi ${gr.k}" onclick="go('/service/${s.id}');closeMega()"><div class="mic">${svg(s.ic)}</div>
         <div><div class="mt">${s.name}</div><div class="mp">${fromPrice(s)}</div></div></div>`).join('')}</div></div>`).join('')}
-    </div><div class="megafoot"><a onclick="go('/services');closeMega()">All services &rarr;</a><a onclick="go('/products');closeMega()">All products</a><a onclick="go('/sites');closeMega()">Our sites</a><a onclick="go('/tools');closeMega()">Tools</a><a onclick="go('/birdseye');closeMega()">Bird&rsquo;s Eye</a><a onclick="go('/deltacircle');closeMega()">Delta Circle</a><a onclick="go('/live');closeMega()">NESO Live</a><a onclick="go('/numbers');closeMega()">State numbers</a><a onclick="go('/nuggie');closeMega()">Nuggie &amp; Wormy</a><a href="/tools-pro">Tools Pro pass</a><a href="https://communities.nesohq.com/?source=hub-menu">For cities &amp; counties</a><a href="https://contractors.nesohq.com/?source=hub-menu">For contractors</a><a href="https://nonprofits.nesohq.com/?source=hub-menu">For nonprofits</a><a href="https://agents.nesohq.com/?source=hub-menu">For agents</a><a onclick="go('/about');closeMega()">About</a><a onclick="go('/opportunities');closeMega()">Live bid opportunities</a><a onclick="go('/pricing');closeMega()">Why credits &amp; pricing</a><a onclick="go('/tools');closeMega()">Free tools</a><a onclick="go('/opportunities');closeMega()">Bids &amp; grants</a></div></div>`;
+    </div><div class="megafoot"><a onclick="go('/services');closeMega()">All services &rarr;</a><a onclick="go('/pricing');closeMega()">Services pricing (credits)</a><a onclick="go('/products');closeMega()">All products</a><a onclick="go('/sites');closeMega()">Our sites</a><a onclick="go('/tools');closeMega()">Tools</a><a onclick="go('/birdseye');closeMega()">Bird&rsquo;s Eye</a><a onclick="go('/deltacircle');closeMega()">Delta Circle</a><a onclick="go('/live');closeMega()">NESO Live</a><a onclick="go('/numbers');closeMega()">State numbers</a><a onclick="go('/nuggie');closeMega()">Nuggie &amp; Wormy</a><a href="/tools-pro">Tools Pro pass</a><a href="https://communities.nesohq.com/?source=hub-menu">For cities &amp; counties</a><a href="https://contractors.nesohq.com/?source=hub-menu">For contractors</a><a href="https://nonprofits.nesohq.com/?source=hub-menu">For nonprofits</a><a href="https://agents.nesohq.com/?source=hub-menu">For agents</a><a onclick="go('/about');closeMega()">About</a><a onclick="go('/opportunities');closeMega()">Live bid opportunities</a><a onclick="go('/tools');closeMega()">Free tools</a><a onclick="go('/opportunities');closeMega()">Bids &amp; grants</a></div></div>`;
 }
 function toggleMega(){ const m=$('mega'); const open=m.classList.contains('show'); if(open)closeMega(); else{ m.innerHTML=megaHTML(); m.classList.add('show'); $('scrim').classList.add('show');
     const b=$('navMenu'); if(b) b.setAttribute('aria-expanded','true'); } }
