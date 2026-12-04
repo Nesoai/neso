@@ -1559,14 +1559,70 @@ function viewAbout(){
   </div>
 
   <h2>Who you work with</h2>
-  <p class="ab-sub">Two principals do the work, and we bring in specialists when a project needs more. You always know who is responsible.</p>
-  <div class="ab-people">${people.map(p=>`<article class="ab-card">
-      <div class="ab-phead">${p.img?`<img src="${p.img}" alt="${p.name.replace(/,.*/,'')}" loading="lazy">`:`<span class="ab-av">${svg(p.icon)}</span>`}<div><h3>${p.name}</h3>${p.role?`<div class="r">${p.role}</div>`:''}<div class="s">${p.sub}</div></div></div>
-      <p>${p.bio}</p>
-      <div class="ab-lbl">Works on</div><div class="ab-chips">${p.does.map(x=>`<span class="ab-chip">${x}</span>`).join('')}</div>
-      <div class="ab-lbl">Credentials and record</div><div class="ab-chips">${p.creds.map(x=>`<span class="ab-chip g">${x}</span>`).join('')}</div>
-      ${p.cta?`<a class="ab-pcta" href="${p.cta.href}" target="_blank" rel="noopener">${p.cta.t} &rarr;</a>`:''}
-    </article>`).join('')}</div>
+  <p class="ab-sub">Two principals lead our team. Every piece of work has a principal responsible for it.</p>
+  <div class="tm">
+    <div class="tm-leads">
+      <div class="tm-lead"><img class="tm-ph" src="/img/mallory-picture.jpg" alt="Mallory Bailey" loading="lazy"><div><h3>Mallory Bailey, MBA</h3><div class="tm-s">Business, planning and the tools</div>
+        <p>In real-estate development since 2005: Director of Planning, project manager on 1.5M+ SF of historic redevelopment, general contractor. Built all eight NESO tools.</p></div></div>
+      <div class="tm-lead"><div><h3>Reviewing principal, MPA</h3><div class="tm-s">Real estate, land and entitlements</div>
+        <p>17+ years in land use and development capital. Reads and approves every real-estate and Bird&rsquo;s Eye deliverable. <a class="tm-a" href="https://nesohq.gumroad.com/l/gugtzc?source=hub-about" target="_blank" rel="noopener">Ask our MPA &rarr;</a></p></div></div>
+    </div>
+    <div class="tm-web">
+      <div class="tm-wh"><div class="k" style="color:var(--gold)">Our team</div><p>Five departments, connected to each other and to the principals, working day and night.</p></div>
+      ${(()=>{
+        const D=[['search','Research',['Public bids','Grants','Private leads','County coverage','Eligibility checks']],
+                 ['map','Maps &amp; data',['Parcel data','Site selection','GIS layers']],
+                 ['clipboard','Client care',['Intake','Scheduling','Quotes','Follow-ups','Partners']],
+                 ['doc','Publishing',['The Brief','Morning briefing','Website checks']],
+                 ['gauge','Operations',['Orders','Accounts','Reporting','Planning']]];
+        const cx=500,cy=370,R=190,n=D.length,ang=i=>-Math.PI/2+i*2*Math.PI/n;
+        const pt=(r,a)=>[cx+r*Math.cos(a),cy+r*Math.sin(a)];
+        const poly=r=>D.map((_,i)=>pt(r,ang(i)).map(v=>v.toFixed(1)).join(',')).join(' ');
+        let g='';
+        [65,128,190,255].forEach((r,k)=>g+=`<polygon points="${poly(r)}" class="w-ring${k==2?' w-main':''}"/>`);
+        D.forEach((_,i)=>{const [x,y]=pt(R,ang(i)); g+=`<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" class="w-spoke"/>`;});
+        D.forEach((d,i)=>{const a=ang(i),[x,y]=pt(R,a),m=d[2].length,spread=Math.min(2.1,0.5*(m-1));
+          d[2].forEach((t,j)=>{const b=a+(m==1?0:-spread/2+spread*j/(m-1)),sx=x+118*Math.cos(b),sy=y+118*Math.sin(b),left=Math.cos(b)<-0.3,right=Math.cos(b)>0.3;
+            g+=`<line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${sx.toFixed(1)}" y2="${sy.toFixed(1)}" class="w-leg"/><circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="5" class="w-sat"/>`+
+               `<text x="${(sx+(left?-10:right?10:0)).toFixed(1)}" y="${(sy+(left||right?5:(Math.sin(b)<0?-12:22))).toFixed(1)}" text-anchor="${left?'end':right?'start':'middle'}" class="w-st">${t}</text>`;});
+          g+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="46" class="w-node"/><g transform="translate(${(x-12).toFixed(1)},${(y-21).toFixed(1)})" class="w-ic">${svg(d[0]).replace('<svg','<svg width="24" height="24"')}</g><text x="${x.toFixed(1)}" y="${(y+18).toFixed(1)}" text-anchor="middle" class="w-nt">${d[1]}</text>`;});
+        g+=`<circle cx="${cx}" cy="${cy}" r="62" class="w-hub"/><text x="${cx}" y="${cy+9}" text-anchor="middle" class="w-ht">NESO</text>`;
+        return `<svg class="tm-svg" viewBox="0 30 1000 700" role="img" aria-label="NESO's team: NESO at the center, connected to Research, Maps and data, Client care, Publishing and Operations">${g}</svg>
+          <div class="tm-list">${D.map(d=>`<div class="tm-li"><span class="tm-di">${svg(d[0])}</span><div><b>${d[1]}</b><p>${d[2].join(' &middot; ')}</p></div></div>`).join('')}</div>`;
+      })()}
+    </div>
+  </div>
+  <style>
+    .ab .tm{margin-bottom:64px}
+    .ab .tm-leads{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
+    .ab .tm-lead{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+    .ab .tm-ph{width:72px;height:72px;border-radius:50%;object-fit:cover;flex:0 0 auto}
+    .ab .tm-lead h3{font-family:var(--serif);font-size:20px;margin:2px 0 2px}
+    .ab .tm-s{font-size:13.5px;color:var(--plum);font-weight:600;margin-bottom:8px}
+    .ab .tm-lead p{font-size:14.5px;line-height:1.6;color:var(--muted);margin:0}
+    .ab .tm-a{color:var(--gold-d);font-weight:600;text-decoration:none;white-space:nowrap}
+    .ab .tm-web{border-radius:24px;padding:26px 26px 10px;background:radial-gradient(circle at 50% 55%,#4a2271,var(--plum-d) 70%);color:#fff;overflow:hidden}
+    .ab .tm-wh p{margin:0;color:rgba(255,255,255,.82);font-size:15.5px}
+    .ab .tm-svg{display:block;width:100%;max-width:900px;margin:0 auto;height:auto}
+    .ab .tm-svg .w-ring{fill:none;stroke:rgba(255,255,255,.10);stroke-width:1.2}
+    .ab .tm-svg .w-main{stroke:rgba(231,184,75,.55);stroke-width:2}
+    .ab .tm-svg .w-spoke{stroke:rgba(231,184,75,.55);stroke-width:2}
+    .ab .tm-svg .w-leg{stroke:rgba(255,255,255,.28);stroke-width:1.2}
+    .ab .tm-svg .w-sat{fill:#E7B84B}
+    .ab .tm-svg .w-st{fill:rgba(255,255,255,.85);font:500 15px Inter,system-ui,sans-serif}
+    .ab .tm-svg .w-node{fill:#5B2A86;stroke:#E7B84B;stroke-width:2.5}
+    .ab .tm-svg .w-ic svg{color:#E7B84B;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .ab .tm-svg .w-nt{fill:#fff;font:700 13.5px Inter,system-ui,sans-serif}
+    .ab .tm-svg .w-hub{fill:#E7B84B}
+    .ab .tm-svg .w-ht{fill:#1c1503;font:700 26px Fraunces,Georgia,serif}
+    .ab .tm-svg .w-hs{fill:#1c1503;font:600 12.5px Inter,system-ui,sans-serif}
+    .ab .tm-list{display:none}
+    .ab .tm-li{display:flex;gap:12px;padding:12px 0;border-top:1px solid rgba(255,255,255,.14)}
+    .ab .tm-li b{display:block;font-size:15.5px} .ab .tm-li p{margin:2px 0 0;font-size:13.5px;color:rgba(255,255,255,.78)}
+    .ab .tm-di{flex:0 0 34px;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(231,184,75,.18);color:var(--gold)} .ab .tm-di svg{width:18px;height:18px}
+    @media(max-width:900px){.ab .tm-leads{grid-template-columns:1fr}}
+    @media(max-width:640px){.ab .tm-svg{display:none}.ab .tm-list{display:block;margin-top:14px}.ab .tm-web{padding:22px}}
+  </style>
 
   <h2>What NESO makes</h2>
   <p class="ab-sub">One company, a few kinds of help. Start free, and pay only for the work you want done.</p>
