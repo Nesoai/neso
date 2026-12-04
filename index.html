@@ -1468,14 +1468,7 @@ function viewAbout(){
     ['chart','NESO Now','A live channel reading grants, public bids and the official numbers behind small business.',"location.href='https://now.nesohq.com/?source=hub-about'"],
     ['present','Nuggie &amp; Wormy','Our Peekhop Studios cartoon: two dinosaur siblings who show children how real cities work.',"go('/nuggie')"]
   ];
-  const how=[
-    ['search','You ask','Tell us what you need, or start with a free tool. No account and no card. The tools run in your browser, so what you type stays with you.','Free'],
-    ['doc','Written quote','Within one business day: the scope and a price in credits ($50 each). Prices are public and the same for everyone.','1 day'],
-    ['target','Your yes','Nothing starts until you approve the quote. That is the only point where you pay.','You decide'],
-    ['study','The work','Research, plans and reports, with every figure cited to the code, map or public record it came from.','Cited'],
-    ['award','Sign-off','Charles approves real-estate and land work before it leaves. Mallory reviews business work.','Reviewed'],
-    ['present','Delivered','Yours to keep and share, with sources you can check. Unused credits roll over.','Done']
-  ];
+  const free=[['Eight free tools',"go('/tools')"],['NESO Now',"location.href='https://now.nesohq.com/?source=hub-about'"],['Nuggie &amp; Wormy episodes and club',"go('/nuggie')"],['The public bid board',"go('/opportunities')"],['The Brief&rsquo;s free letter',"location.href='https://brief.nesohq.com/?source=hub-about'"],['Asking about a project',"openDrawer()"]];
   return `<div class="wrap view ab">
   <style>
     .ab .abhero{display:grid;grid-template-columns:1.25fr .9fr;gap:48px;align-items:center;margin-bottom:56px}
@@ -1514,18 +1507,16 @@ function viewAbout(){
     .ab .ab-mk .ic svg{width:22px;height:22px}
     .ab .ab-mk h3{font-size:17.5px;margin:0 0 6px}
     .ab .ab-mk p{font-size:14.5px;line-height:1.55;color:var(--muted);margin:0}
-    .ab .ab-tl{list-style:none;margin:0 0 64px;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:14px;position:relative}
-    .ab .ab-tl:before{content:"";position:absolute;left:calc(100%/12);right:calc(100%/12);top:27px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--plum-core),var(--gold))}
-    .ab .ab-st{position:relative}
-    .ab .ab-node{display:flex;justify-content:center;margin-bottom:14px}
-    .ab .ab-dot{position:relative;z-index:1;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:3px solid var(--plum-core);color:var(--plum);box-shadow:0 8px 20px -12px rgba(36,22,51,.6)}
-    .ab .ab-st:last-child .ab-dot{background:var(--gold);border-color:var(--gold);color:#1c1503}
-    .ab .ab-dot svg{width:24px;height:24px}
-    .ab .ab-tx{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 14px 15px;height:calc(100% - 70px)}
-    .ab .ab-n{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);margin-bottom:6px}
-    .ab .ab-n b{color:var(--gold-d);font-weight:600}
-    .ab .ab-tx h3{font-family:var(--serif);font-size:18px;margin:0 0 6px}
-    .ab .ab-tx p{font-size:13.5px;line-height:1.55;color:var(--muted);margin:0}
+    .ab .ab-two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:64px}
+    .ab .ab-pr{display:flex;gap:18px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;position:relative;overflow:hidden}
+    .ab .ab-pr:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(180deg,var(--plum-core),var(--gold))}
+    .ab .ab-pi{flex:0 0 54px;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;border:3px solid var(--plum-core);color:var(--plum)}
+    .ab .ab-pr:last-child .ab-pi{background:var(--gold);border-color:var(--gold);color:#1c1503}
+    .ab .ab-pi svg{width:24px;height:24px}
+    .ab .ab-pr h3{font-family:var(--serif);font-size:22px;margin:4px 0 8px}
+    .ab .ab-pr p{font-size:15.5px;line-height:1.65;color:var(--muted);margin:0 0 14px}
+    .ab .ab-lk{cursor:pointer;text-decoration:none}
+    .ab .ab-lk:hover{border-color:var(--plum)}
     .ab .ab-band{border-radius:24px;padding:34px;background:linear-gradient(135deg,var(--plum-core),var(--plum-d));color:#fff;display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
     .ab .ab-band h2{color:#fff;margin:0 0 6px}
     .ab .ab-band p{margin:0;color:rgba(255,255,255,.82);font-size:16px;max-width:560px}
@@ -1534,7 +1525,7 @@ function viewAbout(){
     .ab .ab-band .b1{background:var(--gold);color:#1c1503;border:0;border-radius:999px;padding:12px 20px;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none}
     .ab .ab-band .b2{border:1.5px solid rgba(255,255,255,.6);color:#fff;border-radius:999px;padding:11px 18px;font-weight:600;font-size:15px;text-decoration:none}
     .ab .ab-fine{font-size:12.5px;color:var(--faint);margin-top:18px}
-    @media(max-width:900px){.ab .ab-tl{grid-template-columns:1fr;gap:0}.ab .ab-tl:before{left:27px;right:auto;top:28px;bottom:28px;width:3px;height:auto;background:linear-gradient(180deg,var(--plum-core),var(--gold))}.ab .ab-st{display:flex;gap:16px;padding-bottom:16px}.ab .ab-node{margin:0;flex:0 0 56px}.ab .ab-tx{height:auto;flex:1}}
+    @media(max-width:900px){.ab .ab-two{grid-template-columns:1fr}}@media(max-width:560px){.ab .ab-pr{flex-direction:column;gap:12px;padding:22px}}
     @media(max-width:900px){.ab .abhero{grid-template-columns:1fr;gap:28px}.ab .ab-duo{height:280px;max-width:420px}.ab .ab-stats{grid-template-columns:repeat(2,1fr)}.ab .ab-people,.ab .ab-how{grid-template-columns:1fr}.ab .ab-makes{grid-template-columns:1fr 1fr}}
     @media(max-width:560px){.ab .ab-makes{grid-template-columns:1fr}.ab .ab-phead img{width:74px;height:74px}.ab .ab-band{padding:24px}.ab .ab-duo{height:240px}}
   </style>
@@ -1571,11 +1562,18 @@ function viewAbout(){
   <div class="ab-makes">${makes.map(m=>`<div class="ab-mk" role="link" tabindex="0" onclick="${m[3]}" onkeydown="if(event.key==='Enter'){${m[3]}}"><div class="ic">${svg(m[0])}</div><h3>${m[1]}</h3><p>${m[2]}</p></div>`).join('')}</div>
 
   <h2>How we work</h2>
-  <p class="ab-sub">What happens when you reach out, from the first question to the finished work.</p>
-  <ol class="ab-tl">${how.map((h,i)=>`<li class="ab-st"><div class="ab-node"><span class="ab-dot">${svg(h[0])}</span></div><div class="ab-tx"><div class="ab-n">Step ${i+1} &middot; <b>${h[3]}</b></div><h3>${h[1]}</h3><p>${h[2]}</p></div></li>`).join('')}</ol>
+  <p class="ab-sub">Two things that hold for everything NESO makes.</p>
+  <div class="ab-two">
+    <div class="ab-pr"><div class="ab-pi">${svg('target')}</div><div><h3>Free to start</h3>
+      <p>Every part of NESO has a free way in. Use it as long as you like, and pay only if you want more.</p>
+      <div class="ab-chips">${free.map(f=>`<a class="ab-chip ab-lk" onclick="${f[1]}">${f[0]}</a>`).join('')}</div></div></div>
+    <div class="ab-pr"><div class="ab-pi"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5 H20 V16 H11 L6 20 V16 H4 Z"/><path d="M8 10 H16"/><path d="M8 13 H13"/></svg></div><div><h3>A real person answers</h3>
+      <p>Write to <a href="mailto:hello@nesohq.com">hello@nesohq.com</a> or use the form, and someone on NESO&rsquo;s team replies within one business day.</p>
+      <div class="ab-chips"><a class="ab-chip ab-lk" onclick="openDrawer()">Tell us what you need</a><a class="ab-chip ab-lk" href="mailto:hello@nesohq.com">hello@nesohq.com</a></div></div></div>
+  </div>
 
   <div class="ab-band">
-    <div><h2>Have a question or a project?</h2><p>Tell us what you need. A person on NESO&rsquo;s team replies within one business day, and nothing is charged to ask. Or write to <a href="mailto:hello@nesohq.com">hello@nesohq.com</a>.</p></div>
+    <div><h2>Have a question or a project?</h2><p>Start with a free tool, or tell us what you need. Nothing is charged to ask.</p></div>
     <div class="ab-btns"><button class="b1" onclick="openDrawer()">Tell us what you need</button><a class="b2" onclick="go('/tools')" style="cursor:pointer">Try a free tool</a></div>
   </div>
   <p class="ab-fine">NESO is a brand of NESO HQ LLC. Peekhop Studios is a NESO HQ LLC brand. Nothing on this site is legal, tax, lending or investment advice.</p>
