@@ -698,43 +698,66 @@ footer{border-top:1px solid var(--line);padding:20px 0 16px;margin-top:10px}
   </script>
 </section>
 
-<!-- Nuggie & Wormy: why a family show belongs at NESO (HQ note #107, Mallory, 4 Dec 2026) -->
+<!-- Nuggie & Wormy: future builders and NESO's web of value (HQ note #107, Mallory, rewritten 4 Dec 2026) -->
 <section class="neso-peek" id="nuggie-and-wormy" aria-labelledby="neso-peek-h">
   <style>
     .neso-peek{max-width:960px;margin:48px auto;padding:0 16px}
     .neso-peek .np-kicker{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-d,#C79A3A);margin:0 0 6px}
     .neso-peek h2{margin:0 0 8px}
-    .neso-peek .np-lede{margin:0 0 20px;font-size:17px;opacity:.9;max-width:720px}
-    .neso-peek .np-grid{display:grid;grid-template-columns:1fr;gap:14px;margin:0 0 20px}
-    @media (min-width:700px){.neso-peek .np-grid{grid-template-columns:1fr 1fr}}
-    .neso-peek .np-card{background:var(--card,#fff);border:1px solid var(--line,#e5dcef);border-radius:12px;padding:16px 18px}
-    .neso-peek .np-card h3{margin:0 0 6px;font-size:16px;color:var(--plum-core,#5B2A86)}
-    .neso-peek .np-card p{margin:0;font-size:15px;line-height:1.5;opacity:.88}
+    .neso-peek .np-lede{margin:0 0 22px;font-size:17px;opacity:.9;max-width:760px}
+    .neso-peek .np-learn{display:grid;grid-template-columns:1fr;gap:12px;margin:0 0 28px}
+    @media (min-width:700px){.neso-peek .np-learn{grid-template-columns:repeat(4,1fr)}}
+    .neso-peek .np-card{background:var(--card,#fff);border:1px solid var(--line,#e5dcef);border-radius:12px;padding:14px 16px}
+    .neso-peek .np-card h3{margin:0 0 4px;font-size:16px;color:var(--plum-core,#5B2A86)}
+    .neso-peek .np-card p{margin:0;font-size:14.5px;line-height:1.5;opacity:.88}
+    .neso-peek .np-two{display:grid;grid-template-columns:1fr;gap:20px;align-items:center;margin:0 0 22px}
+    @media (min-width:760px){.neso-peek .np-two{grid-template-columns:1.15fr 1fr}}
+    .neso-peek .np-two h3{margin:0 0 8px;font-size:20px}
+    .neso-peek .np-two p{margin:0 0 10px;font-size:15.5px;line-height:1.55;opacity:.9}
+    .neso-peek ul.np-strands{margin:0;padding-left:18px} .neso-peek ul.np-strands li{margin:0 0 6px;font-size:15px;line-height:1.5}
+    .neso-peek .np-web{width:100%;max-width:420px;height:auto;display:block;margin:0 auto}
+    .neso-peek .np-web .w line{stroke:var(--plum-core,#5B2A86);stroke-opacity:.28;stroke-width:1.4}
+    .neso-peek .np-web circle{fill:var(--card,#fff);stroke:var(--plum-core,#5B2A86);stroke-width:1.6}
+    .neso-peek .np-web .kid circle{fill:#FBF4E4;stroke:var(--gold-d,#C79A3A);stroke-width:2}
+    .neso-peek .np-web .hub circle{fill:var(--plum-core,#5B2A86);stroke:none}
+    .neso-peek .np-web text{font:600 10.5px/1 Inter,system-ui,sans-serif;text-anchor:middle;fill:currentColor}
+    .neso-peek .np-web .hub text{fill:#fff;font-size:10px;font-weight:500} .neso-peek .np-web .hub text.big{font-size:17px;font-weight:700}
     .neso-peek .np-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
     .neso-peek .np-btn{display:inline-block;background:var(--plum-core,#5B2A86);color:#fff;text-decoration:none;font-weight:600;border-radius:999px;padding:10px 20px}
     .neso-peek .np-btn.alt{background:transparent;color:var(--plum-core,#5B2A86);border:1.5px solid var(--plum-core,#5B2A86)}
     .neso-peek .np-note{font-size:13px;opacity:.7;margin:14px 0 0}
-    @media (prefers-color-scheme:dark){.neso-peek .np-card h3{color:var(--plum,#be93de)}.neso-peek .np-btn.alt{color:var(--plum,#be93de);border-color:var(--plum,#be93de)}}
+    @media (prefers-color-scheme:dark){.neso-peek .np-card h3{color:var(--plum,#be93de)}.neso-peek .np-btn.alt{color:var(--plum,#be93de);border-color:var(--plum,#be93de)}
+      .neso-peek .np-web .kid circle{fill:#2a2216}.neso-peek .np-web .w line{stroke:var(--plum,#be93de)}.neso-peek .np-web circle{stroke:var(--plum,#be93de)}}
   </style>
   <p class="np-kicker">Peekhop Studios · a NESO brand</p>
-  <h2 id="neso-peek-h">The Adventures of Nuggie &amp; Wormy</h2>
-  <p class="np-lede">Nuggie and Wormy are robot dinosaur siblings who travel across America with their family. In every city they explore the
-    geography, history, weather, science and food that make it special, with calm bedtime stories in the evening.</p>
+  <h2 id="neso-peek-h">Nuggie &amp; Wormy: where future builders start</h2>
+  <p class="np-lede">Every business and every community is built by people who once learned how places work. Nuggie and Wormy, robot
+    dinosaur siblings who travel across America with their family, show children how real cities are planned, built and lived in,
+    one city at a time.</p>
 
-  <h3 style="margin:0 0 12px">Why a family show belongs at NESO</h3>
-  <div class="np-grid">
-    <div class="np-card"><h3>It's a working proof of our systems</h3>
-      <p>NESO builds digital infrastructure: automated publishing, data checks and production pipelines. The show is made on
-        that same stack, every week. When we build a system for a client, you can see one running.</p></div>
-    <div class="np-card"><h3>It's about real places</h3>
-      <p>Our advisory work is about cities, towns and the people who build them. Each episode tells a real city's story, and
-        every fact is checked against a published source, the same standard we hold in our reports.</p></div>
-    <div class="np-card"><h3>It reaches families and communities</h3>
-      <p>Libraries, schools and homeschool families use the episodes and City Explorer units. That builds trust in the
-        communities where we work, and gives local partners a friendly way to share their city.</p></div>
-    <div class="np-card"><h3>It's a second line of business</h3>
-      <p>Video production is one of NESO's lines of work. The Nuggie &amp; Wormy Club (Gold Pass $6.99 a month) adds
-        steady revenue next to advisory work, and the tools it needs also make NESO Now and our training videos.</p></div>
+  <div class="np-learn">
+    <div class="np-card"><h3>Planning</h3><p>Why a town puts its school, park, water tower and main street where it does.</p></div>
+    <div class="np-card"><h3>Engineering</h3><p>How bridges, trains, tap water and power get from the city to a family's front door.</p></div>
+    <div class="np-card"><h3>Geography</h3><p>Rivers, weather and land, and why cities grow where they do.</p></div>
+    <div class="np-card"><h3>Culture</h3><p>The food, music, history and people that make each place itself.</p></div>
+  </div>
+
+  <div class="np-two">
+    <div>
+      <h3>One more strand in NESO's web of value</h3>
+      <p>NESO builds the digital systems and operations behind places: for contractors, nonprofits, communities and the people who
+        plan, fund and build. Nuggie &amp; Wormy reaches the same places from the other end: the children who will one day run those
+        businesses, design those streets and serve on those councils. Each strand makes the others stronger.</p>
+      <ul class="np-strands">
+        <li><b>Built on NESO's own systems.</b> The publishing, fact-checking and production pipelines behind NESO's reports make every episode.</li>
+        <li><b>Real places, checked facts.</b> Every city fact is checked against a published source, the same standard as NESO's reports.</li>
+        <li><b>Trust where we work.</b> Families, schools, libraries and homeschoolers use the episodes and City Explorer units.</li>
+        <li><b>Its own line of business.</b> The Nuggie &amp; Wormy Club (Gold Pass $6.99 a month) brings in its own revenue.</li>
+      </ul>
+    </div>
+    <svg class="np-web" viewBox="0 0 400 340" role="img" aria-labelledby="np-web-t"><title id="np-web-t">NESO's web of value: kids learn, families, schools and libraries, communities, businesses, and builders and planners, all joined to NESO's digital systems and operations at the centre.</title>
+      <g class="w"><line x1="200" y1="170" x2="200" y2="42"/><line x1="200" y1="170" x2="311" y2="106"/><line x1="200" y1="170" x2="311" y2="234"/><line x1="200" y1="170" x2="200" y2="298"/><line x1="200" y1="170" x2="89" y2="234"/><line x1="200" y1="170" x2="89" y2="106"/><line x1="200" y1="42" x2="311" y2="106"/><line x1="311" y1="106" x2="311" y2="234"/><line x1="311" y1="234" x2="200" y2="298"/><line x1="200" y1="298" x2="89" y2="234"/><line x1="89" y1="234" x2="89" y2="106"/><line x1="89" y1="106" x2="200" y2="42"/><line x1="200" y1="106" x2="255" y2="138"/><line x1="255" y1="138" x2="255" y2="202"/><line x1="255" y1="202" x2="200" y2="234"/><line x1="200" y1="234" x2="145" y2="202"/><line x1="145" y1="202" x2="145" y2="138"/><line x1="145" y1="138" x2="200" y2="106"/></g><g class="kid"><circle cx="200" cy="42" r="40"/><text x="200" y="46">Kids learn</text></g><g><circle cx="311" cy="106" r="40"/><text x="311" y="110">Families</text></g><g><circle cx="311" cy="234" r="40"/><text x="311" y="231">Schools &amp;</text><text x="311" y="245">libraries</text></g><g><circle cx="200" cy="298" r="40"/><text x="200" y="302">Communities</text></g><g><circle cx="89" cy="234" r="40"/><text x="89" y="238">Businesses</text></g><g><circle cx="89" cy="106" r="40"/><text x="89" y="103">Builders &amp;</text><text x="89" y="117">planners</text></g>
+      <g class="hub"><circle cx="200" cy="170" r="52"/><text x="200" y="164" class="big">NESO</text><text x="200" y="180">digital systems</text><text x="200" y="193">&amp; operations</text></g></svg>
   </div>
 
   <div class="np-cta">
