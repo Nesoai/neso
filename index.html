@@ -1488,7 +1488,8 @@ function viewAbout(){
     .ab h2{font-family:var(--serif);font-size:clamp(26px,3vw,34px);letter-spacing:-.015em;margin:0 0 8px}
     .ab .ab-sub{color:var(--muted);font-size:16px;margin:0 0 24px;max-width:700px}
     .ab .ab-solo img{position:static;width:100%;max-width:340px;transform:rotate(2deg);display:block;margin:0 auto}
-    .ab .ab-solo{height:auto}
+    .ab .ab-duo.ab-solo{height:auto!important}
+    @media(max-width:900px){.ab .ab-solo img{max-width:260px;margin:4px auto 8px}}
     .ab .ab-people.ab-one{grid-template-columns:1fr}
     .ab .ab-one .ab-card{display:grid;grid-template-columns:1.15fr 1fr;column-gap:36px;align-content:start}
     .ab .ab-one .ab-card>*{grid-column:2}
