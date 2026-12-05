@@ -1570,12 +1570,12 @@ function viewAbout(){
     <div class="tm-web">
       <div class="tm-wh"><div class="k" style="color:var(--gold)">Our team</div><p>Six departments, connected to each other, working day and night.</p></div>
       ${(()=>{
-        const D=[['search','Research',['Public bids','Grants','Private leads','County coverage','Eligibility checks']],
-                 ['map','Maps &amp; data',['Parcel data','Site selection']],
+        const D=[['search','Research',['Public bids','Grants','Permit leads','Market research','Bid matching']],
+                 ['map','Maps &amp; data',['Parcel data','Zoning','Site selection','Flood &amp; site risks']],
                  ['chart','NESO Now',['Live channel','State numbers','Podcast','Shorts']],
-                 ['clipboard','Client care',['Intake','Scheduling','Quotes','Follow-ups','Partners']],
-                 ['doc','Publishing',['The Brief','Morning briefing','Videos']],
-                 ['gauge','Operations',['Orders','Accounts','Reporting','Planning']]];
+                 ['clipboard','Client care',['Answering questions','Quotes','Scheduling','Follow-ups','Partner program']],
+                 ['doc','Publishing',['The Brief','Videos','Nuggie &amp; Wormy episodes','Free guides']],
+                 ['gauge','Operations',['Order delivery','Pro unlocks','Credit balances','Site checks']]];
         const cx=500,cy=370,R=190,n=D.length,ang=i=>-Math.PI/2+i*2*Math.PI/n;
         const pt=(r,a)=>[cx+r*Math.cos(a),cy+r*Math.sin(a)];
         const poly=r=>D.map((_,i)=>pt(r,ang(i)).map(v=>v.toFixed(1)).join(',')).join(' ');
