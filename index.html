@@ -1488,6 +1488,21 @@ function viewAbout(){
     .ab h2{font-family:var(--serif);font-size:clamp(26px,3vw,34px);letter-spacing:-.015em;margin:0 0 8px}
     .ab .ab-sub{color:var(--muted);font-size:16px;margin:0 0 24px;max-width:700px}
     .ab .ab-solo img{position:static;width:100%;max-width:340px;transform:rotate(2deg);display:block;margin:0 auto}
+    .ab .ab-art{display:flex;justify-content:center}
+    .ab .ab-svg{width:100%;max-width:440px;height:auto;overflow:visible}
+    .ab .ab-svg .a-card rect:first-child{fill:var(--card);stroke:var(--line);stroke-width:1.5;filter:drop-shadow(0 10px 18px rgba(36,22,51,.14))}
+    .ab .ab-svg .a-k{font:600 10.5px var(--mono);letter-spacing:.14em;fill:var(--faint)}
+    .ab .ab-svg .a-thin{fill:none;stroke:var(--plum);stroke-width:2;opacity:.45}
+    .ab .ab-svg .a-parcel{fill:rgba(231,184,75,.25);stroke:#C79A3A;stroke-width:2}
+    .ab .ab-svg .a-dot{fill:#5B2A86}
+    .ab .ab-svg .a-bar{fill:var(--plum);opacity:.55} .ab .ab-svg .a-bar.g{fill:#E7B84B;opacity:1}
+    .ab .ab-svg .a-line{stroke:var(--muted);stroke-width:3;stroke-linecap:round;opacity:.45}
+    .ab .ab-svg .a-sup{font:700 10px var(--sans);fill:#C79A3A}
+    .ab .ab-svg .a-flow{fill:none;stroke:#E7B84B;stroke-width:2.5;stroke-dasharray:2 7;stroke-linecap:round;opacity:.9}
+    .ab .ab-svg .a-ring{fill:none;stroke:#E7B84B;stroke-width:3}
+    .ab .ab-svg .a-check{fill:none;stroke:#E7B84B;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+    .ab .ab-svg .a-cap{font:700 19px var(--serif);fill:var(--ink)}
+    @media(max-width:900px){.ab .ab-svg{max-width:340px}}
     .ab .ab-duo.ab-solo{height:auto!important}
     @media(max-width:900px){.ab .ab-solo img{max-width:260px;margin:4px auto 8px}}
     .ab .ab-people.ab-one{grid-template-columns:1fr}
@@ -1548,7 +1563,19 @@ function viewAbout(){
       <h1>Good decisions start with good information.</h1>
       <p class="ab-lede"><b>We help you see the whole picture.</b> For small businesses, nonprofits, contractors, developers and communities, NESO makes <b>free tools</b> anyone can use, writes <b>research with every source cited</b>, and does the work for you when a project needs it. NESO is family-operated and built on two decades of work in planning and development.</p>
     </div>
-    <div class="ab-duo ab-solo"><img src="/img/mallory-picture.jpg" alt="Mallory Bailey on a job site" loading="lazy"></div>
+    <div class="ab-art" aria-hidden="true"><svg viewBox="0 0 440 360" class="ab-svg">
+      <defs><linearGradient id="abg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5B2A86"/><stop offset="1" stop-color="#3D1A5C"/></linearGradient></defs>
+      <path class="a-flow" d="M144 68 C236 68 250 180 318 180"/><path class="a-flow" d="M144 180 C220 180 250 180 318 180"/><path class="a-flow" d="M144 292 C236 292 250 180 318 180"/>
+      <g class="a-card" transform="translate(16 20)"><rect width="128" height="96" rx="14"/><text x="14" y="24" class="a-k">MAP</text>
+        <path d="M14 82 L44 40 L74 62 L112 30" class="a-thin"/><path d="M50 50 h30 v22 h-30 z" class="a-parcel"/><circle cx="65" cy="61" r="3.5" class="a-dot"/></g>
+      <g class="a-card" transform="translate(16 132)"><rect width="128" height="96" rx="14"/><text x="14" y="24" class="a-k">NUMBERS</text>
+        <rect x="16" y="58" width="14" height="24" rx="3" class="a-bar"/><rect x="38" y="46" width="14" height="36" rx="3" class="a-bar"/><rect x="60" y="36" width="14" height="46" rx="3" class="a-bar"/><rect x="82" y="50" width="14" height="32" rx="3" class="a-bar"/><rect x="104" y="30" width="12" height="52" rx="3" class="a-bar g"/></g>
+      <g class="a-card" transform="translate(16 244)"><rect width="128" height="96" rx="14"/><text x="14" y="24" class="a-k">SOURCES</text>
+        <path d="M16 42 h80 M16 54 h96 M16 66 h70 M16 78 h88" class="a-line"/><text x="100" y="47" class="a-sup">1</text><text x="90" y="71" class="a-sup">2</text></g>
+      <circle cx="362" cy="180" r="62" fill="url(#abg)"/><circle cx="362" cy="180" r="62" class="a-ring"/>
+      <path d="M336 181 l18 18 l34 -38" class="a-check"/>
+      <text x="362" y="270" text-anchor="middle" class="a-cap">A good decision</text>
+    </svg></div>
   </section>
 
   <div class="ab-stats">
