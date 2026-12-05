@@ -1315,33 +1315,9 @@ function viewTools(){
   return `<div class="wrap view">
     <div class="vhead"><div class="k">Free tools</div><h1>Try it before you buy it</h1>
       <p>Run our tools yourself, free. When you'd rather have it done for you, a credit plan picks up where the tool leaves off.</p>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:16px;text-align:left">
-        <div style="border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card)">
-          <div style="font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);font-weight:700;margin-bottom:5px">The tools</div>
-          <div style="font-size:14.5px;font-weight:700;margin-bottom:4px">Free to use \u2014 no account, no card</div>
-          <p style="font-size:13px;color:var(--muted);margin:0">Every tool runs free and gives you the whole analysis. The Tools Pro pass, ${Date.now()<Date.parse('2027-01-01T00:00:00-06:00')?'$29':'$59'} a month for all eight tools, adds depth, editing and printable exhibits; cancel any month. <a href="/tools-pro?source=hub-tools" style="color:var(--gold-d);font-weight:600">See the Tools Pro pass &rarr;</a></p>
-        </div>
-        <div style="border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card)">
-          <div style="font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);font-weight:700;margin-bottom:5px">The services</div>
-          <div style="font-size:14.5px;font-weight:700;margin-bottom:4px">Priced in credits \u2014 1 credit = $50</div>
-          <p style="font-size:13px;color:var(--muted);margin:0">Work we do for you: grant writing, plans, market studies, feasibility, entitlements. Quoted in credits and fixed before work starts.</p>
-        </div>
-        <div style="border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card)">
-          <div style="font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);font-weight:700;margin-bottom:5px">Bird's Eye reports</div>
-          <div style="font-size:14.5px;font-weight:700;margin-bottom:4px">Flat price, no credits needed</div>
-          <p style="font-size:13px;color:var(--muted);margin:0">Five research reports, each quoted to its scope and delivered in 2&ndash;8 business days. One fixed price in writing before anything starts \u2014 no plan, no balance to manage.</p>
-        </div>
-        <div style="border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card)">
-          <div style="font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#c4302b;font-weight:700;margin-bottom:5px">&#9654; On YouTube</div>
-          <div style="font-size:14.5px;font-weight:700;margin-bottom:4px">See each tool in action</div>
-          <p style="font-size:13px;color:var(--muted);margin:0">A new video every week for each tool: a real-world example, start to finish. <a href="/watch/tools" target="_blank" rel="noopener" style="color:var(--gold-d);font-weight:600">Watch the playlists &rarr;</a> &middot; <a href="https://www.youtube.com/@nesonow?sub_confirmation=1" target="_blank" rel="noopener" style="color:var(--gold-d);font-weight:600">Subscribe</a></p>
-        </div>
-      </div><p style="margin-top:8px;font-size:13px;color:var(--faint)">The free analysis tools are built and maintained in-house by <b style="color:var(--plum)">NESO</b>. <b style="color:var(--gold)">Bird's Eye</b> is our location-intelligence practice.</p></div>
-
-    ${newOffers()}
-    ${builderOffers()}
-    ${communityOffers()}
-    <div class="toolfilter" id="toolfilter">
+    </div>
+    <!-- the tools come first (a principal, 5 Dec 2026: "lets make this section first on the page") -->
+    <div class="toolfilter" id="toolfilter" style="margin-top:6px">
       <button class="tfbtn on" data-cat="all" onclick="filterTools('all',this)">All tools</button>
       <button class="tfbtn" data-cat="biz" onclick="filterTools('biz',this)">Grow my business</button>
       <button class="tfbtn" data-cat="re" onclick="filterTools('re',this)">Real estate &amp; land</button>
@@ -1413,6 +1389,33 @@ function viewTools(){
     }).join('')}
     <div class="toolempty" id="toolempty" style="display:none">No tools match that search. <a onclick="filterTools('all')" style="color:var(--plum);cursor:pointer">Show all &rarr;</a></div>
     </div>
+    <div class="toolsabout" style="margin-top:56px">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:16px;text-align:left">
+        <div style="border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card)">
+          <div style="font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);font-weight:700;margin-bottom:5px">The tools</div>
+          <div style="font-size:14.5px;font-weight:700;margin-bottom:4px">Free to use \u2014 no account, no card</div>
+          <p style="font-size:13px;color:var(--muted);margin:0">Every tool runs free and gives you the whole analysis. The Tools Pro pass, ${Date.now()<Date.parse('2027-01-01T00:00:00-06:00')?'$29':'$59'} a month for all eight tools, adds depth, editing and printable exhibits; cancel any month. <a href="/tools-pro?source=hub-tools" style="color:var(--gold-d);font-weight:600">See the Tools Pro pass &rarr;</a></p>
+        </div>
+        <div style="border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card)">
+          <div style="font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);font-weight:700;margin-bottom:5px">The services</div>
+          <div style="font-size:14.5px;font-weight:700;margin-bottom:4px">Priced in credits \u2014 1 credit = $50</div>
+          <p style="font-size:13px;color:var(--muted);margin:0">Work we do for you: grant writing, plans, market studies, feasibility, entitlements. Quoted in credits and fixed before work starts.</p>
+        </div>
+        <div style="border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card)">
+          <div style="font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);font-weight:700;margin-bottom:5px">Bird's Eye reports</div>
+          <div style="font-size:14.5px;font-weight:700;margin-bottom:4px">Flat price, no credits needed</div>
+          <p style="font-size:13px;color:var(--muted);margin:0">Five research reports, each quoted to its scope and delivered in 2&ndash;8 business days. One fixed price in writing before anything starts \u2014 no plan, no balance to manage.</p>
+        </div>
+        <div style="border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card)">
+          <div style="font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#c4302b;font-weight:700;margin-bottom:5px">&#9654; On YouTube</div>
+          <div style="font-size:14.5px;font-weight:700;margin-bottom:4px">See each tool in action</div>
+          <p style="font-size:13px;color:var(--muted);margin:0">A new video every week for each tool: a real-world example, start to finish. <a href="/watch/tools" target="_blank" rel="noopener" style="color:var(--gold-d);font-weight:600">Watch the playlists &rarr;</a> &middot; <a href="https://www.youtube.com/@nesonow?sub_confirmation=1" target="_blank" rel="noopener" style="color:var(--gold-d);font-weight:600">Subscribe</a></p>
+        </div>
+      </div><p style="margin-top:8px;font-size:13px;color:var(--faint)">The free analysis tools are built and maintained in-house by <b style="color:var(--plum)">NESO</b>. <b style="color:var(--gold)">Bird's Eye</b> is our location-intelligence practice.</p></div>
+
+    ${newOffers()}
+    ${builderOffers()}
+    ${communityOffers()}
     <!-- v0.93: the four reports are no longer itemised here. They are a
          different business with its own site, its own turnaround promise and its
          own principal, and four order buttons sitting under eight self-serve
