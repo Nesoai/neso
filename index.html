@@ -536,7 +536,15 @@ footer{border-top:1px solid var(--line);padding:20px 0 16px;margin-top:10px}
 .pbanner .ph-credit{z-index:2}
 .famph{position:relative;height:118px;margin:-16px -16px 4px;background-size:cover;background-position:center}
 .famph .ph-credit{font-size:9px;right:6px;bottom:5px}
-@media (max-width:760px){.photohero .ph-credit{bottom:30px;left:18px;right:auto}.pbanner{height:130px}}
+@media (max-width:760px){
+  .photohero{padding-bottom:18px}
+  .photohero .ph-sh{background:linear-gradient(180deg,rgba(24,12,40,.6) 0%,rgba(24,12,40,.5) 35%,rgba(24,12,40,.78) 60%,rgba(24,12,40,.9) 100%)}
+  .photohero .ph-place,.photohero .ph-credit{position:relative;left:auto;right:auto;bottom:auto;display:block;text-align:left;padding-right:64px}
+  .photohero .ph-place{margin-top:30px}
+  .photohero .ph-credit{margin-top:4px;font-size:9.5px}
+  .pbanner{height:130px}
+  .coach{display:none!important}
+}
 
 /* v-tools2 (5 Dec 2026): tool tours and the Bids & grants band */
 .tool2 .tvp{position:relative;display:block;width:100%;padding:0;border:0;margin:0;cursor:pointer;background:#0b0910;border-bottom:1px solid var(--line);overflow:hidden;font:inherit;text-align:left}
@@ -2605,6 +2613,17 @@ setTimeout(maybeShowCoach, 1200);
 .nchatalt{font-size:11px;color:#5e7080;text-align:center;padding:0 14px 10px}
 .nchatalt a{color:#7c4dff;text-decoration:none}
 @media print{#nchatBtn,#nchatPanel{display:none!important}}
+/* Phones (a principal, 5 Dec 2026: "make sure nothing on the phone views overlap"): the button is a round icon in the
+   corner, and the page ends with room for it, so it never sits on top of words at the bottom. */
+@media (max-width:760px){
+  #nchatBtn{right:14px;bottom:14px;width:54px;height:54px;padding:0;justify-content:center;gap:0}
+  #nchatBtn .nl{display:none}
+  #nchatBtn svg{width:22px;height:22px}
+  body{padding-bottom:78px}
+  #nchatBtn.tuck{opacity:0;transform:translateY(12px) scale(.9);pointer-events:none}
+  body:has(#scrim.show) #nchatBtn{opacity:0;pointer-events:none}
+  body:has(.hkit.show:not([hidden])){padding-bottom:124px}
+}
 
 /* --- service hero scenes (v0.70) --- */
 .dbanner .hscene{position:absolute;inset:0;z-index:0;display:flex;align-items:center;
@@ -2727,7 +2746,7 @@ html[data-theme='dark'] .dbanner.hasvid .big{background:rgba(22,15,30,.72)}
 </style>
 <button id="nchatBtn" aria-label="Talk to us about your project">
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.7a8.5 8.5 0 0 1-.9-3.8A8.38 8.38 0 0 1 12.5 3 8.38 8.38 0 0 1 21 11.5z" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-  Tell us what you need
+  <span class="nl">Tell us what you need</span>
 </button>
 <div id="nchatPanel" role="dialog" aria-label="NESO intake chat">
   <div id="nchatHead"><span class="dot"></span><div><b>NESO intake</b><span>Automated assistant · a real person follows up</span></div><button class="x" id="nchatX" aria-label="Close">&times;</button></div>
@@ -2780,6 +2799,10 @@ html[data-theme='dark'] .dbanner.hasvid .big{background:rgba(22,15,30,.72)}
     if(!greeted){greeted=true;send(null);}}
   function close(){panel.classList.remove('on');$('nchatBtn').style.display='flex';}
   $('nchatBtn').onclick=open; $('nchatX').onclick=close;
+  /* phones: the round button waits until the reader scrolls a little, so it never rests on the opening screen's words */
+  (function(){var b=$('nchatBtn'),mq=window.matchMedia('(max-width:760px)');
+    function tuck(){var room=document.documentElement.scrollHeight-innerHeight;b.classList.toggle('tuck',mq.matches&&scrollY<Math.min(320,room-10));}
+    addEventListener('scroll',tuck,{passive:true});addEventListener('resize',tuck);addEventListener('hashchange',function(){setTimeout(tuck,120);});tuck();})();
   $('nchatSend').onclick=()=>{const v=inp.value.trim();if(v){inp.value='';inp.style.height='auto';send(v);}};
   inp.addEventListener('input',()=>{inp.style.height='auto';inp.style.height=Math.min(inp.scrollHeight,100)+'px';});
   inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('nchatSend').click();}});
@@ -2830,7 +2853,7 @@ window.addEventListener('load', function(){
 .hkit .hk-go:focus-visible,.hkit .hk-x:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .hkit .hk-x{position:absolute;top:8px;right:8px;width:32px;height:32px;border:0;background:transparent;color:var(--muted);font-size:20px;line-height:1;border-radius:8px;cursor:pointer}
 .hkit .hk-x:hover{background:var(--card2);color:var(--ink)}
-@media (max-width:640px){.hkit{bottom:84px}}
+@media (max-width:640px){.hkit{left:12px;right:80px;bottom:14px;width:auto;padding:12px 40px 12px 14px}.hkit .hk-tag{display:none}.hkit h2{font-size:15.5px;margin:0 0 8px}.hkit p{display:none}.hkit .hk-go{font-size:13px;padding:7px 13px}.hkit .hk-x{top:6px;right:4px}}
 @media (prefers-reduced-motion:reduce){.hkit{transition:none}}
 @media print{.hkit{display:none!important}}
 </style>
