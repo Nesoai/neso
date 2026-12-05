@@ -2524,7 +2524,7 @@ setTimeout(maybeShowCoach, 1200);
 #nchatHead span{color:#96a6b6;font-size:11px;display:block;margin-top:1px}
 #nchatHead .x{margin-left:auto;background:none;border:none;color:#96a6b6;font-size:22px;cursor:pointer;line-height:1}
 #nchatBody{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
-.nmsg{max-width:82%;padding:9px 13px;border-radius:14px;font-size:13.5px;line-height:1.45}
+.nmsg{max-width:82%;padding:9px 13px;border-radius:14px;font-size:13.5px;line-height:1.45;white-space:pre-line}
 .nmsg.bot{background:#1b2330;color:#e9eef4;align-self:flex-start;border-bottom-left-radius:4px}
 .nmsg.me{background:linear-gradient(90deg,#7c4dff,#a855f7);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
 .ntyping{align-self:flex-start;color:#5e7080;font-size:12px;padding:4px 6px}
@@ -2703,7 +2703,7 @@ html[data-theme='dark'] .dbanner.hasvid .big{background:rgba(22,15,30,.72)}
     try{
       const r=await fetch(CHAT_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:msgs,source:source(),meta:meta(),sent:sent})});
       const j=await r.json(); typing(false);
-      if(j.reply){add('assistant',j.reply);msgs.push({role:'assistant',content:j.reply});}
+      if(j.reply){add('assistant',String(j.reply).replace(/\*\*(.+?)\*\*/g,'$1').replace(/^#+\s*/gm,'').replace(/^[-*] /gm,'\u2022 '));msgs.push({role:'assistant',content:j.reply});}
       else if(!j.ok){throw new Error(j.error||'no_reply');}
       if(j.complete&&!sent){sent=true;count('done');setTimeout(()=>add('assistant','Thanks — you’re all set. A NESO principal will follow up personally. You can close this window.'),400);}
     }catch(e){typing(false);count('error');add('assistant','Sorry — I had trouble connecting. Please use the intake form or text (901) 295-0322.');}
