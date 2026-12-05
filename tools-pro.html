@@ -168,7 +168,7 @@ footer a{color:var(--soft)}
 
 <script>
 const PASS_DATE=Date.parse("2027-01-01T00:00:00-06:00");     // the pass is $59 a month from 1 Jan 2027 (a principal, 4 Dec 2026)
-const SINGLE_LIVE=false;                                       // true once the eight single-tool memberships are published
+const SINGLE_LIVE=true;                                        // true once the eight single-tool memberships are published
 const DEC=Date.now()<PASS_DATE;
 const PASS_URL="https://nesohq.gumroad.com/l/niyhs";
 const SRC=(new URLSearchParams(location.search).get("source")||"tools-pro").replace(/[^a-z0-9-]/gi,"").slice(0,40);
