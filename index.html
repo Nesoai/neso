@@ -2785,16 +2785,18 @@ window.addEventListener('load', function(){
   var P=null; for(var i=0;i<PROMOS.length;i++){ if(today>=PROMOS[i].from && today<=PROMOS[i].to){ P=PROMOS[i]; break; } }
   if(!P) return;
   var K=P.key;
+  /* Counts for HQ › Traffic › Promo card (a principal, 4 Dec 2026): shown, clicked, closed. Counts only. */
+  function hit(ev){ try{ var slug=(P.url.match(/\/l\/([a-z0-9-]+)/)||[])[1]||"promo"; navigator.sendBeacon("https://hq.nesohq.com/pub/promo",new Blob([JSON.stringify({site:location.hostname,promo:slug,ev:ev})],{type:"text/plain"})); }catch(e){} try{ if(typeof gtag==="function") gtag("event","promo_"+ev,{promo:K}); }catch(e){} }
   document.getElementById("hkit-tag").innerHTML=P.tag; document.getElementById("hkit-h").textContent=P.h; document.getElementById("hkit-p").textContent=P.p;
   var go=el.querySelector(".hk-go"); go.textContent=P.go; go.href=P.url;
   try{ if(localStorage.getItem(K)) return; }catch(e){}
   var shown=false;
-  function show(){ if(shown) return; shown=true; el.hidden=false; requestAnimationFrame(function(){ el.classList.add("show"); }); window.removeEventListener("scroll",onScroll); }
+  function show(){ if(shown) return; shown=true; hit("show"); el.hidden=false; requestAnimationFrame(function(){ el.classList.add("show"); }); window.removeEventListener("scroll",onScroll); }
   function close(){ el.classList.remove("show"); setTimeout(function(){ el.hidden=true; },250); try{ localStorage.setItem(K,"1"); }catch(e){} }
   function onScroll(){ var d=document.documentElement; if((d.scrollTop||document.body.scrollTop)>(d.scrollHeight-d.clientHeight)/3) show(); }
-  el.querySelector(".hk-x").addEventListener("click",close);
-  el.querySelector(".hk-go").addEventListener("click",function(){ try{ localStorage.setItem(K,"1"); }catch(e){} setTimeout(close,300); });
-  document.addEventListener("keydown",function(e){ if(e.key==="Escape" && shown && !el.hidden) close(); });
+  el.querySelector(".hk-x").addEventListener("click",function(){ hit("close"); close(); });
+  el.querySelector(".hk-go").addEventListener("click",function(){ hit("click"); try{ localStorage.setItem(K,"1"); }catch(e){} setTimeout(close,300); });
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape" && shown && !el.hidden){ hit("close"); close(); } });
   window.addEventListener("scroll",onScroll,{passive:true});
   setTimeout(show,8000);
 })();
