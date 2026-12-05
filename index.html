@@ -537,6 +537,27 @@ footer{border-top:1px solid var(--line);padding:20px 0 16px;margin-top:10px}
 .famph{position:relative;height:118px;margin:-16px -16px 4px;background-size:cover;background-position:center}
 .famph .ph-credit{font-size:9px;right:6px;bottom:5px}
 @media (max-width:760px){.photohero .ph-credit{bottom:30px;left:18px;right:auto}.pbanner{height:130px}}
+
+/* v-tools2 (5 Dec 2026): tool tours and the Bids & grants band */
+.tool2 .tvp{position:relative;display:block;width:100%;padding:0;border:0;margin:0;cursor:pointer;background:#0b0910;border-bottom:1px solid var(--line);overflow:hidden;font:inherit;text-align:left}
+.tool2 .tvp .tposter{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top center;filter:saturate(.9);transition:transform .4s ease}
+.tool2 .tvp:hover .tposter,.tool2 .tvp:focus-visible .tposter{transform:scale(1.03)}
+.tool2 .tvp .tshade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,10,34,.05) 30%,rgba(20,10,34,.78) 100%)}
+.tool2 .tvp .tplay{position:absolute;left:50%;top:44%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:var(--plum,#5B2A86);display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:transform .2s ease}
+.tool2 .tvp:hover .tplay,.tool2 .tvp:focus-visible .tplay{transform:scale(1.08)}
+.tool2 .tvp .tplay svg{width:28px;height:28px;fill:#fff;margin-left:3px}
+.tool2 .tvp .tlabel{position:absolute;left:16px;bottom:12px;right:16px;color:#fff;display:flex;flex-direction:column;gap:2px;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.tool2 .tvp .tlabel b{font-size:15px}.tool2 .tvp .tlabel span{font-size:12px;opacity:.85}
+.tool2 .tvp:focus-visible{outline:3px solid var(--gold,#E7B84B);outline-offset:-3px}
+.oppwide.owphoto{position:relative;display:block;min-height:210px;padding:28px 30px;overflow:hidden;border:0;color:#fff;
+  background:linear-gradient(90deg,rgba(24,12,40,.92) 0%,rgba(24,12,40,.78) 45%,rgba(24,12,40,.15) 100%),url(/assets/places/capitol-washington.jpg) right 40%/cover}
+.oppwide.owphoto .owtext{max-width:560px;position:relative;z-index:1}
+.oppwide.owphoto .owk{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#f3c867;font-weight:700;display:flex;align-items:center;gap:8px}
+.oppwide.owphoto h4{color:#fff;font-size:26px;margin:8px 0 6px}
+.oppwide.owphoto p{color:rgba(255,255,255,.88);font-size:15px;line-height:1.55;margin:0 0 14px}
+.oppwide.owphoto .owbtns button{background:var(--gold,#E7B84B);color:#1e1230;border:0;border-radius:999px;padding:11px 20px;font-weight:700;cursor:pointer}
+.oppwide.owphoto .ph-credit{max-width:60%;text-align:right;font-size:9.5px}
+@media (max-width:700px){.oppwide.owphoto{padding:22px 18px 34px;background:linear-gradient(180deg,rgba(24,12,40,.55),rgba(24,12,40,.92)),url(/assets/places/capitol-washington.jpg) center/cover}}
 </style>
 <!-- Cloudflare Web Analytics: Cloudflare adds its own beacon to every nesohq.com page (Pages › Metrics). A second, hand-added beacon here sent the home page to another Web Analytics site twice over; removed 4 Dec 2026. -->
 <link rel="canonical" href="https://nesohq.com/">
@@ -1038,6 +1059,14 @@ function tile(s){
     <div class="stx"><h3>${s.name}</h3><p>${s.short}</p></div>
     <div class="sr"><span class="from">${fromPrice(s)}</span><span class="arrow">View &rarr;</span></div></div>`;
 }
+/* v-tools2 (a principal, 5 Dec 2026: "Rework this section"): each tool's card shows a clean poster with one play
+   button and the tour's length; the player (with its controls) appears only once someone presses play. */
+const TOURLEN={buildbrief:'0:46',capstack:'0:54',grantfit:'0:48',marketfit:'0:48',marketscope:'0:48',planforge:'0:49',proforma:'0:55',siteshaper:'0:39'};
+function playTool(btn,src,name){
+  const d=document.createElement('div'); d.className='tvid';
+  d.innerHTML=`<video controls autoplay playsinline preload="auto" poster="${src}.jpg" aria-label="${name} tour"><source src="${src}.mp4" type="video/mp4"></video>`;
+  btn.replaceWith(d); const v=d.querySelector('video'); if(v){v.play().catch(()=>{});}
+}
 function viewHome(){
   const chips=[['biz','Grow my business','chart'],['biz','Find grants & RFPs','award'],['re','Develop real estate','map'],['all','Not sure yet','compass']];
   // v-places (a principal, 5 Dec 2026: mock-up A, "pictures ... to give a sense of place"): a real Main Street behind the opening.
@@ -1271,11 +1300,12 @@ function viewTools(){
       <div class="tflegend"><span><i style="background:var(--plum)"></i>Business</span><span><i style="background:var(--gold)"></i>Real estate</span><span><i style="background:linear-gradient(90deg,var(--plum),var(--gold))"></i>Both</span></div>
     </div>
     <div class="g3" id="toolgrid">
-    <div class="oppwide" data-cat="both">
-      <div class="ow-ic">${svg('target')}</div>
-      <div><h4><span class="livedot"></span>Bids &amp; grants</h4>
-      <p>Also free: live federal grants, a clickable map of every state&#8217;s procurement portal, and the prime contractor bid-board directory &mdash; the deal flow the other tools help you win.</p></div>
-      <button onclick="go('/opportunities')">Browse what&#8217;s open &rarr;</button>
+    <div class="oppwide owphoto" data-cat="both" role="region" aria-label="Bids and grants">
+      <div class="owtext"><div class="owk"><span class="livedot"></span>Free &middot; updated every day</div>
+      <h4>Bids &amp; grants</h4>
+      <p>Open federal grants, every state&#8217;s bid portal on one map, and a directory of prime contractors&#8217; bid boards: the work the other tools help you win.</p>
+      <div class="owbtns"><button onclick="go('/opportunities')">See what&#8217;s open &rarr;</button></div></div>
+      <span class="ph-credit">U.S. Capitol · Noclip · public domain · Wikimedia Commons</span>
     </div>
     ${TOOLS.filter(t=>t.kind!=='report'&&t.kind!=='addon').map(t=>{
       const isReport = t.kind==='report';
@@ -1297,8 +1327,10 @@ function viewTools(){
          about 50 seconds, captions on), then what it does, why use it, who it's for, how long it takes, the tool, its how-to
          guide and a 5-star rating that readers give (counted by brief.nesohq.com/rate, numbers only). */
       const thumb = isReport ? '' : (t.video
-        ? `<div class="tvid"><video controls playsinline preload="none" poster="${t.video}.jpg" aria-label="${t.name} run-through video">
-             <source src="${t.video}.mp4" type="video/mp4"></video></div>`
+        ? `<button type="button" class="tvid tvp" onclick="playTool(this,'${t.video}','${t.name}')" aria-label="Play the ${t.name} tour, ${TOURLEN[t.id]||'under a minute'}">
+             <img class="tposter" src="${t.video}.jpg" alt="" loading="lazy">
+             <span class="tshade"></span><span class="tplay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+             <span class="tlabel"><b>Watch the tour</b><span>${TOURLEN[t.id]||''} &middot; with its built-in example</span></span></button>`
         : `<a class="tthumb" href="${t.url}" target="_blank" rel="noopener" aria-label="Open ${t.name}">
            <img src="/hero-${t.id}.png" alt="Example ${t.name} output" loading="lazy"
                 onerror="this.closest('.tthumb').style.display='none'">
