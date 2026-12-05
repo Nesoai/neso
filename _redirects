@@ -1,0 +1,12 @@
+# Tool video playlists on YouTube (NESO Now, @nesonow). One stable link per tool, used by each tool's page and
+# nesohq.com/#/tools. Until a tool's playlist exists the link opens a channel search for the tool; when the server
+# creates the playlist, replace the target with https://www.youtube.com/playlist?list=<id> (a principal, 4 Dec 2026).
+/watch/tools        https://www.youtube.com/@nesonow/playlists                    302
+/watch/proforma     https://www.youtube.com/@nesonow/search?query=ProForma        302
+/watch/capstack     https://www.youtube.com/@nesonow/search?query=CapStack        302
+/watch/planforge    https://www.youtube.com/@nesonow/search?query=PlanForge       302
+/watch/buildbrief   https://www.youtube.com/@nesonow/search?query=BuildBrief      302
+/watch/marketfit    https://www.youtube.com/@nesonow/search?query=MarketFit       302
+/watch/grantfit     https://www.youtube.com/@nesonow/search?query=GrantFit        302
+/watch/marketscope  https://www.youtube.com/@nesonow/search?query=MarketScope     302
+/watch/siteshaper   https://www.youtube.com/@nesonow/search?query=SiteShaper      302
