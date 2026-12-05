@@ -8,7 +8,9 @@
 NESO sells three distinct things, and they are priced differently:
 
 - **Free web tools** (eight) that run in the browser with no account. Pro features in
-  all eight come with the NESO Tools Pro pass, $29 a month (cancel any month): https://nesohq.gumroad.com/l/niyhs
+  all eight come with the NESO Tools Pro pass, $29 a month through 31 December 2026 and $59 a month from
+  1 January 2027 (members who join earlier keep their price; cancel any month). Pro in one tool on its own is
+  $19 a month. Compare: https://nesohq.com/tools-pro
 - **Bird's Eye reports**: five research reports written by a principal, each
   quoted in writing to its scope before work starts, delivered as a PDF in
   2–8 business days.
@@ -23,7 +25,7 @@ NESO sells three distinct things, and they are priced differently:
 - [MarketScope](https://marketscope.nesohq.com/): a lender-ready market analysis written to underwriting standard.
 - [BuildBrief](https://buildbrief.nesohq.com/): turns an early housing idea into a Development Intent Brief with a massing snapshot.
 - [CapStack](https://capstack.nesohq.com/): builds a capital stack — debt, LIHTC/HTC, grants — and names the gap in dollars.
-- [ProForma](https://proforma.nesohq.com/): NOI, DSCR, yield and a 10-year cash flow for a building.
+- [ProForma](https://proforma.nesohq.com/): NOI, DSCR and yield for a building; Pro adds the full 20-year cash flow and IRR.
 - [SiteShaper](https://siteshaper.nesohq.com/): lot in, scheme book out — site plan and schematic floor plates.
 
 ## Guides
@@ -47,7 +49,7 @@ Plain-language how-to pages, each with a worked example and the free tool that d
 
 ## About
 
-- [About NESO](https://nesohq.com/#/about): Mallory Bailey-Finkley, MBA (business side) and Charles L. Finkley, Jr., MPA (real estate and land). 17+ years in land use and entitlements; 10,000+ permits; $100M+ incentives secured; 484 MW+ energy projects sited.
+- [About NESO](https://nesohq.com/#/about): family-operated. Mallory Bailey (business, planning and the tools) and a reviewing principal with an MPA (real estate and land). 17+ years in land use and entitlements; 10,000+ permits; $100M+ incentives secured; 484 MW+ energy projects sited; 1.5M+ square feet.
 - [The NESO Brief](https://brief.nesohq.com/): weekly industry newsletter — one deal, one lesson, one move.
 - [Partner program](https://partners.nesohq.com/): affiliate and associate partner tracks.
-- Contact: hello@nesohq.com · text (901) 295-0322
+- Contact: hello@nesohq.com · text (901) 295-0322 · or the chat on nesohq.com (an assistant; a person follows up)

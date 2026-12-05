@@ -235,27 +235,41 @@ body.nchat-open #toTop{opacity:0;pointer-events:none}
 })();
 (function(){
   const CHAT_URL="https://neso-intake-worker.nesoai-us.workers.dev/chat";
-  const _ref=(function(){try{const r=new URLSearchParams(location.search).get('ref');if(r){localStorage.setItem('neso.ref',r.slice(0,24));}return localStorage.getItem('neso.ref')||'';}catch(e){return '';}})();
-  const SOURCE=((location.pathname.replace(/\W+/g,'')||'web')+(_ref?('-ref-'+_ref):'')).slice(0,40);
+  const HQ_CHAT="https://hq.nesohq.com/pub/chat";   // counts only, for HQ › Traffic › Site chat
+  const _q=new URLSearchParams(location.search);
+  const _ref=(function(){try{const r=_q.get('ref');if(r){localStorage.setItem('neso.ref',r.slice(0,24));}return localStorage.getItem('neso.ref')||'';}catch(e){return '';}})();
+  // The visit's ?source= tag (youtube-hub, outreach, now-site…), kept for the session so it survives moving between pages.
+  const _tag=(function(){try{const t=(_q.get('source')||'').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,40);if(t){sessionStorage.setItem('neso.tag',t);}return sessionStorage.getItem('neso.tag')||'';}catch(e){return '';}})();
+  const _land=(function(){try{if(!sessionStorage.getItem('neso.land')){sessionStorage.setItem('neso.land',(location.pathname+location.hash).slice(0,80));}return sessionStorage.getItem('neso.land')||'';}catch(e){return '';}})();
+  const _from=(function(){try{const h=document.referrer?new URL(document.referrer).host.replace(/^www\./,''):'';return h===location.host.replace(/^www\./,'')?'':h.slice(0,60);}catch(e){return '';}})();
+  // The page and, on the hub, the section (#/delta-circle, #/tools…) the visitor is on when they write.
+  function page(){const p=(location.pathname.replace(/\.html$/,'').replace(/\/index$/,'')||'/');const h=location.hash.replace(/^#\/?/,'').split(/[?&]/)[0];return (p+(h?('#/'+h):'')).toLowerCase().replace(/[^a-z0-9\/#._-]/g,'').slice(0,60)||'/';}
+  function source(){return (page()+(_tag?(' · '+_tag):'')+(_ref?(' · ref '+_ref):'')).slice(0,60);}
+  function meta(){return {site:location.hostname,page:page(),tag:_tag,ref:_ref,landing:_land,from:_from,device:(window.matchMedia&&matchMedia('(max-width:700px)').matches)?'mobile':'desktop'};}
+  const once={};
+  function count(ev){if(once[ev])return;once[ev]=1;
+    try{const b=JSON.stringify({site:location.hostname,page:page(),ev:ev,tag:_tag});if(navigator.sendBeacon){navigator.sendBeacon(HQ_CHAT,new Blob([b],{type:'text/plain'}));}else{fetch(HQ_CHAT,{method:'POST',body:b,keepalive:true}).catch(function(){});}}catch(e){}
+    try{if(typeof gtag==='function')gtag('event','chat_'+ev,{chat_page:page(),source_tag:_tag||'(none)'});}catch(e){}}
   const $=id=>document.getElementById(id);
-  let msgs=[], busy=false, greeted=false;
+  let msgs=[], busy=false, greeted=false, sent=false;
   const panel=$('nchatPanel'), body=$('nchatBody'), inp=$('nchatIn');
   function esc(t){return String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));}
   function add(role,text){const d=document.createElement('div');d.className='nmsg '+(role==='assistant'?'bot':'me');d.innerHTML=esc(text);body.appendChild(d);body.scrollTop=body.scrollHeight;}
   function typing(on){let t=$('ntyping1');if(on&&!t){t=document.createElement('div');t.id='ntyping1';t.className='ntyping';t.textContent='typing…';body.appendChild(t);body.scrollTop=body.scrollHeight;}else if(!on&&t){t.remove();}}
   async function send(text){
     if(busy)return; busy=true; $('nchatSend').disabled=true;
-    if(text){add('user',text);msgs.push({role:'user',content:text});}
+    if(text){add('user',text);msgs.push({role:'user',content:text});count('start');}
     typing(true);
     try{
-      const r=await fetch(CHAT_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:msgs,source:SOURCE})});
+      const r=await fetch(CHAT_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:msgs,source:source(),meta:meta(),sent:sent})});
       const j=await r.json(); typing(false);
       if(j.reply){add('assistant',j.reply);msgs.push({role:'assistant',content:j.reply});}
-      if(j.complete){setTimeout(()=>add('assistant','Thanks — you\u2019re all set. A NESO principal will follow up personally. You can close this window.'),400);}
-    }catch(e){typing(false);add('assistant','Sorry \u2014 I had trouble connecting. Please use the intake form or text (901) 295-0322.');}
+      else if(!j.ok){throw new Error(j.error||'no_reply');}
+      if(j.complete&&!sent){sent=true;count('done');setTimeout(()=>add('assistant','Thanks — you’re all set. A NESO principal will follow up personally. You can close this window.'),400);}
+    }catch(e){typing(false);count('error');add('assistant','Sorry — I had trouble connecting. Please use the intake form or text (901) 295-0322.');}
     busy=false; $('nchatSend').disabled=false;
   }
-  function open(){panel.classList.add('on');$('nchatBtn').style.display='none';document.body.classList.add('nchat-open');inp.focus();
+  function open(){panel.classList.add('on');count('open');$('nchatBtn').style.display='none';document.body.classList.add('nchat-open');inp.focus();
     if(!greeted){greeted=true;send(null);}}
   function close(){panel.classList.remove('on');$('nchatBtn').style.display='flex';document.body.classList.remove('nchat-open');}
   $('nchatBtn').onclick=open; $('nchatX').onclick=close;

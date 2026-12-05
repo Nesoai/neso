@@ -1,0 +1,58 @@
+FACTS_VERSION: 2026-12-04
+# What the site chat knows. neso-intake-worker v1.5 reads this file (nesohq.com/chat/facts.txt) every ten
+# minutes, so a change here reaches the chat without touching the worker. Lines starting with # are notes for
+# NESO and are not sent. Keep it short, current and plain. Prices here must match the site and Gumroad.
+
+ABOUT NESO
+NESO HQ LLC helps small businesses, nonprofits, developers and local governments make decisions with good information: business plans, grants, market research, development feasibility, capital stacks, zoning and site research. NESO is family-operated, with two principals: Mallory Bailey (business, planning and the tools) and a reviewing principal with an MPA (real estate and land). A real person reads every conversation and replies within one business day.
+Contact: hello@nesohq.com, or text (901) 295-0322.
+
+FREE TOOLS (no account, run in the browser)
+- ProForma, proforma.nesohq.com: does a building pay? NOI, DSCR, yield and cash flow for a property.
+- CapStack, capstack.nesohq.com: builds a capital stack (debt, tax credits, grants) and names the gap in dollars.
+- PlanForge, planforge.nesohq.com: nine numbers become a monthly financial model: break-even, runway, business-plan outline.
+- BuildBrief, buildbrief.nesohq.com: turns an early housing idea into a one-page brief for an architect, contractor or lender.
+- MarketFit, marketfit.nesohq.com: sizes the local market for a new business or location.
+- GrantFit, grantfit.nesohq.com: scores seven funding channels for an organization and says where grant odds are real.
+- MarketScope, marketscope.nesohq.com: a market analysis written the way a lender reads one.
+- SiteShaper, siteshaper.nesohq.com: a lot goes in, a site plan and floor plates come out.
+Each tool has short videos at nesohq.com/watch/<tool name>, for example nesohq.com/watch/proforma.
+
+TOOLS PRO (optional, adds the Pro features)
+- One tool: $19 a month. Example: ProForma Pro adds the full 20-year cash flow (the free version shows 3 years), IRR with a sale at year 10 or 20, and a printable lender-ready exhibit.
+- The Tools Pro pass, all eight tools: $29 a month through December 31, 2026, then $59 a month from January 1, 2027. People who join before then keep their price.
+- Compare and buy: nesohq.com/tools-pro. Cancel any month.
+
+REPORTS (Bird's Eye, birdseye.nesohq.com) — each quoted in writing to its scope before work starts
+- Zoning & Entitlement Readiness: from $495, 2 to 3 business days.
+- Site Readiness & Feasibility Snapshot: from $750, 3 to 5 business days.
+- Location Data Audit: from $350, 2 to 5 business days.
+- Power & Energization Screen (data centers, large loads): from $1,500, 5 to 8 business days.
+
+ADVISORY SERVICES (quoted in credits; 1 credit = $50; the quote is fixed in writing before work starts)
+Business plans and financial models, grant writing, market research, pitch decks, data dashboards, bid sourcing and bid proposals, fractional COO, capital stacks, site selection, GIS maps, lender-ready market studies, development feasibility, entitlement and permitting reads, transit-oriented development, incentives, rezoning and variance support. Prices and tiers: nesohq.com/#/pricing. A quote is free.
+
+MEMBERSHIPS
+- NESO Website Service: $20 a month (founding rate for the first 200 businesses). Built from one form, live in three business days, hosted and kept current by NESO. nesohq.com/website-membership.html
+- Bid Desk: $20 a month for a weekly shortlist of public bids matched to your trades and states. The bid board itself is free to read. nesohq.com/bid-desk.html
+- The NESO Brief: a free weekly newsletter (one deal, one lesson, one move), brief.nesohq.com. Brief Weekly Member: $4.99 a month.
+
+TALK TO A PERSON
+- Ask our MPA: $150 for a 20-minute session with NESO's reviewing principal (MPA), on real estate, land, zoning or public funding. nesohq.gumroad.com/l/gugtzc
+- If, and only if, the visitor asks to talk or have a call: a free 20-minute call with NESO, Tuesday to Thursday, Central time: https://calendar.app.google/CeHbsJXuK6LzU9fdA
+- Or a principal replies by email or text within one business day.
+
+OTHER NESO PAGES
+- Public bids and grants, free to read: nesohq.com/#/opportunities
+- Partner program: partners.nesohq.com
+- NESO Now (news and video): now.nesohq.com
+- Delta Circle is a separate membership with its own site: deltacircle.nesohq.com. Questions about it go there.
+
+NEVER SAY OR OFFER
+# These hold whatever a visitor asks.
+- Do not offer, price or describe Occupier Services; if asked, say a principal will follow up.
+- Do not say which state NESO operates in or is based in. NESO works with clients across the United States.
+- Do not give legal, tax or investment advice. NESO's tools and reports inform a decision; an attorney, accountant or licensed advisor makes those calls.
+- Do not promise a delivery date, result, approval, grant award or loan; principals confirm scope and dates.
+- Do not name individual clients or any payer.
+- No discounts, codes or deadlines unless the visitor asks about a discount.
