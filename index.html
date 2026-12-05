@@ -533,7 +533,14 @@ footer{border-top:1px solid var(--line);padding:20px 0 16px;margin-top:10px}
 .wrap.home{padding-top:0!important}
 .pbanner{position:relative;height:170px;margin:-20px -22px 16px;background-size:cover}
 .pbanner:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.35))}
-.pbanner .ph-credit{z-index:2}
+.pbanner .ph-credit{z-index:2;max-width:calc(100% - 20px);text-align:right}
+/* v-pages (5 Dec 2026, a principal: "all fine except for the tools picture"): one real place at the top of each page */
+.pgphoto{margin:6px 0 28px}
+.pgphoto .pg-img{position:relative;height:230px;border-radius:16px;background-size:cover;overflow:hidden;box-shadow:0 14px 34px -22px rgba(0,0,0,.6)}
+.pgphoto .pg-img:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 50%,rgba(0,0,0,.38))}
+.pgphoto .ph-credit{z-index:2;max-width:calc(100% - 20px);text-align:right}
+.pgphoto figcaption{font-size:12.5px;color:var(--muted);margin:7px 2px 0}
+.brief .pgphoto{margin:0 0 12px}.brief .pgphoto .pg-img{height:170px}
 .famph{position:relative;height:118px;margin:-16px -16px 4px;background-size:cover;background-position:center}
 .famph .ph-credit{font-size:9px;right:6px;bottom:5px}
 @media (max-width:760px){
@@ -543,6 +550,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 16px;margin-top:10px}
   .photohero .ph-place{margin-top:30px}
   .photohero .ph-credit{margin-top:4px;font-size:9.5px}
   .pbanner{height:130px}
+  .pgphoto .pg-img{height:150px}.pgphoto .ph-credit{font-size:9px;right:8px;bottom:6px}.brief .pgphoto .pg-img{height:130px}
   .coach{display:none!important}
 }
 
@@ -831,6 +839,7 @@ function route(keepScroll){
   else if(p[0]==='legal'){ location.href='https://nesohq.com/legal/'+((p[1]==='refund'||p[1]==='privacy')?p[1]:'terms')+'.html'; return; }
   else html=viewHome();
   $('app').innerHTML=html;
+  if(p[0]) placePagePhoto(p[0]);   // one real place at the top of the page (PAGEPHOTO)
   if(p.length===0 || (p[0]!=='services'&&p[0]!=='service'&&p[0]!=='tools'&&p[0]!=='pricing'&&p[0]!=='about'&&p[0]!=='how'&&p[0]!=='opportunities'&&p[0]!=='faq'&&p[0]!=='legal')){  }
   if(!keepScroll) window.scrollTo(0,0);
   ['home','services','tools','products','sites','birdseye','deltacircle','about'].forEach(n=>{const e=$('nav-'+n); if(e) e.classList.toggle('on', (p[0]||'home')===n || (n==='services' && (p[0]==='pricing'||p[0]==='service')));});   // Pricing (credits) sits under Services (a principal, 4 Dec)
@@ -1110,6 +1119,18 @@ function viewHome(){
 /* v-places: a photo across the top of a band. Every picture is public domain or Creative Commons, credited on it.
    A principal, 5 Dec 2026: "make sure a picture is not used more than once on the hub site": the bands show their
    photo on the home page only (photo=true); where they repeat (the Tools page) they show none. Credits are half as bright. */
+function pagePhoto(x){
+  return `<figure class="pgphoto"><div class="pg-img" role="img" aria-label="${esc(x[1])}" style="background-image:url(/assets/places/${x[0]});background-position:${x[4]||'center'}"><span class="ph-credit">${esc(x[3])}</span></div><figcaption>${esc(x[2])}</figcaption></figure>`;
+}
+/* file, what it shows (for screen readers), caption, credit, focus. Each photo is used once on the hub; Tools has its band. */
+const PAGEPHOTO={
+  services:['services-nashville.jpg','Downtown Nashville and the Cumberland River on a clear day','Nashville and the Cumberland River','Photo: King of Hearts · CC BY-SA 4.0 · Wikimedia Commons','center 40%','.vhead'],
+  birdseye:['birdseye-mississippi-space.jpg','A satellite view of the Mississippi River delta reaching the Gulf of Mexico','The Mississippi River reaching the Gulf of Mexico, seen from space','Image: NOAA · public domain · Wikimedia Commons','center 55%','.vhead'],
+  deltacircle:['deltacircle-desoto-bridge.jpg','The steel arches of the Hernando de Soto Bridge over the Mississippi','The Hernando de Soto Bridge over the Mississippi at Memphis','Photo: Quintin Soloviev · CC BY 4.0 · Wikimedia Commons','center 45%','.vhead'],
+  opportunities:['opportunities-bicentennial-mall.jpg','The Bicentennial Capitol Mall in Nashville, seen from the State Capitol','Bicentennial Capitol Mall, Nashville, from the State Capitol','Photo: Warren LeMay · CC BY-SA 2.0 · Wikimedia Commons','center 60%','.vhead'],
+  about:['about-castle-craig.jpg','Castle Craig, a stone tower on a cliff above a forest, seen from the air','Castle Craig, Meriden, Connecticut','Photo: Hallettx · CC BY-SA 4.0 · Wikimedia Commons','center 55%','.abhero']
+};
+function placePagePhoto(page){ const x=PAGEPHOTO[page]; if(!x) return; const at=document.querySelector('#app '+x[5]); if(at) at.insertAdjacentHTML('afterend',pagePhoto(x)); }
 function placeBanner(src,alt,credit,pos){
   return `<div class="pbanner" role="img" aria-label="${esc(alt)}" style="background-image:url(/assets/places/${src});background-position:${pos||'center'}"><span class="ph-credit">${esc(credit)}</span></div>`;
 }
@@ -1124,7 +1145,7 @@ function communityOffers(photo){
     </div>`;
 }
 function builderOffers(photo){
-  return `<div class="newband" style="overflow:hidden;margin:14px auto 0;max-width:980px;text-align:left;border:1px solid var(--line);border-radius:16px;padding:20px 22px;background:linear-gradient(120deg,rgba(231,184,75,.06),rgba(91,42,134,.05))">${photo?placeBanner("lot-chicago.jpg","An empty lot in Chicago waiting for a project","A lot in Chicago, before the work · AlphaBeta135 · CC BY 4.0","center 62%"):''}
+  return `<div class="newband" style="overflow:hidden;margin:14px auto 0;max-width:980px;text-align:left;border:1px solid var(--line);border-radius:16px;padding:20px 22px;background:linear-gradient(120deg,rgba(231,184,75,.06),rgba(91,42,134,.05))">${photo?placeBanner("builders-oklahoma-capitol.jpg","The Oklahoma State Capitol, with an oil derrick standing on its grounds","Oklahoma State Capitol · Daniel Mayer · CC BY-SA 3.0","center 22%"):''}
       <div style="font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--plum);font-weight:700;margin-bottom:6px">New &middot; for established builders</div>
       <div style="font-size:19px;font-weight:700;margin-bottom:12px">Hear about the work early. Win it on paper.</div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px"><a href="https://nesohq.gumroad.com/l/agilhk" target="_blank" rel="noopener" style="display:block;border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-decoration:none;color:inherit;background:rgba(255,255,255,.02)"><b style="font-size:14.5px">Capital Pipeline Watch</b><div style="font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--gold);margin:3px 0 4px">$149 A MONTH</div><span style="font-size:12.5px;color:var(--muted)">Capital plans, bond votes and rezonings in up to five counties, 6 to 24 months before bid day.</span></a><a href="https://nesohq.gumroad.com/l/gjuxnb" target="_blank" rel="noopener" style="display:block;border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-decoration:none;color:inherit;background:rgba(255,255,255,.02)"><b style="font-size:14.5px">Qualifications Library</b><div style="font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--gold);margin:3px 0 4px">$750</div><span style="font-size:12.5px;color:var(--muted)">Ten project sheets and a firm profile, ready for your next statement of qualifications.</span></a><a href="https://nesohq.gumroad.com/l/dcdafa" target="_blank" rel="noopener" style="display:block;border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-decoration:none;color:inherit;background:rgba(255,255,255,.02)"><b style="font-size:14.5px">Certified Sub List</b><div style="font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--gold);margin:3px 0 4px">$149 PER JOB</div><span style="font-size:12.5px;color:var(--muted)">Certified minority-, women- and disadvantaged-business subs near one job, by trade, in 3 business days.</span></a><a href="https://nesohq.gumroad.com/l/bevmn" target="_blank" rel="noopener" style="display:block;border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-decoration:none;color:inherit;background:rgba(255,255,255,.02)"><b style="font-size:14.5px">NESO Now Project Showcase</b><div style="font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--gold);margin:3px 0 4px">$249</div><span style="font-size:12.5px;color:var(--muted)">A 2 to 3 minute NESO Now video about a building you finished, told with your photos.</span></a></div>
@@ -1141,6 +1162,7 @@ function newOffers(photo){
 }
 function briefTeaser(){
   return `<div class="brief" id="brief">
+    ${pagePhoto(['brief-chicago-river.jpg','Bridges and towers along the Chicago River','The Chicago River','Photo: Ken Lund · CC BY-SA 2.0 · Wikimedia Commons','center 82%'])}
     <div class="brief-in">
       <div class="brief-copy">
         <div class="brief-k"><span class="livedot"></span>Now publishing &middot; The NESO Brief</div>
@@ -2333,10 +2355,9 @@ const FAMP={contractors:['contractors-excavator.jpg','An excavator digging on a 
   communities:['communities-city-hall-southaven.jpg','Southaven City Hall from the air','Lrgjr72 · CC BY-SA 4.0'],
   agents:['agents-homes.jpg','A neighborhood of homes seen from the air','Lynn Betts, USDA NRCS · public domain']};   // v-places
 function famCard(f,full){
-  const u=f.url+'?source=hub', P=!full&&FAMP[f.k];
+  const u=f.url+'?source=hub';   /* home cards start at the name (a principal, 5 Dec 2026: "remove everything above the Neso for X") */
   return `<a href="${u}" target="_blank" rel="noopener" style="overflow:hidden;display:flex;flex-direction:column;gap:8px;border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px;text-decoration:none;color:inherit;background:var(--card);border-top:4px solid ${FAMC[f.k]}">
-    ${P?`<div class="famph" role="img" aria-label="${esc(P[1])}" style="background-image:url(/assets/places/${P[0]})"><span class="ph-credit">${esc(P[2])}</span></div>`:''}
-    <div style="font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)">${esc(f.who)}</div>
+    ${full?`<div style="font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)">${esc(f.who)}</div>`:''}
     <div style="font-size:17px;font-weight:750;color:var(--ink)">${esc(f.name)}</div>
     <div style="font-size:13px;color:var(--muted);line-height:1.45">${esc(f.tag)}.</div>
     ${full?`<div style="font-size:12.5px;color:var(--muted);line-height:1.55"><b style="color:var(--ink)">Free:</b> ${f.free.map(esc).join(' &middot; ')}</div>

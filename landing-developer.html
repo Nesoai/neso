@@ -108,6 +108,13 @@ footer{background:#16141A;color:#9A93A5;font-size:15px;padding:40px 0;line-heigh
 footer a{color:#D9C7E8}
 @media (max-width:820px){section{padding:48px 0}body{font-size:17px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+/* v-pages (5 Dec 2026, a principal approved the photos): a real place behind the opening. Public domain or
+   Creative Commons only, credited under the buttons; no people or brand logos. */
+.hero.photo{position:relative;background:#16141A var(--ph) var(--pp,center)/cover no-repeat;overflow:hidden}
+.hero.photo:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,20,26,.6) 0%,rgba(22,20,26,.7) 55%,rgba(22,20,26,.86) 100%)}
+.hero.photo>.wrap{position:relative}
+.hero .phcap{display:block;margin-top:30px;font:500 10.5px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;color:rgba(255,255,255,.44)}
+.hero .phcap b{font-weight:500;color:rgba(255,255,255,.72);font-family:inherit}
 </style></head><body>
 
 <div class="top"><div class="wrap">
@@ -115,14 +122,16 @@ footer a{color:#D9C7E8}
   <span><span class="tag">For developers and landowners</span> &middot; <a href="tel:+19012950322">Text (901) 295-0322</a></span>
 </div></div>
 
-<div class="hero"><div class="wrap">
+<div class="hero photo" style="--ph:url(/assets/places/developers-sears-atlanta-1926.jpg);--pp:center 40%"><div class="wrap">
   <span class="kicker"><i></i> For developers and landowners</span>
   <h1>Test the deal before you spend money proving it out.</h1>
   <p class="lead">Most projects die on something knowable in an afternoon: the parcel is not entitled for what you want, the lot will not hold the programme, or the income will not cover the debt.</p>
   <a class="btn gold" href="https://birdseye.nesohq.com/">See the Bird's Eye reports</a>
   <a class="btn ghost" href="sms:+19012950322?&body=Hi%20NESO%20%E2%80%94%20" style="margin-left:8px">Text us a question first</a>
   <p class="after">One reply, from a principal, within a business day.</p>
-</div></div>
+</div>
+<div class="wrap phcap"><b>The Sears building in Atlanta going up, 1926; today it is Ponce City Market</b> &middot; Photo: The City Builder, July 1926 · public domain · Wikimedia Commons</div>
+</div>
 
 <section><div class="wrap narrow">
   <div class="warm"><p>You were probably sent this by someone who knows our reviewing principal. Seventeen years on land and building projects, and he reads and releases every report before it leaves — which is a rule we wrote down rather than a habit. The reports are desktop work: primary sources, cited, and no substitute for a licensed engineer's or surveyor's stamp. We say which is which, before you pay.</p></div>
