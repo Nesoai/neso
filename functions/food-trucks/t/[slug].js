@@ -19,6 +19,8 @@ export async function onRequestGet({ params }) {
     address: { "@type": "PostalAddress", addressLocality: t.city, addressRegion: t.state, postalCode: t.zip || undefined, addressCountry: "US" },
     telephone: t.phone || undefined, priceRange: t.price || undefined, image: t.photos ? Array.from({ length: t.photos }, (_, i) => img(i)) : undefined, description: t.blurb || t.sells || undefined,
     sameAs: [t.instagram, t.facebook, t.website].filter(Boolean),
+    aggregateRating: t.rating && t.rating.count ? { "@type": "AggregateRating", ratingValue: t.rating.avg, reviewCount: t.rating.count, bestRating: 5, worstRating: 1 } : undefined,
+    review: (t.reviews || []).length ? t.reviews.slice(0, 10).map(r => ({ "@type": "Review", author: { "@type": "Person", name: r.name }, datePublished: r.at.slice(0, 10), reviewBody: r.text, reviewRating: { "@type": "Rating", ratingValue: r.stars, bestRating: 5, worstRating: 1 } })) : undefined,
     openingHoursSpecification: t.schedule.filter(s => !s.off).map(s => ({ "@type": "OpeningHoursSpecification", dayOfWeek: DAYS[s.day], opens: s.open, closes: s.close })),
     hasMenu: t.menu.length ? { "@type": "Menu", hasMenuSection: { "@type": "MenuSection", name: "Menu", hasMenuItem: t.menu.map(m => ({ "@type": "MenuItem", name: m.name, description: m.desc || undefined })) } } : undefined };
   const week = t.schedule.map(s => `<div class="day${s.off ? " off" : ""}" data-day="${s.day}"><div class="d">${DAYS[s.day]}</div>${s.off ? "<div class='w'>Not out</div>" :
@@ -26,6 +28,11 @@ export async function onRequestGet({ params }) {
   const menu = t.menu.map(m => `<div class="item"><div class="row"><b>${esc(m.name)}</b>${m.price ? `<span class="price">${esc(m.price)}</span>` : ""}</div>${m.desc ? `<p>${esc(m.desc)}</p>` : ""}</div>`).join("");
   const photos = t.photos ? `<div class="photos">${Array.from({ length: t.photos }, (_, i) => `<img src="${img(i)}" alt="${esc(t.name)}, photo ${i + 1}" loading="${i ? "lazy" : "eager"}">`).join("")}</div>` : "";
   const links = [[t.instagram, "Instagram"], [t.facebook, "Facebook"], [t.website, "Website"], [t.order, "Order online"]].filter(x => x[0]).map(([u, n]) => `<a href="${esc(u)}" rel="noopener nofollow">${n}</a>`).join(" · ");
+  // Ratings and reviews (nesohq.com, HQ note #137, 7 Dec 2026): approved reviews only; a new one waits for NESO's check.
+  const R = t.rating || { count: 0, avg: null }, revs = t.reviews || [];
+  const starsOf = n => "\u2605".repeat(n) + "\u2606".repeat(5 - n);
+  const when = iso => { const d = new Date(iso); return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "America/Chicago" }); };
+  const revList = revs.map(r => `<div class="rev"><div class="rh"><span class="st" aria-label="${r.stars} out of 5 stars">${starsOf(r.stars)}</span><b>${esc(r.name)}</b><span class="rd">${when(r.at)}</span></div><p>${esc(r.text)}</p></div>`).join("");
   const desc = `${t.name}: ${t.cuisines.join(", ")} food truck in ${t.city}, ${t.state}. Where it is each day, hours, menu and photos.`;
   const html = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(t.name)}: ${esc(t.cuisines[0] || "food")} truck in ${esc(t.city)}, ${esc(t.state)} | NESO Food Trucks</title>
@@ -51,12 +58,19 @@ section{padding:22px 0}h2{font-size:40px;line-height:1;margin:0 0 12px}
 .menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}.item{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}.item .row{display:flex;justify-content:space-between;gap:10px}.item p{margin:4px 0 0;color:var(--muted);font-size:14px}.price{color:var(--ember);font-weight:800}
 .special{background:var(--char);color:var(--cream);border-radius:14px;padding:14px 16px;margin-bottom:12px}.special b{color:var(--ember2)}
 .own{background:#f3ecf9;border-radius:14px;padding:16px;margin:10px 0 30px}.own a{color:var(--neso);font-weight:800}
+.rt{margin:0 0 12px}.rt a{text-decoration:none}.st{color:var(--ember);letter-spacing:1px}.st.big{font-size:22px}.sum{font-size:17px}.muted{color:var(--muted)}
+.revs{display:grid;gap:10px;margin:12px 0 18px}.rev{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}.rev .rh{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.rev .rd{color:var(--muted);font-size:13px}.rev p{margin:6px 0 0}
+.rf{background:var(--cream);border-radius:14px;padding:16px;max-width:620px;position:relative}.rf h3{margin:0 0 8px}.rf label{display:block;font-weight:600;margin:10px 0 0}.rf input[name=name],.rf textarea{display:block;width:100%;margin-top:4px;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff}
+.rf .ck{font-weight:400;font-size:14px}.rf .btn{border:0;cursor:pointer;margin-top:12px;font:inherit;font-weight:800}.rmsg{font-weight:600;min-height:1em}.small{font-size:13px;color:var(--muted)}
+.stars{border:0;padding:0;margin:0;display:inline-flex;flex-direction:row-reverse;gap:2px}.stars legend{font-weight:600;width:100%;margin-bottom:2px}.stars input{position:absolute;opacity:0;width:1px;height:1px}.stars label{font-size:34px;line-height:1;color:#d8ccbb;cursor:pointer;margin:0}
+.stars label:hover,.stars label:hover~label,.stars input:checked~label{color:var(--ember)}.stars input:focus-visible+label{outline:2px solid var(--neso);border-radius:4px}
 footer{padding:22px 0;color:#6e6878;font-size:13.5px}footer a{color:var(--neso)}
 @media(max-width:700px){.photos{grid-template-columns:1fr 1fr}.photos img,.photos img:first-child{height:180px;grid-row:auto}.photos img:first-child{grid-column:span 2;height:260px}}
 </style></head><body>
 <header class="top"><div class="wrap"><a class="brand disp" href="https://nesohq.com/food-trucks.html">Food <span>Trucks</span></a><a class="b" href="https://nesohq.com/food-trucks.html">All trucks</a></div></header>
 <main class="wrap">
 <h1 class="disp">${esc(t.name)}</h1><p class="cu">${esc(t.cuisines.join(" · "))}${t.price ? " · " + esc(t.price) : ""} · ${esc(t.city)}, ${esc(t.state)}${t.catering ? " · catering and events" : ""}</p>
+${R.count ? `<p class="rt"><a href="#reviews"><span class="st">${starsOf(Math.round(R.avg))}</span> <b>${R.avg.toFixed(1)}</b> · ${R.count} review${R.count === 1 ? "" : "s"}</a></p>` : ""}
 <span class="status"><i class="dot" id="dot"></i><span id="st">See this week's stops below</span></span>
 ${t.blurb ? `<p style="font-size:18px;max-width:680px">${esc(t.blurb)}</p>` : ""}
 <div class="btns">${t.phone ? `<a class="btn fire" href="${telOf(t.phone)}">Call ${esc(t.phone)}</a>` : ""}${t.order ? `<a class="btn ghost" href="${esc(t.order)}" rel="noopener nofollow">Order online</a>` : ""}${t.email ? `<a class="btn ghost" href="mailto:${esc(t.email)}">Email${t.catering ? " about catering" : ""}</a>` : ""}</div>
@@ -64,6 +78,16 @@ ${photos}
 <section><h2 class="disp">Where we'll be</h2><div class="week">${week}</div></section>
 ${t.sells || t.why || t.serving ? `<section><h2 class="disp">Our story</h2><div style="max-width:680px;font-size:17px">${t.sells ? `<p><b>What we sell.</b> ${esc(t.sells)}</p>` : ""}${t.why ? `<p><b>Why we sell it.</b> ${esc(t.why)}</p>` : ""}${t.serving ? `<p><b>What keeps us serving.</b> ${esc(t.serving)}</p>` : ""}</div></section>` : ""}
 ${menu || t.special ? `<section><h2 class="disp">Menu</h2>${t.special ? `<div class="special"><b>This week's special:</b> ${esc(t.special)}</div>` : ""}<div class="menu">${menu}</div></section>` : ""}
+<section id="reviews"><h2 class="disp">Ratings and reviews</h2>
+${R.count ? `<p class="sum"><span class="st big">${starsOf(Math.round(R.avg))}</span> <b>${R.avg.toFixed(1)} out of 5</b> from ${R.count} review${R.count === 1 ? "" : "s"}</p><div class="revs">${revList}</div>` : `<p class="muted">No reviews yet. Been to ${esc(t.name)}? Be the first.</p>`}
+<form id="rf" class="rf" novalidate><h3>Leave a review</h3>
+<fieldset class="stars"><legend>Your rating</legend>${[5, 4, 3, 2, 1].map(n => `<input type="radio" name="stars" id="s${n}" value="${n}"><label for="s${n}" title="${n} star${n > 1 ? "s" : ""}">\u2605</label>`).join("")}</fieldset>
+<label>First name or initials<input name="name" maxlength="40" autocomplete="given-name" required></label>
+<label>Your review<textarea name="text" maxlength="800" rows="4" placeholder="What did you order? How was the food and the service?" required></textarea></label>
+<input name="website2" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+<label class="ck"><input type="checkbox" name="agree"> This is my own honest experience as a customer. I'm not the owner or paid to write it.</label>
+<button class="btn fire" type="submit">Send my review</button><p id="rmsg" class="rmsg" role="status"></p>
+<p class="small">NESO reads each review before it shows here, usually within a day or two. We only post your first name and your words; please leave out phone numbers, emails and links.</p></form></section>
 ${links ? `<p>${links}</p>` : ""}
 <div class="own">Own this truck? Change your stops, hours and menu with the private link you saved when you listed it. Lost it? Write to <a href="mailto:hello@nesohq.com">hello@nesohq.com</a>. Want your own website too? <a href="https://nesohq.com/food-trucks/example.html">See the example truck site</a>.</div>
 </main>
@@ -74,7 +98,13 @@ var D=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],n
 var c=document.querySelector('.day[data-day="'+d+'"]');if(c)c.classList.add("today");
 if(s&&!s.off&&x>=hm(s.open)&&x<hm(s.close)){el.textContent="Open now until "+nice(s.close)+" at "+s.place;document.getElementById("dot").className="dot on"}
 else if(s&&!s.off&&x<hm(s.open)){el.textContent="Today "+nice(s.open)+" to "+nice(s.close)+" at "+s.place}
-else{for(var j=1;j<=7;j++){var q=S[(d+j)%7];if(q&&!q.off){el.textContent="Next: "+(j===1?"tomorrow":D[q.day])+" "+nice(q.open)+" at "+q.place;break}}}})();</script>
+else{for(var j=1;j<=7;j++){var q=S[(d+j)%7];if(q&&!q.off){el.textContent="Next: "+(j===1?"tomorrow":D[q.day])+" "+nice(q.open)+" at "+q.place;break}}}})();
+(function(){var f=document.getElementById("rf"),m=document.getElementById("rmsg");if(!f)return;function q(n){return f.querySelector("[name="+n+"]")}f.addEventListener("submit",function(e){e.preventDefault();var s=f.querySelector("input[name=stars]:checked"),b=f.querySelector("button");
+var body={slug:${JSON.stringify(t.slug)},stars:s?+s.value:0,name:q("name").value,text:q("text").value,agree:q("agree").checked,website2:q("website2").value};
+if(!body.stars){m.textContent="Pick 1 to 5 stars.";return}b.disabled=true;m.textContent="Sending…";
+fetch(${JSON.stringify(API + "/review")},{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)}).then(function(r){return r.json()}).then(function(j){
+if(j&&j.ok){f.innerHTML='<h3>Thank you!</h3><p>Your review is in. It shows here once NESO has read it, usually within a day or two.</p>'}else{m.textContent=(j&&j.error)||"That didn't send. Please try again.";b.disabled=false}})
+.catch(function(){m.textContent="That didn't send. Check your connection and try again.";b.disabled=false})})})();</script>
 </body></html>`;
   return new Response(html, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=60" } });
 }
