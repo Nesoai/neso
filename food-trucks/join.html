@@ -141,6 +141,15 @@
       the listing is free; NESO may check, edit for length, decline or remove any listing; it shows what you enter, so keep your stops and hours current; NESO doesn't sell your email and only writes to you about your listing. <a href="https://nesohq.com/legal/privacy.html">Privacy</a>.</p>
     <button class="btn fire" type="submit" id="send">Send my listing</button>
   </form>
+  <!-- HQ note #138 (a principal, 7 Dec 2026): on the private edit page only, the owner can tell NESO how it could help more. -->
+  <form id="hf" style="display:none;margin-top:22px"><fieldset><legend>How could NESO help you more?</legend>
+    <p class="hint" style="margin:0">Anything that would help your truck: more customers, catering, a website, funding, or something we haven't thought of. A person at NESO reads it and answers by email, usually within a business day.</p>
+    <label for="htopic">What it's about</label><select id="htopic"><option>How NESO could help me more</option><option>Getting more customers</option><option>Catering and events</option><option>My listing or profile</option><option>A website</option><option>Funding or a loan</option><option>Something else</option></select>
+    <label for="htext">Your idea or what you need</label><textarea id="htext" maxlength="2000" rows="4" placeholder="It would help if NESO could…"></textarea>
+    <div id="hout"></div>
+    <button class="btn ghost" type="submit" id="hgo" style="margin-top:10px">Send to NESO</button>
+    <p class="hint" id="hpast" style="margin:10px 0 0"></p>
+  </fieldset></form>
 </main>
 <footer><div class="wrap">NESO HQ LLC · <a href="https://nesohq.com/">nesohq.com</a> · <a href="mailto:hello@nesohq.com">hello@nesohq.com</a> · <a href="https://nesohq.com/legal/terms.html">Terms</a></div></footer>
 <script src="trucks.js"></script>
@@ -190,6 +199,20 @@
         d.querySelector("#mail").href = "mailto:" + encodeURIComponent(b.email) + "?subject=" + encodeURIComponent("My NESO food truck listing link") + "&body=" + encodeURIComponent("Change my listing: " + link); }
     } catch (x) { say(x.message, "bad"); }
     $("send").disabled = false; $("send").textContent = EID ? "Save changes" : "Send my listing"; };
+  function helpBox(reqs) {
+    $("hf").style.display = "";
+    var past = function (r) { $("hpast").textContent = r.length ? "You've sent: " + r.slice(-5).map(function (x) { return x.topic + " (" + new Date(x.at).toLocaleDateString() + ", " + (x.status === "done" ? "answered" : "open") + ")"; }).join(" · ") : ""; };
+    past(reqs);
+    $("hf").onsubmit = async function (e) { e.preventDefault(); var t = $("htext").value.trim(), out = $("hout"); out.innerHTML = "";
+      var note = function (m, k) { var d = document.createElement("div"); d.className = "msg " + k; d.textContent = m; out.appendChild(d); };
+      if (t.length < 3) return note("Tell NESO how we could help.", "bad");
+      $("hgo").disabled = true; $("hgo").textContent = "Sending…";
+      try { var r = await fetch(FT.API + "/help", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ id: EID, key: EKEY, topic: $("htopic").value, text: t }) }); var j = await r.json();
+        if (!r.ok || j.error) throw new Error(j.error || "Not sent. Try again in a minute.");
+        $("htext").value = ""; note("Sent. Thank you. NESO will answer by email, usually within a business day.", "good"); past(j.requests || []);
+      } catch (x) { note(x.message, "bad"); }
+      $("hgo").disabled = false; $("hgo").textContent = "Send to NESO"; };
+  }
   if (EID) {
     $("title").textContent = "Change your listing"; $("vals").style.display = "none"; $("lead").textContent = "Update your stops, hours, menu and photos. Changes show in the directory within a minute. A new truck name is checked by NESO again."; $("send").textContent = "Save changes";
     fetch(FT.API + "/own?id=" + encodeURIComponent(EID) + "&key=" + encodeURIComponent(EKEY || "")).then(function (r) { return r.json(); }).then(function (j) {
@@ -202,6 +225,7 @@
       (t.schedule || []).forEach(function (s) { var r = document.querySelector(".day[data-day='" + s.day + "']"); if (!r) return; r.querySelector(".on").checked = !s.off; r.classList.toggle("off", !!s.off); r.querySelector(".place").value = s.place || ""; r.querySelector(".addr").value = s.address || ""; r.querySelector(".open").value = s.open || ""; r.querySelector(".close").value = s.close || ""; });
       keep = t.photos || 0; paint();
       if (j.status === "pending") say("Your listing is waiting for NESO's check. You can still make changes.", "good");
+      helpBox(j.requests || []);
     }).catch(function () { say("Your listing couldn't load. Try again in a minute.", "bad"); });
   }
 })();
