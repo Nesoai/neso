@@ -181,7 +181,7 @@
     if (!all.length) $("count").innerHTML = "We're finding food trucks and carts for you to discover right now, from taco trucks to lemonade stands and hot dog carts. Check back soon! <a href='food-trucks/join.html' style='color:#e2552b;font-weight:800'>Own a truck or cart? Be one of the first, free.</a>";
     else $("count").textContent = rows.length + (rows.length === 1 ? " truck or cart" : " trucks and carts") + (filtering ? " match" : " listed") + (me ? ", nearest first" : "") + ".";
     if (!rows.length && all.length) { var e = document.createElement("div"); e.className = "empty"; e.innerHTML = "No truck or cart matches that yet. Try another kind of food or clear a filter. Know a truck or cart that should be here? Send them <a href='https://nesohq.com/food-trucks/join.html' style='color:#e2552b;font-weight:800'>nesohq.com/food-trucks/join.html</a>."; list.appendChild(e); }
-    if (!filtering) list.appendChild(card(EXAMPLE));
+    if (!filtering && !all.length) list.appendChild(card(EXAMPLE));   // 7 Dec 2026 (a principal): the made-up example shows only while no real truck is listed
     if (flags.map) drawMap(rows);
   }
   function showMap() { $("map").style.display = flags.map ? "block" : "none"; if (flags.map && !map && window.L) { map = L.map("map", { scrollWheelZoom: false }).setView([36, -88], 5); L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: "&copy; OpenStreetMap contributors" }).addTo(map); } if (map) setTimeout(function () { map.invalidateSize(); }, 50); }
@@ -196,7 +196,7 @@
   fetch(FT.API).then(function (r) { return r.json(); }).then(function (j) {
     (j.cuisines || []).forEach(function (c) { var o = document.createElement("option"); o.value = c; o.textContent = c; $("cu").appendChild(o); });
     all = j.trucks || []; render();
-  }).catch(function () { $("count").textContent = "The directory couldn't load just now. Try again in a minute."; all = []; $("list").appendChild(card(EXAMPLE)); });
+  }).catch(function () { $("count").textContent = "The directory couldn't load just now. Try again in a minute."; all = []; });
 })();
 </script>
 </body>
