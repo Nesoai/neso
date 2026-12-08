@@ -168,6 +168,38 @@ h2.big{font-size:clamp(1.5rem,4vw,2.15rem);font-weight:600;line-height:1.2}
 .disc{max-width:720px;margin:36px auto 0;padding-top:22px;border-top:1px solid rgba(255,255,255,.13);
   font-size:.76rem;color:#8C978F;line-height:1.7}
 .tourvid{display:block;width:100%;aspect-ratio:16/9;border-radius:16px;background:var(--forest-d);margin-top:22px;box-shadow:0 18px 40px rgba(20,41,31,.18)}
+/* 8 Dec 2026: Make an offer */
+.why3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
+.why3 div{background:var(--forest);color:#fff;border-radius:14px;padding:22px 22px 24px}
+.why3 h4{font-family:Fraunces,Georgia,serif;font-size:1.3rem;font-weight:600;margin-bottom:8px;color:#fff}
+.why3 p{font-size:.92rem;color:#D5DFD8;line-height:1.55}
+.offer2{display:grid;grid-template-columns:1.05fr 1fr;gap:28px;margin-top:34px;align-items:start}
+.checks{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+.checks li{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:11px;padding:13px 15px;font-size:.94rem}
+.checks li b{color:var(--forest)}
+.checks li:before{content:"";flex:0 0 22px;height:22px;border-radius:50%;background:var(--clay) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat;margin-top:1px}
+.steps{margin-top:14px;position:relative;display:grid;gap:0}
+.steps .st{display:grid;grid-template-columns:28px 1fr auto;gap:14px;align-items:start;padding:12px 0;border-bottom:1px dashed var(--line)}
+.steps .st:last-child{border-bottom:0}
+.steps .dot{width:28px;height:28px;border-radius:50%;background:var(--sage-l);color:var(--forest);font-weight:700;font-size:.85rem;display:grid;place-items:center}
+.steps .st:last-child .dot{background:var(--clay);color:#fff}
+.steps h5{font-size:.98rem;color:var(--forest);margin:2px 0 2px}
+.steps p{font-size:.86rem;color:var(--muted)}
+.steps .tm{font-family:Fraunces,Georgia,serif;font-weight:600;color:var(--clay);white-space:nowrap;margin-top:2px}
+.know{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:20px}
+.know a{display:block;background:#fff;border:1px solid var(--line);border-radius:11px;padding:16px 17px;text-decoration:none;color:inherit}
+.know a:hover{border-color:var(--sage)}
+.know h4{font-size:.94rem;color:var(--forest);margin-bottom:4px}
+.know p{font-size:.85rem;color:var(--muted)}
+.calc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 20px 22px;margin-top:26px}
+.calc .cg{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:12px}
+.calc label{display:grid;gap:5px;font-size:.78rem;font-weight:600;color:var(--muted)}
+.calc input{font:inherit;font-size:1rem;padding:10px 11px;border:1.5px solid var(--line);border-radius:8px;width:100%;min-width:0;color:var(--ink);background:var(--cream)}
+.calc .out{display:flex;gap:26px;flex-wrap:wrap;align-items:baseline;margin-top:16px}
+.calc .out b{font-family:Fraunces,Georgia,serif;font-size:2rem;color:var(--forest)}
+.calc .out span{font-size:.88rem;color:var(--muted)}
+.offcta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+@media (max-width:860px){.why3,.offer2,.know{grid-template-columns:1fr}.calc .cg{grid-template-columns:1fr 1fr}.incl.four{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -299,6 +331,89 @@ h2.big{font-size:clamp(1.5rem,4vw,2.15rem);font-weight:600;line-height:1.2}
     <div><b>Under 30 min</b><span>Downtown Memphis</span></div>
   </div>
 </div></section>
+
+<!-- ============ MAKE AN OFFER (8 Dec 2026, a principal: compete with the big brokerages, and show what gets a deal under contract faster) ============ -->
+<section class="blk" id="offer" style="padding-top:0"><div class="wrap">
+  <div class="eyebrow">Ready to make an offer</div>
+  <h2 class="big">Get to a contract faster</h2>
+  <p class="lede">The big listing sites show you the house. What they leave out is who to talk to, what a strong offer
+  needs, and how long each step takes. Here it is, in one place.</p>
+  <div class="why3">
+    <div><h4>A direct line</h4><p>Call or text 901.428.6801 and talk to someone who knows this house. No call center,
+    no lead form, no waiting for a question to be passed along.</p></div>
+    <div><h4>Everything up front</h4><p>Room-by-room sizes, what conveys, a video tour and a rental estimate, before you
+    spend an afternoon on a showing.</p></div>
+    <div><h4>A clear path to closing</h4><p>The steps and their usual timing, so you can write an offer with dates that
+    work and get it accepted the first time.</p></div>
+  </div>
+  <div class="offer2">
+    <div>
+      <div class="rowlab">What a strong offer includes</div>
+      <ul class="checks">
+        <li><span><b>A pre-approval letter</b> from your lender, or proof of funds for a cash offer.</span></li>
+        <li><span><b>Earnest money:</b> the amount, and who will hold it.</span></li>
+        <li><span><b>Your closing date</b>, and when you would move in.</span></li>
+        <li><span><b>A short, specific inspection period</b>, in days, with your inspector already lined up.</span></li>
+        <li><span><b>Closing costs:</b> which ones you pay and which you ask the seller to pay.</span></li>
+        <li><span><b>Your title company or closing attorney</b>, named in the offer.</span></li>
+      </ul>
+    </div>
+    <div>
+      <div class="rowlab">From offer to keys</div>
+      <div class="steps">
+        <div class="st"><div class="dot">1</div><div><h5>Offer and acceptance</h5><p>Send it complete; questions answered the same day.</p></div><div class="tm">1–2 days</div></div>
+        <div class="st"><div class="dot">2</div><div><h5>Inspection</h5><p>Book it the day the offer is accepted.</p></div><div class="tm">7–10 days</div></div>
+        <div class="st"><div class="dot">3</div><div><h5>Appraisal and loan approval</h5><p>Your lender orders the appraisal; title work runs alongside.</p></div><div class="tm">2–3 weeks</div></div>
+        <div class="st"><div class="dot">4</div><div><h5>Closing</h5><p>Sign, fund and get the keys.</p></div><div class="tm">~30 days</div></div>
+      </div>
+      <p class="rmnote" style="margin-top:8px">Usual timing for a financed purchase; a cash purchase can close in about two weeks. Not promised.</p>
+    </div>
+  </div>
+  <div class="rowlab" style="margin-top:34px">Know before you write</div>
+  <div class="know">
+    <a href="https://msc.fema.gov/portal/search" target="_blank" rel="noopener"><h4>Flood zone</h4><p>Search the address on FEMA's flood map. It sets whether flood insurance is required.</p></a>
+    <a href="tel:+16623631266"><h4>Property taxes</h4><p>Tunica County Tax Assessor-Collector, (662) 363-1266. Ask for the current bill and any homestead exemption.</p></a>
+    <a href="http://www.tunicak12.org" target="_blank" rel="noopener"><h4>Schools</h4><p>Tunica County School District. Confirm the assigned schools with the district.</p></a>
+  </div>
+  <div class="calc" id="calc">
+    <div class="rowlab" style="margin-top:0">Monthly payment estimate</div>
+    <div class="cg">
+      <label>Price<input id="cp" inputmode="numeric" placeholder="$"></label>
+      <label>Down payment %<input id="cd" inputmode="decimal" placeholder="e.g. 5"></label>
+      <label>Interest rate %<input id="cr" inputmode="decimal" placeholder="your quote"></label>
+      <label>Years<input id="cy" inputmode="numeric" value="30"></label>
+      <label>Taxes a year<input id="ct" inputmode="numeric" placeholder="$"></label>
+      <label>Insurance a year<input id="ci" inputmode="numeric" placeholder="$"></label>
+    </div>
+    <div class="out"><b id="cm">—</b><span id="cbrk">Enter a price, down payment and the rate from your lender.</span></div>
+    <p class="rmnote" style="margin-top:10px">An estimate of principal, interest, taxes and insurance only. Not a loan offer; your lender's figures are the ones that count.</p>
+  </div>
+  <div class="offcta">
+    <a class="btn btn-a" href="sms:+19014286801?&amp;body=Hi%2C%20I%27d%20like%20to%20see%201240%20Riverwood%20Cir%20S.%20Times%20that%20work%20for%20me%3A%20">Text to schedule a showing</a>
+    <a class="btn btn-b" href="tel:+19014286801">Call 901.428.6801</a>
+    <a class="btn btn-o" href="#" id="sharebtn">Share this home</a>
+  </div>
+  <p class="rmnote" style="margin-top:16px"><b>General information, not legal or financial advice.</b> Have a Mississippi real estate
+  attorney or licensed agent prepare or review any contract.</p>
+</div></section>
+<script>
+(function(){
+  function n(id){var v=(document.getElementById(id).value||"").replace(/[^0-9.]/g,"");return v?parseFloat(v):NaN}
+  function money(x){return "$"+Math.round(x).toLocaleString()}
+  function calc(){
+    var P=n("cp"),d=n("cd"),r=n("cr"),y=n("cy")||30,t=n("ct")||0,i=n("ci")||0;
+    if(!(P>0)||isNaN(d)||!(r>=0)){document.getElementById("cm").textContent="—";return}
+    var L=P*(1-d/100),m=r/1200,k=y*12,pi=m?L*m/(1-Math.pow(1+m,-k)):L/k,tot=pi+t/12+i/12;
+    document.getElementById("cm").textContent=money(tot)+" / month";
+    document.getElementById("cbrk").textContent=money(pi)+" principal and interest · "+money(t/12)+" taxes · "+money(i/12)+" insurance · loan "+money(L);
+  }
+  ["cp","cd","cr","cy","ct","ci"].forEach(function(id){document.getElementById(id).addEventListener("input",calc)});
+  document.getElementById("sharebtn").addEventListener("click",function(e){e.preventDefault();var u=location.href.split("#")[0];
+    if(navigator.share){navigator.share({title:"1240 Riverwood Cir S, Robinsonville MS",url:u}).catch(function(){})}
+    else if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){e.target.textContent="Link copied"})}});
+})();
+</script>
+
 
 <footer class="foot">
   <h2 class="disp">Questions about the property</h2>
