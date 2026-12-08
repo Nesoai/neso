@@ -167,6 +167,7 @@ h2.big{font-size:clamp(1.5rem,4vw,2.15rem);font-weight:600;line-height:1.2}
 .foot .num:hover{color:var(--clay)}
 .disc{max-width:720px;margin:36px auto 0;padding-top:22px;border-top:1px solid rgba(255,255,255,.13);
   font-size:.76rem;color:#8C978F;line-height:1.7}
+.tourvid{display:block;width:100%;aspect-ratio:16/9;border-radius:16px;background:var(--forest-d);margin-top:22px;box-shadow:0 18px 40px rgba(20,41,31,.18)}
 </style>
 </head>
 <body>
@@ -181,6 +182,7 @@ h2.big{font-size:clamp(1.5rem,4vw,2.15rem);font-weight:600;line-height:1.2}
     <div class="city">Robinsonville, Mississippi 38664 · Tunica County · Modern Farmhouse</div>
     <div class="hero-cta">
       <a href="tel:+19014286801" class="btn btn-a">Call 901.428.6801</a>
+      <a href="#tour" class="btn btn-b">Watch the Tour</a>
       <a href="#gallery" class="btn btn-o">See All Photos</a>
     </div>
     <div class="facts">
@@ -195,8 +197,18 @@ h2.big{font-size:clamp(1.5rem,4vw,2.15rem);font-weight:600;line-height:1.2}
 </div>
 
 
+<!-- ============ VIDEO TOUR (8 Dec 2026) ============ -->
+<section class="blk" id="tour" style="padding-top:58px"><div class="wrap">
+  <div class="eyebrow">Video tour</div>
+  <h2 class="big">Walk through it in a minute and a half</h2>
+  <p class="lede">From the Mid-South map to the front door, room by room to the back yard, with the room sizes,
+  what stays with the house, the drive times and the rental estimate.</p>
+  <video class="tourvid" controls playsinline preload="none" poster="tour-poster.jpg" src="1240-tour.mp4"
+    aria-label="Video tour of 1240 Riverwood Cir S"></video>
+</div></section>
+
 <!-- ============ INCLUDED ============ -->
-<section class="blk" style="padding-top:58px"><div class="wrap">
+<section class="blk"><div class="wrap">
   <div class="eyebrow">Included in the sale</div>
   <h2 class="big">What comes with the house</h2>
   <p class="lede">Everything below is part of the purchase. The first row is personal property that conveys at
@@ -364,26 +376,26 @@ h2.big{font-size:clamp(1.5rem,4vw,2.15rem);font-weight:600;line-height:1.2}
   var PHOTOS = [
     ['exterior-summer.jpg', 'Front exterior — summer'],
     ['exterior-dusk.jpg',  'Front exterior — two-car garage & board-and-batten gable'],
-    ['backyard.jpg',       'Fenced back yard'],
-    ['shed.jpg',           '10 × 12 storage shed — conveys'],
     ['entry.jpg',          'Entry & open plan'],
     ['living-room.jpg',    'Living room from the entry'],
     ['kitchen.jpg',        'Kitchen island — 10″ butcher-block top & farmhouse sink'],
-    ['stairwell.jpg',      'Stairwell'],
+    ['understairs.jpg',    'Laundry room'],
+    ['laundry.jpg',        'Laundry — washer & dryer included'],
+    ['utility-closet.jpg', 'Utility closet'],
+    ['hallway.jpg',        'Hall & wainscoting'],
+    ['bedroom.jpg',        'Primary bedroom'],
     ['primary-bath.jpg',   'Primary bath'],
     ['shower.jpg',         'Primary walk-in shower'],
     ['tub-closet.jpg',     'Soaking tub & walk-in closet'],
-    ['hallway.jpg',        'Hall & wainscoting'],
-    ['bedroom.jpg',        'Primary bedroom'],
-    ['third-bedroom.jpg',  'Third bedroom — upstairs, vaulted ceiling, recessed lights, 11 × 22'],
     ['bedroom-closet.jpg', 'Second bedroom closet'],
-    ['understairs.jpg',    'Laundry room'],
-    ['utility-closet.jpg', 'Utility closet'],
-    ['laundry.jpg',        'Laundry — washer & dryer included'],
     ['second-bath.jpg',    'Second full bathroom'],
-    ['second-shower.jpg',  'Second bath — tub & shower'],
     ['second-vanity.jpg',  'Second bath — vanity'],
-    ['garage.jpg',         'Insulated two-car garage — oversized 8′ door']
+    ['second-shower.jpg',  'Second bath — tub & shower'],
+    ['stairwell.jpg',      'Stairwell'],
+    ['third-bedroom.jpg',  'Third bedroom — upstairs, vaulted ceiling, recessed lights, 11 × 22'],
+    ['garage.jpg',         'Insulated two-car garage — oversized 8′ door'],
+    ['backyard.jpg',       'Fenced back yard'],
+    ['shed.jpg',           '10 × 12 storage shed — conveys']
   ];
   var i = 0;
   var cimg = $('cimg'), ccap = $('ccap'), ccount = $('ccount'), thumbs = $('thumbs');
