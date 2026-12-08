@@ -15,6 +15,10 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 
+<link rel="icon" href="1240-icon.svg" type="image/svg+xml">
+<link rel="icon" href="1240-icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="1240-apple-touch.png">
+<meta name="theme-color" content="#0E3B43">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -168,6 +172,24 @@ h2.big{font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:700;color:var(--teal)}
 @media(max-width:900px){.steps4{grid-template-columns:1fr 1fr}.offer2{grid-template-columns:1fr}.calc .cg{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.steps4,.feat{grid-template-columns:1fr}}
 
+/* offer form (8 Dec 2026) */
+.oform{background:#fff;border:1px solid var(--line);border-radius:20px;padding:30px;margin-top:22px;scroll-margin-top:90px}
+.oform h3{font-size:1.6rem;color:var(--teal)}
+.oform .sub{color:var(--muted);margin-top:6px;max-width:46em}
+.og{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px}
+.og label{display:grid;gap:5px;font-size:.86rem;font-weight:600;color:#33494E;min-width:0}
+.og label.w2{grid-column:span 2}.og label.w4{grid-column:1/-1}
+.og input,.og select,.og textarea{font:inherit;font-size:1rem;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;width:100%;min-width:0;color:var(--ink);background:var(--mist)}
+.og input:focus,.og select:focus,.og textarea:focus{border-color:var(--teal-2);background:#fff;outline:none}
+.og .opt{font-weight:400;color:var(--muted)}
+.ck{display:flex;gap:10px;align-items:flex-start;font-size:.93rem;margin-top:14px;cursor:pointer}
+.ck input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--teal)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.omsg{margin-top:14px;font-weight:600}
+.omsg.err{color:#A3341F}.omsg.ok{color:var(--teal);background:var(--mist);padding:14px 16px;border-radius:12px}
+@media(max-width:900px){.og{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.og{grid-template-columns:1fr}.og label.w2{grid-column:auto}.oform{padding:22px}}
+
 /* NESO for Agents */
 .agents{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
 .agents a{display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;text-decoration:none;transition:border-color .2s}
@@ -200,7 +222,7 @@ h2.big{font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:700;color:var(--teal)}
 
 <header class="top"><div class="wrap">
   <a class="brand" href="#top"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M4 14 14 5l10 9v9H4z" fill="none" stroke="#0E3B43" stroke-width="2.2" stroke-linejoin="round"/><path d="M11 23v-6h6v6" fill="none" stroke="#E9B44C" stroke-width="2.2"/></svg><b>1240 Riverwood</b><span>Robinsonville, MS</span></a>
-  <nav aria-label="On this page"><a href="#tour">Tour</a><a href="#rooms">Rooms</a><a href="#gallery">Photos</a><a href="#offer">Make an offer</a><a href="#agents">For agents</a></nav>
+  <nav aria-label="On this page"><a href="#tour">Tour</a><a href="#rooms">Rooms</a><a href="#gallery">Photos</a><a href="#makeoffer">Make an offer</a><a href="#agents">For agents</a></nav>
   <a class="btn btn-gold" href="sms:+19014286801">Text 901.428.6801</a>
 </div></header>
 
@@ -221,6 +243,7 @@ h2.big{font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:700;color:var(--teal)}
     </div>
     <div class="cta">
       <a class="btn btn-teal" href="sms:+19014286801?&amp;body=Hi%2C%20I%27d%20like%20to%20see%201240%20Riverwood%20Cir%20S.%20Times%20that%20work%20for%20me%3A%20">Text to schedule a showing</a>
+      <a class="btn btn-gold" href="#makeoffer">Make an offer</a>
       <a class="btn btn-line" href="#tour">Watch the tour</a>
     </div>
   </div>
@@ -372,9 +395,36 @@ h2.big{font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:700;color:var(--teal)}
     <div class="out"><b id="cm">—</b><span id="cbrk">Enter a price, down payment and the rate from your lender.</span></div>
     <p class="note" style="margin-top:10px">Principal, interest, taxes and insurance only. Not a loan offer; your lender's figures are the ones that count.</p>
   </div>
+  <form class="oform" id="makeoffer" novalidate>
+    <h3>Make an offer</h3>
+    <p class="sub">Send your terms and the owner will call or text you back. This isn't a contract: a written purchase
+    agreement, prepared by a Mississippi real estate attorney or licensed agent, is what makes an offer binding.</p>
+    <div class="og">
+      <label class="w2">Your name<input name="name" autocomplete="name" required></label>
+      <label>Phone<input name="phone" type="tel" autocomplete="tel" inputmode="tel"></label>
+      <label>Email<input name="email" type="email" autocomplete="email"></label>
+      <label>Offer price<input name="price" inputmode="numeric" placeholder="$" required></label>
+      <label>How you'll pay<select name="financing" required><option value="">Choose…</option><option value="cash">Cash</option><option value="conventional">Conventional loan</option><option value="fha">FHA loan</option><option value="va">VA loan</option><option value="usda">USDA loan</option><option value="other">Other</option></select></label>
+      <label><span>Down payment % <span class="opt">optional</span></span><input name="down" inputmode="decimal" placeholder="e.g. 5"></label>
+      <label>Pre-approval<select name="preapproved"><option value="">Choose…</option><option value="yes">Pre-approved</option><option value="in_progress">In progress</option><option value="no">Not yet</option><option value="cash">Cash: proof of funds ready</option></select></label>
+      <label><span>Earnest money <span class="opt">optional</span></span><input name="earnest" inputmode="numeric" placeholder="$"></label>
+      <label><span>Close by <span class="opt">optional</span></span><input name="closing" type="date"></label>
+      <label><span>Inspection period <span class="opt">days</span></span><input name="inspection" inputmode="numeric" placeholder="e.g. 10"></label>
+      <label><span>Ask toward closing costs <span class="opt">optional</span></span><input name="sellerCosts" inputmode="numeric" placeholder="$"></label>
+      <label class="w2"><span>Your agent or attorney <span class="opt">optional</span></span><input name="rep" autocomplete="off"></label>
+      <label class="w2">&nbsp;<span class="ck" style="margin-top:6px"><input type="checkbox" name="saleContingent"><span>My offer depends on selling my current home</span></span></label>
+      <label class="w4"><span>Anything else <span class="opt">optional</span></span><textarea name="notes" rows="3" placeholder="Move-in timing, questions, anything the owner should know"></textarea></label>
+    </div>
+    <div class="hp" aria-hidden="true"><label>Website<input name="website2" tabindex="-1" autocomplete="off"></label></div>
+    <label class="ck"><input type="checkbox" name="agree" required><span>I understand this isn't a contract or a binding offer, and that the owner may answer, counter or decline.</span></label>
+    <p class="note">Please don't include bank, Social Security or loan numbers. Your details are used only to answer your offer.</p>
+    <div class="offcta" style="margin-top:18px"><button class="btn btn-gold" type="submit" id="osend">Send my offer</button></div>
+    <div class="omsg" id="omsg" role="status" aria-live="polite"></div>
+  </form>
   <div class="offcta">
-    <a class="btn btn-gold" href="sms:+19014286801?&amp;body=Hi%2C%20I%27d%20like%20to%20see%201240%20Riverwood%20Cir%20S.%20Times%20that%20work%20for%20me%3A%20">Text to schedule a showing</a>
-    <a class="btn btn-teal" href="tel:+19014286801">Call 901.428.6801</a>
+    <a class="btn btn-teal" href="#makeoffer">Make an offer</a>
+    <a class="btn btn-line" href="sms:+19014286801?&amp;body=Hi%2C%20I%27d%20like%20to%20see%201240%20Riverwood%20Cir%20S.%20Times%20that%20work%20for%20me%3A%20">Text to schedule a showing</a>
+    <a class="btn btn-line" href="tel:+19014286801">Call 901.428.6801</a>
     <a class="btn btn-line" href="#" id="sharebtn">Share this home</a>
   </div>
   <p class="note"><b>General information, not legal or financial advice.</b> Have a Mississippi real estate attorney
@@ -599,6 +649,33 @@ h2.big{font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:700;color:var(--teal)}
 <script>
 /* the hero photos open the same photo viewer */
 document.querySelectorAll('.mosaic img').forEach(function(m){m.addEventListener('click',function(){var n=+m.getAttribute('data-ph');var s=document.getElementById('stage');document.querySelectorAll('#thumbs img')[n].click();s.click();});});
+</script>
+<script>
+/* offer form: posts to NESO HQ (HQ › Property offers) */
+(function(){
+  var f=document.getElementById('makeoffer'),m=document.getElementById('omsg'),b=document.getElementById('osend');
+  f.addEventListener('submit',function(e){
+    e.preventDefault(); m.className='omsg'; m.textContent='';
+    var d={property:'1240-riverwood'}; new FormData(f).forEach(function(v,k){d[k]=v});
+    d.agree=f.agree.checked; d.saleContingent=f.saleContingent.checked;
+    try{var q=new URLSearchParams(location.search);d.source=(q.get('src')||q.get('source')||document.referrer&&new URL(document.referrer).hostname||'direct').slice(0,40)}catch(x){}
+    if(!d.name||d.name.trim().length<2){m.className='omsg err';m.textContent='Please give your name.';f.elements['name'].focus();return}
+    if(!d.email&&String(d.phone).replace(/\D/g,'').length<10){m.className='omsg err';m.textContent='Please give a phone number or an email address so the owner can answer.';f.phone.focus();return}
+    if(!d.price){m.className='omsg err';m.textContent='Please give your offer price.';f.price.focus();return}
+    if(!d.financing){m.className='omsg err';m.textContent="Please say how you'll pay.";f.financing.focus();return}
+    if(!d.agree){m.className='omsg err';m.textContent="Please tick the box to confirm you understand this isn't a contract.";return}
+    b.disabled=true; b.textContent='Sending…';
+    fetch('https://hq.nesohq.com/pub/offer',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(d)})
+      .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
+      .then(function(x){
+        if(!x.ok||!x.j.ok){throw new Error(x.j.error||'not sent')}
+        f.querySelectorAll('input,select,textarea,button').forEach(function(el){el.disabled=true});
+        b.textContent='Sent'; m.className='omsg ok'; m.textContent='Offer received, reference '+x.j.ref+'. The owner will call or text you back. Questions before then: 901.428.6801.';
+        if(typeof gtag==='function')gtag('event','offer_submit',{listing:'1240-riverwood'});
+      })
+      .catch(function(err){b.disabled=false;b.textContent='Send my offer';m.className='omsg err';m.textContent=(err&&err.message&&err.message.length<140?err.message:'Your offer could not be sent.')+' You can also call or text 901.428.6801.'});
+  });
+})();
 </script>
 </body>
 </html>
