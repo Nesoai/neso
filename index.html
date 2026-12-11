@@ -3008,5 +3008,5 @@ window.addEventListener('load', function(){
   setTimeout(show,8000);
 })();
 </script>
-<script>/* HQ › Coverage (3 Dec 2026): one count per browser session, by site and US state. Nothing about the visitor is sent. */try{if(!sessionStorage.getItem("neso.v")){sessionStorage.setItem("neso.v","1");navigator.sendBeacon("https://hq.nesohq.com/pub/visit",JSON.stringify({site:location.hostname}))}}catch(e){}</script>
+<script>/* HQ › Coverage (3 Dec 2026): one count per browser session, by site and US state. Nothing about the visitor is sent. */try{if(!sessionStorage.getItem("neso.v")){sessionStorage.setItem("neso.v","1");navigator.sendBeacon("https://hq.nesohq.com/pub/visit",JSON.stringify({site:location.hostname, r: (function(){try{var b=localStorage.getItem("neso.seen")?"back":"new";localStorage.setItem("neso.seen","1");return b}catch(e){return ""}})()}))}}catch(e){}</script>
 </body></html>
