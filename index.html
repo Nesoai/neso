@@ -1383,7 +1383,7 @@ function viewTools(){
         <p class="tlead">${t.why||t.desc}</p>
         <p class="tfor">${t.best?`For ${low(t.best)} &middot; `:''}${t.time?low(t.time)+' &middot; ':''}free, no sign-up</p>
         <a class="tgo" href="${t.url}?source=tools-page" target="_blank" rel="noopener">Open ${t.name} &nearr;</a>
-        <div class="tlinks">${t.guide?`<a href="/guides/${t.guide}">How-to guide</a>`:''}${t.buy?`<a href="${t.buy}" target="_blank" rel="noopener" title="Tools Pro pass: one license key for all eight tools">Get Pro</a>`:''}
+        <div class="tlinks">${t.guide?`<a href="/guides/${t.guide}">How-to guide</a>`:''}<a href="/watch/${t.id}" target="_blank" rel="noopener" title="A full worked example on NESO Now">Full example on YouTube</a>${t.buy?`<a href="${t.buy}" target="_blank" rel="noopener" title="Tools Pro pass: one license key for all eight tools">Get Pro</a>`:''}
           <span class="trate" data-tool="${t.id}" aria-label="Rate ${t.name}">${[1,2,3,4,5].map(n=>`<button type="button" class="trs" data-n="${n}" aria-label="${n} star${n>1?'s':''}" onclick="rateTool('${t.id}',${n},this)">&#9733;</button>`).join('')}<span class="travg" id="travg-${t.id}"></span></span></div>
       </div></article>`;
       }
