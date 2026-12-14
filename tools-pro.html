@@ -117,7 +117,7 @@ footer a{color:var(--soft)}
         <li>One key works in every tool, on as many of your devices as you like</li>
         <li>Your numbers stay on your device</li>
       </ul>
-      <a class="btn" id="passBtn" href="https://nesohq.gumroad.com/l/niyhs?code=TOOLS50">Get the Tools Pro pass &rarr;</a>
+      <a class="btn" id="passBtn" href="https://nesohq.gumroad.com/l/niyhs?code=TOOLS50&wanted=true">Get the Tools Pro pass &rarr;</a>
     </div>
     <div class="box">
       <p class="kick">Just one tool</p>
@@ -170,7 +170,7 @@ footer a{color:var(--soft)}
 const PASS_DATE=Date.parse("2027-01-01T00:00:00-06:00");     // the pass is $59 a month from 1 Jan 2027 (a principal, 4 Dec 2026)
 const SINGLE_LIVE=true;                                        // true once the eight single-tool memberships are published
 const DEC=Date.now()<PASS_DATE;
-const PASS_URL="https://nesohq.gumroad.com/l/niyhs";
+const PASS_URL="https://nesohq.gumroad.com/l/niyhs?wanted=true";
 const SRC=(new URLSearchParams(location.search).get("source")||"tools-pro").replace(/[^a-z0-9-]/gi,"").slice(0,40);
 const TOOLS=[
  {id:"proforma",n:"ProForma",for:"Real estate",buy:"ukxozd",d:"Does the building pay? NOI, debt coverage (DSCR), yield on cost and the cash flow, from a few numbers.",
@@ -200,7 +200,7 @@ const pp=document.getElementById("passPrice"), pb=document.getElementById("passB
 if(DEC){
   pp.innerHTML='$14.50 <small>a month</small><span class="was">$29</span>';
   document.getElementById("passNote").textContent="All eight tools, with code TOOLS50 through December 31. Cancel any month.";
-  pb.href=PASS_URL+"?code=TOOLS50";
+  pb.href=PASS_URL+(PASS_URL.includes("?")?"&":"?")+"code=TOOLS50";
 }else{
   pp.innerHTML='$59 <small>a month</small>';
   document.getElementById("promo").hidden=true; document.getElementById("qPrice").hidden=true;
