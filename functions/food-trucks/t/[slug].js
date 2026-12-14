@@ -24,10 +24,10 @@ export async function onRequestGet({ params }) {
     openingHoursSpecification: t.schedule.filter(s => !s.off).map(s => ({ "@type": "OpeningHoursSpecification", dayOfWeek: DAYS[s.day], opens: s.open, closes: s.close })),
     hasMenu: t.menu.length ? { "@type": "Menu", hasMenuSection: { "@type": "MenuSection", name: "Menu", hasMenuItem: t.menu.map(m => ({ "@type": "MenuItem", name: m.name, description: m.desc || undefined })) } } : undefined };
   const week = t.schedule.map(s => `<div class="day${s.off ? " off" : ""}" data-day="${s.day}"><div class="d">${DAYS[s.day]}</div>${s.off ? "<div class='w'>Not out</div>" :
-    `<div class="w">${esc(s.place)}</div><div class="h">${nice(s.open)} to ${nice(s.close)}</div>${s.lat != null ? `<a class="dir" href="https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lng}" rel="noopener">Directions</a>` : s.address ? `<div class="h">${esc(s.address)}</div>` : ""}`}</div>`).join("");
+    `<div class="w">${esc(s.place)}</div><div class="h">${nice(s.open)} to ${nice(s.close)}</div>${s.lat != null ? `<a class="dir" data-ev="directions" href="https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lng}" rel="noopener">Directions</a>` : s.address ? `<div class="h">${esc(s.address)}</div>` : ""}`}</div>`).join("");
   const menu = t.menu.map(m => `<div class="item"><div class="row"><b>${esc(m.name)}</b>${m.price ? `<span class="price">${esc(m.price)}</span>` : ""}</div>${m.desc ? `<p>${esc(m.desc)}</p>` : ""}</div>`).join("");
   const photos = t.photos ? `<div class="photos">${Array.from({ length: t.photos }, (_, i) => `<img src="${img(i)}" alt="${esc(t.name)}, photo ${i + 1}" loading="${i ? "lazy" : "eager"}">`).join("")}</div>` : "";
-  const links = [[t.instagram, "Instagram"], [t.facebook, "Facebook"], [t.website, "Website"], [t.order, "Order online"]].filter(x => x[0]).map(([u, n]) => `<a href="${esc(u)}" rel="noopener nofollow">${n}</a>`).join(" · ");
+  const links = [[t.instagram, "Instagram", "social"], [t.facebook, "Facebook", "social"], [t.website, "Website", "website"], [t.order, "Order online", "book"]].filter(x => x[0]).map(([u, n, ev]) => `<a data-ev="${ev}" href="${esc(u)}" rel="noopener nofollow">${n}</a>`).join(" · ");
   // Ratings and reviews (nesohq.com, HQ note #137, 7 Dec 2026): approved reviews only; a new one waits for NESO's check.
   const R = t.rating || { count: 0, avg: null }, revs = t.reviews || [];
   const starsOf = n => "\u2605".repeat(n) + "\u2606".repeat(5 - n);
@@ -73,7 +73,7 @@ footer{padding:22px 0;color:#6e6878;font-size:13.5px}footer a{color:var(--neso)}
 ${R.count ? `<p class="rt"><a href="#reviews"><span class="st">${starsOf(Math.round(R.avg))}</span> <b>${R.avg.toFixed(1)}</b> · ${R.count} review${R.count === 1 ? "" : "s"}</a></p>` : ""}
 <span class="status"><i class="dot" id="dot"></i><span id="st">See this week's stops below</span></span>
 ${t.blurb ? `<p style="font-size:18px;max-width:680px">${esc(t.blurb)}</p>` : ""}
-<div class="btns">${t.phone ? `<a class="btn fire" href="${telOf(t.phone)}">Call ${esc(t.phone)}</a>` : ""}${t.order ? `<a class="btn ghost" href="${esc(t.order)}" rel="noopener nofollow">Order online</a>` : ""}${t.email ? `<a class="btn ghost" href="mailto:${esc(t.email)}">Email${t.catering ? " about catering" : ""}</a>` : ""}</div>
+<div class="btns">${t.phone ? `<a class="btn fire" data-ev="call" href="${telOf(t.phone)}">Call ${esc(t.phone)}</a>` : ""}${t.order ? `<a class="btn ghost" data-ev="book" href="${esc(t.order)}" rel="noopener nofollow">Order online</a>` : ""}${t.email ? `<a class="btn ghost" data-ev="email" href="mailto:${esc(t.email)}">Email${t.catering ? " about catering" : ""}</a>` : ""}</div>
 ${photos}
 <section><h2 class="disp">Where we'll be</h2><div class="week">${week}</div></section>
 ${t.sells || t.why || t.serving ? `<section><h2 class="disp">Our story</h2><div style="max-width:680px;font-size:17px">${t.sells ? `<p><b>What we sell.</b> ${esc(t.sells)}</p>` : ""}${t.why ? `<p><b>Why we sell it.</b> ${esc(t.why)}</p>` : ""}${t.serving ? `<p><b>What keeps us serving.</b> ${esc(t.serving)}</p>` : ""}</div></section>` : ""}
@@ -105,6 +105,11 @@ if(!body.stars){m.textContent="Pick 1 to 5 stars.";return}b.disabled=true;m.text
 fetch(${JSON.stringify(API + "/review")},{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)}).then(function(r){return r.json()}).then(function(j){
 if(j&&j.ok){f.innerHTML='<h3>Thank you!</h3><p>Your review is in. It shows here once NESO has read it, usually within a day or two.</p>'}else{m.textContent=(j&&j.error)||"That didn't send. Please try again.";b.disabled=false}})
 .catch(function(){m.textContent="That didn't send. Check your connection and try again.";b.disabled=false})})})();</script>
+
+<script>/* Listing stats (note #243, 14 Dec 2026): a view once per session and each tap on call, email, website, directions, order, social and the other links, counted by NESO HQ for this listing's free 28-day report. Counts only: no address, cookie or person. */
+(function(){var id=${JSON.stringify(t.slug)},u="https://hq.nesohq.com/pub/listing";function s(ev){try{navigator.sendBeacon(u,JSON.stringify({site:location.hostname,id:id,ev:ev}))}catch(e){}}
+try{var k="neso.lv."+id;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");s("view")}}catch(e){s("view")}
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-ev]");if(a)s(a.getAttribute("data-ev"))});})();</script>
 </body></html>`;
   return new Response(html, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=60" } });
 }
