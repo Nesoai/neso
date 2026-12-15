@@ -63,6 +63,43 @@
       "seconds": 174.3,
       "bytes": 1743606,
       "file": "2026-10-13.mp3"
+    },
+    {
+      "title": "The 2027 money calendar",
+      "published": "2026-12-15T07:41:12-06:00",
+      "issue": "2026-12-08",
+      "kind": "letter",
+      "brief": "https://brief.nesohq.com/issue/the-2027-money-calendar",
+      "description": "From the NESO Brief of December 8, 2026. Figures and deadlines are as of that date; check any deadline against the current notice.\n\nThe NESO Brief, the issue of December 8, 2026, read in full as published.\n\nChapters:\n0:06 The issue\n0:25 One deal\n1:34 One lesson\n1:55 One move\n2:13 Sources\n2:48 Where to read every issue\n\nRead the issue: https://brief.nesohq.com/issue/the-2027-money-calendar?source=podcast\nThe NESO Brief, free to read: https://brief.nesohq.com/?source=podcast\nFree tools for small businesses, contractors and towns: https://nesohq.com/?source=podcast\nOpen public bids, state by state: https://contractors.nesohq.com/?source=podcast\n\nThe voice is computer-generated. The issue as published at brief.nesohq.com governs. Each issue is dated; check any deadline in it against the current notice. Nothing here is legal, tax, engineering or investment advice.",
+      "chapters": [
+        {
+          "start": 6.2,
+          "title": "The issue"
+        },
+        {
+          "start": 25.1,
+          "title": "One deal"
+        },
+        {
+          "start": 94.6,
+          "title": "One lesson"
+        },
+        {
+          "start": 115.4,
+          "title": "One move"
+        },
+        {
+          "start": 133.5,
+          "title": "Sources"
+        },
+        {
+          "start": 168.6,
+          "title": "Where to read every issue"
+        }
+      ],
+      "seconds": 192.4,
+      "bytes": 1924364,
+      "file": "2026-12-08.mp3"
     }
   ]
 }
