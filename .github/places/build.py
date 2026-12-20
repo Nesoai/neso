@@ -41,6 +41,56 @@ CHAINS = ["mcdonald's", "burger king", "wendy's", "taco bell", "subway", "chick-
           "smashburger", "qdoba", "moe's southwest grill", "chipotle", "cook out", "slim chickens", "tropical smoothie cafe"]
 
 
+STOP = {"the", "of", "inc", "llc", "lp", "co", "and", "at", "a"}
+
+
+def norm(name):
+    n = name.lower().replace("&", " and ").replace("saint ", "st ").replace("st.", "st ")
+    n = re.sub(r"\(.*?\)", " ", n)
+    n = re.sub(r"[^a-z0-9 ]+", "", n.replace("'", ""))
+    return " ".join(w for w in n.split() if w not in STOP)
+
+
+def dedupe(places):
+    """One record per place: Overture often holds the same hospital or museum two or three times (St. Jude three
+    times on 20 Dec), and the same chain store twice. Same kind; for hospitals and museums within 300 m with one name
+    starting like the other; for fast food the same brand within 40 m. The shortest name is kept."""
+    keep, grid = [], {}
+    for p in sorted(places, key=lambda x: (x[0], len(x[1]))):
+        k, name, br, lat, lon = p
+        r = 300 if k in "hm" else 40
+        nm, bn = norm(name), norm(br or name)
+        cell = (k, round(lat * 50), round(lon * 50))
+        dup = False
+        for dy in (-1, 0, 1):
+            for dx in (-1, 0, 1):
+                for q in grid.get((k, cell[1] + dy, cell[2] + dx), []):  # 0.02-degree cells, so 1.5 km is in reach
+                    my = (q[3] - lat) * 111320
+                    mx = (q[4] - lon) * 111320 * math.cos(math.radians(lat))
+                    d2 = mx * mx + my * my
+                    qn, qb = norm(q[1]), norm(q[2] or q[1])
+                    if k in "hm" and nm and nm == qn and d2 <= 1500 * 1500:
+                        dup = True   # the same name placed twice up to 1.5 km apart (Overture's copies drift)
+                        break
+                    if d2 > r * r:
+                        continue
+                    if k == "f":
+                        dup = bn == qb
+                    else:
+                        a, b = (nm, qn) if len(nm) <= len(qn) else (qn, nm)
+                        dup = bool(a) and (b.startswith(a) or a.replace(" ", "")[:14] == b.replace(" ", "")[:14])
+                    if dup:
+                        break
+                if dup:
+                    break
+            if dup:
+                break
+        if not dup:
+            keep.append(p)
+            grid.setdefault(cell, []).append(p)
+    return keep
+
+
 def newest_release():
     if os.environ.get("OVERTURE_RELEASE"):
         return os.environ["OVERTURE_RELEASE"]
@@ -121,10 +171,15 @@ def main():
     for k, name, br, lat, lon, prim in rows:
         if not k:
             continue
-        counts[k] += 1
         prims[k][prim] = prims[k].get(prim, 0) + 1
         key = f"{math.floor(lat)}_{math.floor(lon)}"
         tiles.setdefault(key, []).append([k, name[:90], (br or "")[:60], lat, lon])
+    before = sum(len(v) for v in tiles.values())
+    for key in tiles:
+        tiles[key] = dedupe(tiles[key])
+        for p in tiles[key]:
+            counts[p[0]] += 1
+    print(f"{before} places, {sum(counts.values())} after merging duplicates", flush=True)
     if sum(counts.values()) < (3 if a.src else 5000):
         sys.exit(f"Only {counts} places matched; the categories may have changed. Not writing anything.")
     shutil.rmtree(os.path.join(a.out, "t"), ignore_errors=True)
