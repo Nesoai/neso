@@ -1,12 +1,12 @@
 {
  "release": "2026-12-16.0",
- "built": "2026-12-20T20:27:08+00:00",
+ "built": "2026-12-20T20:29:19+00:00",
  "counts": {
   "h": 15817,
-  "m": 31843,
+  "m": 24366,
   "f": 198752
  },
- "squares": 937,
+ "squares": 936,
  "categories": {
   "h": [
    [
@@ -37,87 +37,87 @@
   "m": [
    [
     "history_museum",
-    14227
+    12519
    ],
    [
     "museum",
-    14101
+    9623
    ],
    [
     "art_museum",
-    2163
+    1497
    ],
    [
     "childrens_museum",
-    761
+    519
    ],
    [
     "science_museum",
-    705
+    366
    ],
    [
     "aviation_museum",
-    287
-   ],
-   [
-    "community_museum",
-    268
+    228
    ],
    [
     "sports_museum",
-    242
+    212
+   ],
+   [
+    "community_museum",
+    190
    ],
    [
     "contemporary_art_museum",
-    183
-   ],
-   [
-    "state_museum",
-    65
-   ],
-   [
-    "modern_art_museum",
-    52
+    117
    ],
    [
     "textile_museum",
-    46
+    38
+   ],
+   [
+    "state_museum",
+    30
    ],
    [
     "photography_museum",
-    36
+    27
    ],
    [
-    "design_museum",
-    31
+    "modern_art_museum",
+    25
    ],
    [
     "decorative_arts_museum",
-    29
-   ],
-   [
-    "civilization_museum",
-    19
-   ],
-   [
-    "costume_museum",
-    17
-   ],
-   [
-    "computer_museum",
-    17
+    20
    ],
    [
     "asian_art_museum",
     13
    ],
    [
+    "civilization_museum",
+    12
+   ],
+   [
+    "costume_museum",
+    11
+   ],
+   [
     "military_museum",
-    13
+    9
+   ],
+   [
+    "computer_museum",
+    9
+   ],
+   [
+    "design_museum",
+    9
    ],
    [
     "national_museum",
-    8
+    7
    ],
    [
     "cartooning_museum",
