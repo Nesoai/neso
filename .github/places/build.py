@@ -153,6 +153,9 @@ def main():
     hosp_cat = "regexp_matches(prim, '^(hospital|general_hospital|childrens_hospital|psychiatric_hospital|specialty_hospital|veterans_hospital|rehabilitation_hospital|emergency_room|trauma_center)$')"
     hosp_name = "regexp_matches(lower(name), 'hospital|medical center|medical centre|medical ctr|infirmary|health system|regional medical|va medical')"
     hosp_not = "NOT regexp_matches(lower(name), 'abandoned|former|animal|veterinar|pet |equipment|supply|supplies|pharmacy|parking|gift shop|cafeteria|auxiliary|foundation|(^|[ ,])(md|m\\.d\\.|do|dds|dmd|pa-c|np|aprn|lcsw)($|[ ,.])')"
+    # Museums: Overture files studios, shops and event firms under museum categories ("Resource Entertainment",
+    # "Sun Studio Entertainment" in Memphis on 20 Dec), so a museum must also be named like one.
+    mus_name = "regexp_matches(lower(name), 'museum|gallery|hall of fame|historic|history|heritage|historical|science center|art center|arts center|planetarium|aquarium|exploratorium|discovery center|memorial|monument|house|homestead|plantation|depot|fort |mansion|estate|cabin|lighthouse|village')"
     fast = f"(cat LIKE '%fast_food%' OR lower(brand) IN ({chains}) OR lower(name) IN ({chains}))"
     sql = f"""
       WITH p AS (
@@ -160,11 +163,11 @@ def main():
         FROM {rp} WHERE {' AND '.join(where)})
       SELECT CASE
           WHEN {fast} THEN 'f'
-          WHEN cat LIKE '%museum%' THEN 'm'
+          WHEN cat LIKE '%museum%' AND {mus_name} THEN 'm'
           WHEN {hosp_cat} AND {hosp_name} AND {hosp_not} THEN 'h'
         END AS k, name, brand, round(CAST(lat AS DOUBLE), 5) AS lat, round(CAST(lon AS DOUBLE), 5) AS lon, prim
       FROM p
-      WHERE {fast} OR cat LIKE '%museum%' OR ({hosp_cat} AND {hosp_name} AND {hosp_not})"""
+      WHERE {fast} OR (cat LIKE '%museum%' AND {mus_name}) OR ({hosp_cat} AND {hosp_name} AND {hosp_not})"""
     rows = con.execute(sql).fetchall()
     print(len(rows), "places", flush=True)
     tiles, counts, prims = {}, {"h": 0, "m": 0, "f": 0}, {"h": {}, "m": {}, "f": {}}
