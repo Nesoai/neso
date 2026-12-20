@@ -78,14 +78,13 @@ def main():
     print("columns:", sorted(cols), flush=True)
 
     # What category text each place has: the taxonomy (from the September 2026 release) or the old categories.
+    # Only a place's own category and its parents count, not its "alternates": the first run (20 Dec) matched
+    # ice cream shops, pizza places and a housing authority through alternates.
     parts = []
     if "taxonomy" in cols:
-        parts += ["coalesce(taxonomy.primary, '')", "coalesce(array_to_string(taxonomy.hierarchy, '|'), '')",
-                  "coalesce(array_to_string(taxonomy.alternates, '|'), '')"]
+        parts += ["coalesce(taxonomy.primary, '')", "coalesce(array_to_string(taxonomy.hierarchy, '|'), '')"]
     if "categories" in cols:
-        parts += ["coalesce(categories.primary, '')", "coalesce(array_to_string(categories.alternate, '|'), '')"]
-    if "basic_category" in cols:
-        parts += ["coalesce(basic_category, '')"]
+        parts += ["coalesce(categories.primary, '')"]
     if not parts:
         sys.exit("No category fields in this release; the schema changed. Read docs.overturemaps.org/guides/places.")
     cat = "lower(concat_ws('|', " + ", ".join(parts) + "))"
@@ -99,18 +98,23 @@ def main():
         where.append("coalesce(operating_status, 'open') NOT IN ('permanently_closed', 'temporarily_closed')")
     if "confidence" in cols:
         where.append("coalesce(confidence, 1) >= 0.5")
+    # Hospitals: Overture files many doctors' offices, clinics and supply firms under "hospital" (60,000 matched on the
+    # first run; the U.S. has about 6,100 hospitals), so a hospital must also be named like one.
+    hosp_cat = "regexp_matches(prim, '^(hospital|general_hospital|childrens_hospital|psychiatric_hospital|specialty_hospital|veterans_hospital|rehabilitation_hospital|emergency_room|trauma_center)$')"
+    hosp_name = "regexp_matches(lower(name), 'hospital|medical center|medical centre|medical ctr|infirmary|health system|regional medical|va medical')"
+    hosp_not = "NOT regexp_matches(lower(name), 'abandoned|former|animal|veterinar|pet |equipment|supply|supplies|pharmacy|parking|gift shop|cafeteria|auxiliary|foundation|(^|[ ,])(md|m\\.d\\.|do|dds|dmd|pa-c|np|aprn|lcsw)($|[ ,.])')"
+    fast = f"(cat LIKE '%fast_food%' OR lower(brand) IN ({chains}) OR lower(name) IN ({chains}))"
     sql = f"""
       WITH p AS (
         SELECT names.primary AS name, {brand} AS brand, bbox.ymin AS lat, bbox.xmin AS lon, {cat} AS cat, {prim} AS prim
         FROM {rp} WHERE {' AND '.join(where)})
       SELECT CASE
-          WHEN cat LIKE '%fast_food%' OR lower(brand) IN ({chains}) THEN 'f'
+          WHEN {fast} THEN 'f'
           WHEN cat LIKE '%museum%' THEN 'm'
-          WHEN cat LIKE '%hospital%' AND cat NOT LIKE '%animal%' AND cat NOT LIKE '%veterin%' AND cat NOT LIKE '%pet_%' THEN 'h'
+          WHEN {hosp_cat} AND {hosp_name} AND {hosp_not} THEN 'h'
         END AS k, name, brand, round(CAST(lat AS DOUBLE), 5) AS lat, round(CAST(lon AS DOUBLE), 5) AS lon, prim
       FROM p
-      WHERE cat LIKE '%fast_food%' OR lower(brand) IN ({chains}) OR cat LIKE '%museum%'
-         OR (cat LIKE '%hospital%' AND cat NOT LIKE '%animal%' AND cat NOT LIKE '%veterin%' AND cat NOT LIKE '%pet_%')"""
+      WHERE {fast} OR cat LIKE '%museum%' OR ({hosp_cat} AND {hosp_name} AND {hosp_not})"""
     rows = con.execute(sql).fetchall()
     print(len(rows), "places", flush=True)
     tiles, counts, prims = {}, {"h": 0, "m": 0, "f": 0}, {"h": {}, "m": {}, "f": {}}
