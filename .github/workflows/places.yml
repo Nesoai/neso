@@ -1,0 +1,36 @@
+# Overture Maps places for Site Finder (sites.nesohq.com), v2.9 (Mallory, 20 Dec 2026).
+# Once a month, after Overture's mid-month release, this reads the newest places release and writes the United
+# States' hospitals, museums and fast food to places/ (served at nesohq.com/places/). Site Finder's worker merges
+# them with OpenStreetMap. It also runs when this file or the script changes, and by hand (Actions › Places › Run).
+name: Places (Overture)
+on:
+  schedule:
+    - cron: "41 10 22 * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/places.yml", ".github/places/**"]
+permissions:
+  contents: write
+concurrency:
+  group: places
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install duckdb
+      - name: Read the newest Overture places release
+        run: python .github/places/build.py --out places
+      - name: Save to the site
+        run: |
+          git config user.name "neso-places"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A places
+          git commit -q -m "Places: Overture $(python -c 'import json;print(json.load(open("places/manifest.json"))["release"])') for Site Finder" || exit 0
+          git pull --rebase -q origin main && git push origin HEAD:main
