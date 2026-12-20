@@ -1,41 +1,37 @@
 {
  "release": "2026-12-16.0",
- "built": "2026-12-20T20:21:09+00:00",
+ "built": "2026-12-20T20:23:28+00:00",
  "counts": {
-  "h": 59945,
+  "h": 17646,
   "m": 33288,
-  "f": 167572
+  "f": 200904
  },
- "squares": 943,
+ "squares": 937,
  "categories": {
   "h": [
    [
     "hospital",
-    55473
-   ],
-   [
-    "b2b_hospital_equipment_and_supplies",
-    3409
-   ],
-   [
-    "childrens_hospital",
-    515
-   ],
-   [
-    "psychiatric_hospital",
-    204
+    17376
    ],
    [
     "general_hospital",
-    164
+    102
+   ],
+   [
+    "childrens_hospital",
+    85
+   ],
+   [
+    "psychiatric_hospital",
+    45
    ],
    [
     "specialty_hospital",
-    127
+    19
    ],
    [
     "veterans_hospital",
-    53
+    19
    ]
   ],
   "m": [
@@ -135,99 +131,99 @@
    ],
    [
     "sandwich_shop",
-    22432
+    33195
    ],
    [
     "pizza_restaurant",
-    9791
+    17178
    ],
    [
     "burger_restaurant",
-    6544
+    10130
    ],
    [
     "chicken_restaurant",
-    2965
+    4935
    ],
    [
     "smoothie_juice_bar",
-    1730
+    1917
    ],
    [
     "mexican_restaurant",
-    1157
+    1684
    ],
    [
     "ice_cream_shop",
-    721
+    1454
    ],
    [
     "pizza_delivery_service",
-    493
+    1437
+   ],
+   [
+    "chinese_restaurant",
+    1412
+   ],
+   [
+    "beverage_supplier",
+    1399
    ],
    [
     "restaurant",
-    491
+    1344
+   ],
+   [
+    "chicken_wings_restaurant",
+    1133
+   ],
+   [
+    "seafood_restaurant",
+    798
+   ],
+   [
+    "taco_restaurant",
+    700
    ],
    [
     "texmex_restaurant",
     433
    ],
    [
-    "seafood_restaurant",
-    378
+    "american_restaurant",
+    391
    ],
    [
-    "american_restaurant",
-    68
+    "food_and_beverage_store",
+    355
+   ],
+   [
+    "coffee_shop",
+    155
+   ],
+   [
+    "delicatessen",
+    80
    ],
    [
     "theme_restaurant",
-    49
+    54
    ],
    [
     "housing_authority",
     45
    ],
    [
-    "delicatessen",
-    14
-   ],
-   [
-    "diner",
-    12
+    "cafe",
+    32
    ],
    [
     "caterer",
-    9
+    30
    ],
    [
-    "steakhouse",
-    9
-   ],
-   [
-    "food_delivery_service",
-    6
-   ],
-   [
-    "italian_restaurant",
-    5
-   ],
-   [
-    "historic_site",
-    5
-   ],
-   [
-    "cafe",
-    4
-   ],
-   [
-    "",
-    4
-   ],
-   [
-    "bar_and_grill_restaurant",
-    4
+    "asian_fusion_restaurant",
+    29
    ]
   ]
  },
