@@ -100,6 +100,43 @@
       "seconds": 192.4,
       "bytes": 1924364,
       "file": "2026-12-08.mp3"
+    },
+    {
+      "title": "Story: The grant that wasn't a fit (GrantFit)",
+      "published": "2026-12-22T07:42:58-06:00",
+      "issue": "2026-12-01",
+      "kind": "story",
+      "brief": "https://grantfit.nesohq.com/",
+      "description": "An illustrative story: the town and the people are made up; the tool and its numbers are real. A small nonprofit's grant ends, the board wants a big federal application, and six taps in GrantFit show where the odds really are.\n\nChapters:\n0:06 Before the story\n0:23 The problem\n1:17 Six taps\n1:39 The answer\n2:45 A new plan\n3:13 Try it\n\nTry GrantFit, free, no account: https://grantfit.nesohq.com/?source=podcast\nHow to tell which grants fit, step by step: https://nesohq.com/guides/which-grants-fit?source=podcast\nThe NESO Brief, free to read: https://brief.nesohq.com/?source=podcast\n\nThe voice is computer-generated. GrantFit's results are guidance from general program patterns, not a promise of funding or eligibility. Nothing here is legal, tax or investment advice.",
+      "chapters": [
+        {
+          "start": 6.4,
+          "title": "Before the story"
+        },
+        {
+          "start": 23.6,
+          "title": "The problem"
+        },
+        {
+          "start": 77.2,
+          "title": "Six taps"
+        },
+        {
+          "start": 99.9,
+          "title": "The answer"
+        },
+        {
+          "start": 165.7,
+          "title": "A new plan"
+        },
+        {
+          "start": 193.9,
+          "title": "Try it"
+        }
+      ],
+      "seconds": 230.9,
+      "bytes": 2309918,
+      "file": "2026-12-01.mp3"
     }
   ]
 }

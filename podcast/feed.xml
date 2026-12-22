@@ -7,7 +7,7 @@
     <language>en-us</language>
     <copyright>© 2026 NESO HQ LLC</copyright>
     <description>Grants, public bids and the money behind main street, explained plainly for small businesses, contractors, nonprofits and towns. From NESO, the team behind the NESO Brief and NESO for Contractors. Episodes start as the NESO Brief&#x27;s free letter, read in full. The voice is computer-generated. Nothing here is legal, tax, engineering or investment advice.</description>
-    <lastBuildDate>Tue, 15 Dec 2026 07:41:12 -0600</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 07:42:58 -0600</lastBuildDate>
     <itunes:author>NESO</itunes:author>
     <itunes:summary>Grants, public bids and the money behind main street, explained plainly for small businesses, contractors, nonprofits and towns. From NESO, the team behind the NESO Brief and NESO for Contractors. Episodes start as the NESO Brief&#x27;s free letter, read in full. The voice is computer-generated.</itunes:summary>
     <itunes:type>episodic</itunes:type>
@@ -18,6 +18,18 @@
     <itunes:category text="News"><itunes:category text="Business News"/></itunes:category>
     <itunes:owner><itunes:name>NESO HQ LLC</itunes:name><itunes:email>hello@nesohq.com</itunes:email></itunes:owner>
     <podcast:locked owner="hello@nesohq.com">yes</podcast:locked>
+    <item>
+      <title>Story: The grant that wasn&#x27;t a fit (GrantFit)</title>
+      <description><![CDATA[<p>An illustrative story: the town and the people are made up; the tool and its numbers are real. A small nonprofit&#x27;s grant ends, the board wants a big federal application, and six taps in GrantFit show where the odds really are.</p><p>Chapters:<br>0:06 Before the story<br>0:23 The problem<br>1:17 Six taps<br>1:39 The answer<br>2:45 A new plan<br>3:13 Try it</p><p>Try GrantFit, free, no account: <a href="https://grantfit.nesohq.com/?source=podcast">https://grantfit.nesohq.com/?source=podcast</a><br>How to tell which grants fit, step by step: <a href="https://nesohq.com/guides/which-grants-fit?source=podcast">https://nesohq.com/guides/which-grants-fit?source=podcast</a><br>The NESO Brief, free to read: <a href="https://brief.nesohq.com/?source=podcast">https://brief.nesohq.com/?source=podcast</a></p><p>The voice is computer-generated. GrantFit&#x27;s results are guidance from general program patterns, not a promise of funding or eligibility. Nothing here is legal, tax or investment advice.</p>]]></description>
+      <link>https://grantfit.nesohq.com/</link>
+      <guid isPermaLink="false">nesonow-podcast-2026-12-01</guid>
+      <pubDate>Tue, 22 Dec 2026 07:42:58 -0600</pubDate>
+      <enclosure url="https://hq.nesohq.com/pub/pod/2026-12-01.mp3" length="2309918" type="audio/mpeg"/>
+      <itunes:duration>231</itunes:duration>
+      <itunes:episode>4</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>The 2027 money calendar</title>
       <description><![CDATA[<p>From the NESO Brief of December 8, 2026. Figures and deadlines are as of that date; check any deadline against the current notice.</p><p>The NESO Brief, the issue of December 8, 2026, read in full as published.</p><p>Chapters:<br>0:06 The issue<br>0:25 One deal<br>1:34 One lesson<br>1:55 One move<br>2:13 Sources<br>2:48 Where to read every issue</p><p>Read the issue: <a href="https://brief.nesohq.com/issue/the-2027-money-calendar?source=podcast">https://brief.nesohq.com/issue/the-2027-money-calendar?source=podcast</a><br>The NESO Brief, free to read: <a href="https://brief.nesohq.com/?source=podcast">https://brief.nesohq.com/?source=podcast</a><br>Free tools for small businesses, contractors and towns: <a href="https://nesohq.com/?source=podcast">https://nesohq.com/?source=podcast</a><br>Open public bids, state by state: <a href="https://contractors.nesohq.com/?source=podcast">https://contractors.nesohq.com/?source=podcast</a></p><p>The voice is computer-generated. The issue as published at brief.nesohq.com governs. Each issue is dated; check any deadline in it against the current notice. Nothing here is legal, tax, engineering or investment advice.</p>]]></description>
