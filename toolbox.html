@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-8F80E2D56H"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  if (location.hostname === 'nesohq.com' || location.hostname.endsWith('.nesohq.com')) { gtag('config', 'G-8F80E2D56H'); }
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NESO Toolbox: all eight tools in one place | NESO</title>
+<meta name="description" content="Every NESO tool in one place: PlanForge, MarketFit, GrantFit, MarketScope, BuildBrief, SiteShaper, CapStack and ProForma. Switch between them without losing your work. Free in your browser, no account.">
+<link rel="canonical" href="https://nesohq.com/toolbox">
+<meta property="og:title" content="NESO Toolbox: all eight tools in one place">
+<meta property="og:description" content="Business models, market sizing, funding fit, market studies, design briefs, site plans, capital stacks and pro formas, side by side.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nesohq.com/toolbox">
+<meta property="og:image" content="https://nesohq.com/img/pro/pass.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%235B2A86'/%3E%3Crect x='7' y='7' width='8' height='8' rx='2' fill='%23E7B84B'/%3E%3Crect x='17' y='7' width='8' height='8' rx='2' fill='%23fff'/%3E%3Crect x='7' y='17' width='8' height='8' rx='2' fill='%23fff'/%3E%3Crect x='17' y='17' width='8' height='8' rx='2' fill='%23fff'/%3E%3C/svg%3E">
+<!--
+  NESO HQ LLC · toolbox.html · 24 December 2026 (Mallory: "let's create one site that opens up each tool")
+  One page with all eight tools. Each tool opens inside the page and stays open in the background, so switching back and
+  forth keeps what was typed. #planforge (etc.) opens a tool directly. Each tool still lives on its own site; "Open on its
+  own site" is there for printing, installing and anyone whose browser keeps a tool's Pro key separately inside this page.
+-->
+<style>
+:root{--ink:#16141A;--body:#4C4753;--soft:#6E6878;--plum:#5B2A86;--plum-d:#421D64;--plum-w:#F6F2FA;--gold:#E7B84B;
+  --line:#E9E6EC;--bg:#FAF9FB;--card:#fff;--bar:#1B1424;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:var(--sans);color:var(--ink);background:var(--bg);display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+a{color:var(--plum)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.top{display:flex;align-items:center;gap:14px;background:var(--bar);color:#fff;padding:0 16px;height:56px;flex:none}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font-weight:800;font-size:16px;letter-spacing:-.01em}
+.brand svg{flex:none}
+.brand small{display:block;font-weight:600;font-size:10px;letter-spacing:.14em;color:#B8A9C9;text-transform:uppercase}
+.crumb{color:#D9CFE6;font-size:14px;display:flex;align-items:center;gap:8px;min-width:0}
+.crumb b{color:#fff;white-space:nowrap}
+.crumb span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp{flex:1}
+.tbtn{display:inline-flex;align-items:center;gap:4px;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:7px 13px;font-size:13px;font-weight:600;color:#fff;text-decoration:none;background:transparent;cursor:pointer;white-space:nowrap}
+.tbtn.gold{background:var(--gold);color:#2A1C05;border-color:var(--gold)}
+.tbtn[hidden]{display:none}
+.wrap{flex:1;display:grid;grid-template-columns:264px minmax(0,1fr);min-height:0}
+.rail{background:#fff;border-right:1px solid var(--line);overflow:auto;padding:14px 10px 20px}
+.rail h2{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--soft);margin:14px 8px 6px}
+.rail h2:first-of-type{margin-top:4px}
+.ti{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;border-radius:10px;padding:9px 8px;cursor:pointer;text-decoration:none;color:var(--ink)}
+.ti:hover{background:var(--plum-w)}
+.ti[aria-current=page]{background:var(--plum-w);box-shadow:inset 3px 0 0 var(--plum)}
+.ti .ic{width:32px;height:32px;border-radius:9px;background:#1E2430;display:grid;place-items:center;flex:none}
+.ti b{display:block;font-size:14px}
+.ti span{display:block;font-size:12px;color:var(--soft);line-height:1.35;margin-top:1px}
+.ti .dot{width:7px;height:7px;border-radius:50%;background:#22C55E;margin:6px 2px 0 auto;flex:none;visibility:hidden}
+.ti.loaded .dot{visibility:visible}
+.railfoot{margin:16px 8px 0;font-size:12px;color:var(--soft);line-height:1.5}
+.stage{position:relative;min-width:0;min-height:0;background:var(--bg)}
+.stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff;display:none}
+.stage iframe.on{display:block}
+.loading{position:absolute;inset:0;display:none;place-items:center;color:var(--soft);font-size:14px;pointer-events:none}
+.loading.on{display:grid}
+/* home */
+.home{position:absolute;inset:0;overflow:auto;padding:34px 36px 40px}
+.home[hidden]{display:none}
+.home h1{font-family:Fraunces,Georgia,serif;font-size:clamp(26px,3.4vw,38px);line-height:1.15;letter-spacing:-.01em;max-width:24ch}
+.home .lead{color:var(--body);font-size:15.5px;line-height:1.55;margin-top:10px;max-width:62ch}
+.paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:26px;max-width:1100px}
+.path{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 18px 12px}
+.path h3{font-size:15px;margin-bottom:2px}
+.path p.ps{font-size:13px;color:var(--soft);margin-bottom:10px}
+.step{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:11px 2px;cursor:pointer;color:var(--ink)}
+.step:hover b{color:var(--plum)}
+.step .n{width:22px;height:22px;border-radius:50%;background:var(--plum-w);color:var(--plum);font-size:12px;font-weight:800;display:grid;place-items:center;flex:none}
+.step .ic{width:30px;height:30px;border-radius:8px;background:#1E2430;display:grid;place-items:center;flex:none}
+.step b{display:block;font-size:14px}
+.step span{display:block;font-size:12.5px;color:var(--soft)}
+.step i{margin-left:auto;font-style:normal;color:var(--soft);font-size:18px}
+.notes{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:22px;max-width:1100px;font-size:13px;color:var(--body);line-height:1.5}
+.notes div{flex:1 1 280px}
+.notes b{color:var(--ink)}
+.profoot{margin-top:24px;max-width:1100px;background:var(--bar);color:#E9E2F2;border-radius:16px;padding:18px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.profoot p{flex:1 1 320px;font-size:14px;line-height:1.5}
+.profoot b{color:var(--gold)}
+.fam{margin-top:26px;font-size:12px;color:var(--soft);max-width:1100px;line-height:1.7}
+.fam a{color:var(--soft)}
+/* phones and narrow windows: the tools become a row of chips above the tool */
+@media(max-width:860px){
+  .wrap{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+  .rail{display:flex;gap:6px;overflow-x:auto;padding:8px 10px;border-right:0;border-bottom:1px solid var(--line);scrollbar-width:none}
+  .rail::-webkit-scrollbar{display:none}
+  .rail h2,.railfoot,.ti span,.ti .dot{display:none}
+  .ti{flex:none;align-items:center;padding:6px 10px 6px 6px;border:1px solid var(--line);border-radius:999px;width:auto}
+  .ti .ic{width:26px;height:26px;border-radius:50%}
+  .ti b{font-size:13px}
+  .ti[aria-current=page]{box-shadow:none;border-color:var(--plum)}
+  .home{padding:22px 16px 30px}
+  .paths{grid-template-columns:minmax(0,1fr)}
+  .crumb span,.brand small{display:none}
+  .tbtn .lg{display:none}
+}
+@media(prefers-color-scheme:dark){
+  :root{--ink:#F3EFE6;--body:#C9C3D3;--soft:#9A93A6;--plum:#BE93DE;--plum-w:#1F1830;--line:#2C2836;--bg:#111015;--card:#1A1822}
+  .rail,.path{background:#17151D}
+}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"NESO Toolbox","url":"https://nesohq.com/toolbox","description":"All eight NESO tools in one place.","publisher":{"@id":"https://nesohq.com/#org"}}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#" id="homeLink" aria-label="NESO Toolbox: all tools">
+    <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#5B2A86"/><rect x="7" y="7" width="8" height="8" rx="2" fill="#E7B84B"/><rect x="17" y="7" width="8" height="8" rx="2" fill="#fff"/><rect x="7" y="17" width="8" height="8" rx="2" fill="#fff"/><rect x="17" y="17" width="8" height="8" rx="2" fill="#fff"/></svg>
+    <span>Toolbox<small>by NESO</small></span></a>
+  <div class="crumb" id="crumb" hidden><b id="cName"></b><span id="cLine"></span></div>
+  <div class="sp"></div>
+  <a class="tbtn" id="ownTab" href="#" target="_blank" rel="noopener" hidden>&#8599;<span class="lg">Open on its own site</span></a>
+  <a class="tbtn gold" href="https://nesohq.com/tools-pro?source=toolbox" target="_blank" rel="noopener">Pro<span class="lg"> in all eight tools</span></a>
+</header>
+<div class="wrap">
+  <nav class="rail" id="rail" aria-label="Tools"></nav>
+  <main class="stage" id="stage">
+    <div class="loading" id="loading">Opening&hellip;</div>
+    <section class="home" id="home" aria-labelledby="homeH">
+      <h1 id="homeH">Every NESO tool, in one place.</h1>
+      <p class="lead">Pick a tool on the left, or follow a path below. Each one opens right here and stays open while you switch, so you can move a number from one tool to the next without losing your place. Free in your browser, no account.</p>
+      <div class="paths" id="paths"></div>
+      <div class="notes">
+        <div><b>Your work stays on your device.</b> Nothing you type is sent anywhere; each tool keeps it in this browser. Share links and printouts are yours to send.</div>
+        <div><b>Printing, installing or using a Pro key?</b> Use &ldquo;Open on its own site&rdquo; at the top. Some browsers keep a tool&rsquo;s Pro key separate inside this page, so you may need to apply your key once here too.</div>
+      </div>
+      <div class="profoot"><p><b>Pro in all eight tools, one key.</b> The printable exhibits, the deeper analysis and the longer views in every tool. Each tool&rsquo;s Pro is also $19 a month on its own.</p><a class="tbtn gold" href="https://nesohq.com/tools-pro?source=toolbox" target="_blank" rel="noopener">See the Tools Pro pass</a></div>
+      <p class="fam">Part of <a href="https://nesohq.com/">NESO</a> &middot; <a href="https://birdseye.nesohq.com/" target="_blank" rel="noopener">Bird&rsquo;s Eye</a> &middot; <a href="https://now.nesohq.com/" target="_blank" rel="noopener">NESO Now</a> &middot; <a href="https://brief.nesohq.com/" target="_blank" rel="noopener">The NESO Brief</a> &middot; Educational planning tools, not legal, tax or investment advice. &copy; 2026 NESO HQ LLC</p>
+    </section>
+  </main>
+</div>
+<script>
+const TOOLS=[
+ {id:'planforge',n:'PlanForge',q:'Will your business model hold?',d:'Break-even and runway from your price, costs and growth.',u:'https://planforge.nesohq.com/',g:'biz',
+  i:'<path d="M7 24 L13 17 L18 20 L25 9" fill="none" stroke="#34d399" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="6" y="26" width="20" height="2.6" rx="1.3" fill="#eab308"/>'},
+ {id:'marketfit',n:'MarketFit',q:'Is there room for your move?',d:'The local market sized: the pie, the crowd and your slice.',u:'https://marketfit.nesohq.com/',g:'biz',
+  i:'<circle cx="16" cy="16" r="11" fill="none" stroke="#22b8d4" stroke-width="2.4"/><path d="M16 16 L16 6 A10 10 0 0 1 25.4 12.2 Z" fill="#22b8d4" opacity=".9"/>'},
+ {id:'grantfit',n:'GrantFit',q:'Which funding fits you?',d:'Seven funding channels scored and ranked for your organization.',u:'https://grantfit.nesohq.com/',g:'biz',
+  i:'<circle cx="16" cy="16" r="10" fill="none" stroke="#fb923c" stroke-width="2.6"/><circle cx="16" cy="16" r="3.6" fill="#eab308"/>'},
+ {id:'marketscope',n:'MarketScope',q:'What will the lender see in the market?',d:'Demographics, comps and risks in a lender-ready market read.',u:'https://marketscope.nesohq.com/',g:'re',
+  i:'<circle cx="14" cy="14" r="8" fill="none" stroke="#60a5fa" stroke-width="2.6"/><line x1="20" y1="20" x2="26" y2="26" stroke="#f59e0b" stroke-width="3.2" stroke-linecap="round"/>'},
+ {id:'buildbrief',n:'BuildBrief',q:'Will your architect get it?',d:'A Development Intent Brief with the numbers and a massing sketch.',u:'https://buildbrief.nesohq.com/',g:'re',
+  i:'<path d="M8 24 V14 L16 8 L24 14 V24 H18 V18 H14 V24 Z" fill="none" stroke="#f472b6" stroke-width="2.2" stroke-linejoin="round"/>'},
+ {id:'siteshaper',n:'SiteShaper',q:'What fits on the lot?',d:'A schematic scheme book: site plan, floor plates and the numbers.',u:'https://siteshaper.nesohq.com/',g:'re',
+  i:'<rect x="5" y="5" width="22" height="22" fill="none" stroke="#60a5fa" stroke-width="1.8" stroke-dasharray="3.5 2.5"/><rect x="10" y="12" width="13" height="11" fill="rgba(96,165,250,.3)" stroke="#60a5fa" stroke-width="1.8"/>'},
+ {id:'capstack',n:'CapStack',q:'How will you pay for it?',d:'Debt, credits, grants and equity layered into a sources and uses.',u:'https://capstack.nesohq.com/',g:'re',
+  i:'<rect x="7" y="21" width="18" height="5" rx="2" fill="#38bdf8"/><rect x="9" y="14" width="14" height="5" rx="2" fill="#eab308"/><rect x="11" y="7" width="10" height="5" rx="2" fill="#34d399"/>'},
+ {id:'proforma',n:'ProForma',q:'Does the building pay?',d:'NOI, DSCR and the 20-year cash flow: the lender\u2019s first question.',u:'https://proforma.nesohq.com/',g:'re',
+  i:'<path d="M6 25 L13 17 L18 20 L26 8" fill="none" stroke="#a78bfa" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26" cy="8" r="2.6" fill="#eab308"/>'}
+];
+const GROUPS=[['biz','Starting or growing a business','Model it, size the market, then find the money.'],['re','Developing a property','From the market to the lender, in the order a project moves.']];
+const $=id=>document.getElementById(id);
+const ico=(t,s)=>`<span class="ic" aria-hidden="true"><svg width="${s}" height="${s}" viewBox="0 0 32 32">${t.i}</svg></span>`;
+const src=t=>t.u+'?source=toolbox';
+
+/* the rail */
+$('rail').innerHTML=GROUPS.map(([g,label])=>`<h2>${g==='biz'?'Business':'Real estate'}</h2>`+TOOLS.filter(t=>t.g===g).map(t=>
+  `<a class="ti" href="#${t.id}" data-id="${t.id}">${ico(t,20)}<div><b>${t.n}</b><span>${t.q}</span></div><i class="dot" title="Open in the background"></i></a>`).join('')).join('')+
+  `<p class="railfoot">Each tool keeps running in the background once opened. A green dot means it&rsquo;s open.</p>`;
+/* the two paths on the home view */
+$('paths').innerHTML=GROUPS.map(([g,h,p])=>`<div class="path"><h3>${h}</h3><p class="ps">${p}</p>`+TOOLS.filter(t=>t.g===g).map((t,k)=>
+  `<button class="step" data-id="${t.id}"><span class="n">${k+1}</span>${ico(t,18)}<div><b>${t.n}</b><span>${t.q} ${t.d}</span></div><i aria-hidden="true">&rsaquo;</i></button>`).join('')+`</div>`).join('');
+document.querySelectorAll('.step').forEach(b=>b.onclick=()=>{location.hash=b.dataset.id;});
+$('homeLink').onclick=e=>{e.preventDefault();history.pushState(null,'',location.pathname+location.search);show(null);};
+
+/* one frame per tool, made the first time it opens and kept afterwards */
+const frames={};
+function frameFor(t){
+  if(frames[t.id])return frames[t.id];
+  const f=document.createElement('iframe');
+  f.title=t.n; f.src=src(t); f.loading='eager';
+  f.setAttribute('allow','clipboard-write; web-share; fullscreen');
+  f.addEventListener('load',()=>{ if(f.classList.contains('on'))$('loading').classList.remove('on'); });
+  $('stage').appendChild(f); frames[t.id]=f;
+  document.querySelector(`.ti[data-id="${t.id}"]`).classList.add('loaded');
+  try{ if(typeof gtag==='function') gtag('event','toolbox_open',{tool:t.id}); }catch(e){}
+  return f;
+}
+function show(id){
+  const t=TOOLS.find(x=>x.id===id);
+  document.querySelectorAll('.ti').forEach(a=>a.toggleAttribute('aria-current',false));
+  Object.values(frames).forEach(f=>f.classList.remove('on'));
+  if(!t){ $('home').hidden=false; $('crumb').hidden=true; $('ownTab').hidden=true; $('loading').classList.remove('on'); document.title='NESO Toolbox: all eight tools in one place | NESO'; return; }
+  const fresh=!frames[t.id], f=frameFor(t);
+  $('home').hidden=true; f.classList.add('on'); if(fresh)$('loading').classList.add('on');
+  const a=document.querySelector(`.ti[data-id="${t.id}"]`); a.setAttribute('aria-current','page');
+  if(a.scrollIntoView&&matchMedia('(max-width:860px)').matches)a.scrollIntoView({block:'nearest',inline:'center'});
+  $('crumb').hidden=false; $('cName').textContent=t.n; $('cLine').textContent=t.q;
+  $('ownTab').hidden=false; $('ownTab').href=t.u+'?source=toolbox';
+  document.title=t.n+' | NESO Toolbox';
+}
+const route=()=>show(location.hash.slice(1)||null);
+window.addEventListener('hashchange',route);
+route();
+</script>
+</body></html>
