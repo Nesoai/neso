@@ -22,7 +22,8 @@
 <!--
   NESO HQ LLC · tools-pro.html · 4 December 2026 (a principal: "I think there should be a tools pro pass webpage")
   Prices (a principal, 4 Dec 2026): the pass is $29 a month through 31 Dec 2026 (50% off with TOOLS50 through 31 Dec)
-  and $59 a month from 1 Jan 2027; people who join in December keep their price. Each tool on its own is $19 a month.
+  and $59 a month from 1 Jan 2027; people who join in December keep their price.
+  1 Jan 2027: the static markup now shows $59 with the December promo hidden (TOOLS50 ended 31 Dec). Each tool on its own is $19 a month.
   The page switches the pass price by date (PASS_DATE below). SINGLE_LIVE turns the single-tool offers on once a
   principal has published the eight single-tool memberships on Gumroad.
 -->
@@ -109,15 +110,15 @@ footer a{color:var(--soft)}
   <div class="offer">
     <div class="box main">
       <p class="kick" style="color:var(--plum)">Tools Pro pass</p>
-      <p class="price" id="passPrice">$29 <small>a month</small></p>
+      <p class="price" id="passPrice">$59 <small>a month</small></p>
       <p class="note" id="passNote">All eight tools. Cancel any month.</p>
-      <p class="promo" id="promo">December: 50% off with code <b>TOOLS50</b>. Join this month and your $29 rate stays when the pass goes to $59 on January 1.</p>
+      <p class="promo" id="promo" hidden>December: 50% off with code <b>TOOLS50</b>. Join this month and your $29 rate stays when the pass goes to $59 on January 1.</p>
       <ul class="ticks">
         <li>Pro in ProForma, CapStack, PlanForge, BuildBrief, MarketFit, GrantFit, MarketScope and SiteShaper</li>
         <li>One key works in every tool, on as many of your devices as you like</li>
         <li>Your numbers stay on your device</li>
       </ul>
-      <a class="btn" id="passBtn" href="https://nesohq.gumroad.com/l/niyhs?code=TOOLS50&wanted=true">Get the Tools Pro pass &rarr;</a>
+      <a class="btn" id="passBtn" href="https://nesohq.gumroad.com/l/niyhs?wanted=true">Get the Tools Pro pass &rarr;</a>
     </div>
     <div class="box">
       <p class="kick">Just one tool</p>
@@ -155,7 +156,7 @@ footer a{color:var(--soft)}
   <h2>Questions</h2>
   <details><summary>Do I need Pro to use the tools?</summary><p>No. Every tool runs free in your browser with no account, with your own numbers. Pro adds depth and the printable exhibits.</p></details>
   <details><summary>Can I cancel?</summary><p>Yes, any month, from the membership link in your Gumroad receipt. Pro keeps working to the end of the month you paid for, then switches off. Your work stays on your device.</p></details>
-  <details id="qPrice"><summary>What happens to the price on January 1?</summary><p>The pass becomes $59 a month on January 1, 2027. If you join in December, your $29 rate stays for as long as your membership runs.</p></details>
+  <details id="qPrice" hidden><summary>What happens to the price on January 1?</summary><p>The pass becomes $59 a month on January 1, 2027. If you join in December, your $29 rate stays for as long as your membership runs.</p></details>
   <details><summary>Where are my numbers kept?</summary><p>On your own device, in your browser. The tools don't send your project numbers to NESO. The only thing a tool checks with NESO is whether your license key is active.</p></details>
   <details><summary>I bought a one-time code before. Does it still work?</summary><p>Yes. Codes bought before the pass keep working in the tool they were for.</p></details>
   <details><summary>Is this financial or legal advice?</summary><p>No. These are educational planning tools. They help you see the numbers and prepare; they aren't lending, legal, tax, investment, engineering or architectural advice.</p></details>

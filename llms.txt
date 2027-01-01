@@ -8,8 +8,8 @@
 NESO sells three distinct things, and they are priced differently:
 
 - **Free web tools** (eight) that run in the browser with no account. Pro features in
-  all eight come with the NESO Tools Pro pass, $29 a month through 31 December 2026 and $59 a month from
-  1 January 2027 (members who join earlier keep their price; cancel any month). Pro in one tool on its own is
+  all eight come with the NESO Tools Pro pass, $59 a month (members who joined before 1 January 2027 keep
+  their price; cancel any month). Pro in one tool on its own is
   $19 a month. Compare: https://nesohq.com/tools-pro
 - **Bird's Eye reports**: five research reports written by a principal, each
   quoted in writing to its scope before work starts, delivered as a PDF in

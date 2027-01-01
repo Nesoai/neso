@@ -1,4 +1,4 @@
-FACTS_VERSION: 2026-12-04
+FACTS_VERSION: 2027-01-01
 # What the site chat knows. neso-intake-worker v1.5 reads this file (nesohq.com/chat/facts.txt) every ten
 # minutes, so a change here reaches the chat without touching the worker. Lines starting with # are notes for
 # NESO and are not sent. Keep it short, current and plain. Prices here must match the site and Gumroad.
@@ -20,7 +20,7 @@ Each tool has short videos at nesohq.com/watch/<tool name>, for example nesohq.c
 
 TOOLS PRO (optional, adds the Pro features)
 - One tool: $19 a month. Example: ProForma Pro adds the full 20-year cash flow (the free version shows 3 years), IRR with a sale at year 10 or 20, and a printable lender-ready exhibit.
-- The Tools Pro pass, all eight tools: $29 a month through December 31, 2026, then $59 a month from January 1, 2027. People who join before then keep their price.
+- The Tools Pro pass, all eight tools: $59 a month. Members who joined before January 1, 2027 keep their price.
 - Compare and buy: nesohq.com/tools-pro. Cancel any month.
 
 REPORTS (Bird's Eye, birdseye.nesohq.com) — each quoted in writing to its scope before work starts
